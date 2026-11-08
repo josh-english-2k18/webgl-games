@@ -1,0 +1,12 @@
+# Local catalog/test artifacts
+__pycache__/
+*.py[cod]
+
+# Local Jekyll output (Pages itself is managed by GitHub)
+_site/
+.jekyll-cache/
+
+.DS_Store
+
+# Private workspace notes; never catalog or publish
+docs/local/

@@ -1,9 +1,9 @@
 /**
  * Nonbrowser production-module regressions. From webgl-games/:
- *   node --experimental-vm-modules --test tests/asteroids-astra.test.mjs
+ *   node --experimental-vm-modules --test tests/experiments/asteroids/asteroids-astra.test.mjs
  * Node 22.8+; no npm install or repository dependency is needed.
  * Opt-in CPU timings for real wave 10/19/20 simulations (not GPU FPS):
- *   ASTRA_BENCH=1 node --experimental-vm-modules --test --test-reporter=spec tests/asteroids-astra.test.mjs
+ *   ASTRA_BENCH=1 node --experimental-vm-modules --test --test-reporter=spec tests/experiments/asteroids/asteroids-astra.test.mjs
  * Optional ASTRA_BENCH_STEPS=1200 (even) measured 120 Hz steps, after 120 warmup steps.
  * Uses actual animate() at 60 Hz, including clocked HUD ranking and CPU render prep.
  * Scripted stress: invulnerable MK7 flight, wing/Tempest volleys, lethal rock hits.
@@ -34,8 +34,8 @@ import { after, afterEach, beforeEach, describe, test } from 'node:test';
 import vm from 'node:vm';
 
 assert.equal(typeof vm.SourceTextModule, 'function', 'Run Node with --experimental-vm-modules');
-const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const htmlPath = join(repo, 'asteroids-3d-astra.html');
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+const htmlPath = join(repo, 'experiments/games/space-combat/asteroids/gpt-6-astra-estimated/index.html');
 const html = await readFile(htmlPath, 'utf8');
 const sourceHash = createHash('sha256').update(html).digest('hex');
 const modules = [...html.matchAll(/<script\b[^>]*\btype=["']module["'][^>]*>([\s\S]*?)<\/script>/gi)];

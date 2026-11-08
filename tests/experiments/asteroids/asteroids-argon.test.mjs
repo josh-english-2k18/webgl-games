@@ -3,8 +3,8 @@
  * Executes the shipped module against Three.js r174 with GPU adapters; it does not prove shaders render,
  * layout, frame rate, pointer lock or flight feel.
  * From webgl-games/:
- *   node --experimental-vm-modules --test --test-reporter=spec tests/asteroids-argon.test.mjs
- * Needs the r174 cache described in tests/asteroids-astra.test.mjs (three.module.js + three.core.js).
+ *   node --experimental-vm-modules --test --test-reporter=spec tests/experiments/asteroids/asteroids-argon.test.mjs
+ * Needs the r174 cache described in tests/experiments/asteroids/asteroids-astra.test.mjs (three.module.js + three.core.js).
  */
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -15,8 +15,8 @@ import { afterEach, beforeEach, describe, test } from 'node:test';
 import vm from 'node:vm';
 
 assert.equal(typeof vm.SourceTextModule, 'function', 'Run Node with --experimental-vm-modules');
-const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const htmlPath = join(repo, 'asteroids-argon.html');
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
+const htmlPath = join(repo, 'experiments/games/space-combat/asteroids/gemini-4-argon/index.html');
 const html = await readFile(htmlPath, 'utf8');
 const modules = [...html.matchAll(/<script\b[^>]*\btype=["']module["'][^>]*>([\s\S]*?)<\/script>/gi)];
 assert.equal(modules.length, 1, 'Expected one inline game module');

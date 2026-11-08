@@ -1,0 +1,4 @@
+# Keep ignored workspace notes out of any local or hosted Jekyll build.
+# All other GitHub Pages behavior uses the existing managed defaults.
+exclude:
+  - docs/local/
