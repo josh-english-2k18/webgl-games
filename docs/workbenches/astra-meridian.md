@@ -1,3 +1,5 @@
+> Historical evidence: paths were updated during the 2026-11-08 reorganization. Findings, test counts, and task state belong to the revisions/scopes named below. Use the [current artifact dossier](../experiments/asteroids/astra-meridian.md) for current routing; this record does not authorize resuming an old workflow.
+
 # Astra Meridian Workbench
 
 ## Pinned Next Experiment
@@ -113,7 +115,7 @@ They are samples of scripted workloads, not exhaustive worst-case performance bo
 
 ## Baseline
 
-- Target: `asteroids-3d-astra.html`, copied directly from `asteroids-3d.html`.
+- Target: `experiments/games/space-combat/asteroids/gpt-6-astra-estimated/index.html`, copied directly from `experiments/games/space-combat/asteroids/gpt-5-6-sol/3d/index.html`.
 - Both initial SHA-256: `827025e437eaf8a126139afb8c6b6ab8894206ea406b04ba37b010977bf9e011`.
 - Original file remains unchanged.
 - Manual visual/play testing belongs to the user. No browser automation.

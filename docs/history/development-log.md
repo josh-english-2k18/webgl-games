@@ -1,6 +1,8 @@
+> Historical evidence: paths were updated during the 2026-11-08 reorganization. Findings, test counts, and task state belong to the revisions/scopes named below. Use the [documentation map](../README.md) for current routing; this record does not authorize resuming an old workflow.
+
 # Development Log
 
-This is the working record of the WebGL experiments tried so far, including the practical lessons from iteration and manual playtesting. It complements `README.md`, which indexes the runnable files, and `DESIGN.md`, which captures the philosophy that emerged from the work.
+This is the working record of the WebGL experiments tried so far, including the practical lessons from iteration and manual playtesting. It complements `README.md`, which indexes the runnable files, and `docs/design/philosophy.md`, which captures the philosophy that emerged from the work.
 
 The current pattern is clear: a first pass proves the idea, then a few focused iterations can turn a generic demo into a specific artifact. The strongest results happen when the implementation, visual language, controls, camera, HUD hierarchy, tuning hooks, and default state all express the same premise from the beginning.
 
@@ -10,7 +12,7 @@ The lesson from recent Composer comparisons is not to outsource taste. It is to 
 
 ### Prismalith Engine
 
-File: `holograph-particle-morphing-v2.html`
+File: `experiments/particles/morphing/prismalith/index.html`
 
 Prismalith is the strongest experiment so far and the benchmark for future visual systems. It evolved from the original holographic particle morphing sketch into a named particle instrument with a strong first frame, shader-driven form changes, readable density, a restrained bloom pipeline, constellation links, and controls that reshape the scene instead of merely toggling features.
 
@@ -18,7 +20,7 @@ Key lesson: particle engines become compelling when dense motion is still legibl
 
 ### Gravity Loom
 
-File: `gravity-loom.html`
+File: `experiments/particles/gravity-loom/index.html`
 
 Gravity Loom was built as a direct test of the design philosophy after it had been written down. It succeeded visually: gorgeous default state, graphically solid construction, strong HUD, readable thread bundles, mass selection, shuttle traffic, and expressive controls for pulse, knot, unwind, strands, tension, gravity, and flow.
 
@@ -26,7 +28,7 @@ Playtesting produced an important nuance: the result is excellent craft, but the
 
 ### Vector Bloom
 
-Files: `vector-bloom.html`, `vector-bloom-grok.html`, `vector-bloom-composer.html`
+Files: `experiments/particles/vector-bloom/main/index.html`, `experiments/particles/vector-bloom/grok/index.html`, `experiments/particles/vector-bloom/composer/index.html`
 
 Vector Bloom is the pinned idea from the post-Gravity Loom design discussion: take the Prismalith-level particle language and give it a real playable loop. The design question is whether shaping a beautiful particle field can become intrinsically fun, not just visually impressive.
 
@@ -46,7 +48,7 @@ Key lesson target: combine our strongest particle visual language with consequen
 
 Grok variant:
 
-- Asked Grok Build to create its own Vector Bloom variant in `vector-bloom-grok.html`, keeping the original source intact for comparison.
+- Asked Grok Build to create its own Vector Bloom variant in `experiments/particles/vector-bloom/grok/index.html`, keeping the original source intact for comparison.
 - Initial static review found three concrete issues: `r` both selected Cascade and reset the game, selected-node type changes did not rebuild visuals so Vortex geometry could be stale, and resonance link draw ranges used component counts instead of vertex counts.
 - A professional game-developer upgrade pass added clearer feedback for gates, combos, pressure spikes, milestones, and recovery advice; made unlinking discoverable; and kept the loop focused on shaping particle flow rather than adding a large ruleset.
 - The remaining `Shift+R` reset conflict was fixed after the upgrade by returning before mode shortcuts run.
@@ -56,7 +58,7 @@ Key comparison lesson: external-agent variants are useful when reviewed like pro
 
 Composer variant:
 
-- Composer created `vector-bloom-composer.html` as a cinematic particle-instrument variant. It looks strong because it commits to a clear frame: camera shot presets, post-processing bloom and color grade, projected field labels, shader flow backdrop, film grain, letterboxing, and a quieter editorial HUD.
+- Composer created `experiments/particles/vector-bloom/composer/index.html` as a cinematic particle-instrument variant. It looks strong because it commits to a clear frame: camera shot presets, post-processing bloom and color grade, projected field labels, shader flow backdrop, film grain, letterboxing, and a quieter editorial HUD.
 - Static inspection confirmed the variant keeps the good particle hygiene: custom shader points with circular `gl_PointCoord` discard, capped `gl_PointSize`, typed arrays for particle state, `window.__vectorBloomComposerReady`, and no missing queried IDs.
 - The variant is less game-complete than Grok's pass: it does not add links, combo cadence, resonance mode, pause/help, unlink, or stronger milestone feedback. Its value is presentation and legibility, not necessarily deeper play.
 
@@ -66,7 +68,7 @@ Key workflow lesson: comparison variants should have explicit frames. Grok teste
 
 ### Kinetic Containment
 
-Files: `ball-physics-simulation.html`, `ball-physics-simulation-v2.html`
+Files: `experiments/simulations/kinetic-containment/original/index.html`, `experiments/simulations/kinetic-containment/main/index.html`
 
 Kinetic Containment is the second pass on the original ball physics demo. The original file was preserved for comparison, and v2 was built with the newer self-contained Three.js module pattern used by the polished experiments.
 
@@ -86,7 +88,7 @@ Key lesson: a functional simulation becomes more interesting when density, color
 
 ### Barycentric Dawn
 
-Files: `barycentric-dawn.html`, `barycentric-dawn-composer.html`, `barycentric-dawn-agy.html`
+Files: `experiments/simulations/barycentric-dawn/main/index.html`, `experiments/simulations/barycentric-dawn/composer/index.html`, `experiments/simulations/barycentric-dawn/observatory/index.html`
 
 Barycentric Dawn explores a more physically grounded visual simulation: two luminous stars and one terrestrial planet in a scaled Newtonian three-body integration. The goal is to combine real orbital consequences with the strongest visual-system lessons from the particle experiments.
 
@@ -139,8 +141,8 @@ Key lesson: a realistic simulation can follow the artifact philosophy if the phy
 
 Comparison variants:
 
-- `barycentric-dawn-composer.html` reframes the same simulation family as a cinematic observatory. It adds camera shot presets, bloom and grade controls, lens streaks, nebula backdrop, film grain, letterboxing, and composer-style HUD controls while preserving the core force-layer language.
-- `barycentric-dawn-agy.html` was generated through Antigravity CLI as an external-agent comparison variant. It emphasizes an operator/observatory view with fixed-timestep regimes, probe injection, live telemetry, energy graphing, debug force arrows, luminance control, and mobile HUD toggling.
+- `experiments/simulations/barycentric-dawn/composer/index.html` reframes the same simulation family as a cinematic observatory. It adds camera shot presets, bloom and grade controls, lens streaks, nebula backdrop, film grain, letterboxing, and composer-style HUD controls while preserving the core force-layer language.
+- `experiments/simulations/barycentric-dawn/observatory/index.html` was generated through Antigravity CLI as an external-agent comparison variant. It emphasizes an operator/observatory view with fixed-timestep regimes, probe injection, live telemetry, energy graphing, debug force arrows, luminance control, and mobile HUD toggling.
 
 Key variant lesson: comparison variants are useful when their framing is explicit. Composer is a presentation test; AGY is an inspection/telemetry test. Both should be reviewed against the same physical-legibility and particle-hygiene constraints as the primary Barycentric Dawn.
 
@@ -148,7 +150,7 @@ Key variant lesson: comparison variants are useful when their framing is explici
 
 ### Holograph Particle Morphing
 
-File: `holograph-particle-morphing.html`
+File: `experiments/particles/morphing/holograph/index.html`
 
 The original particle morphing prototype. This remains useful as lineage for Prismalith because it shows the baseline idea before the visual language, controls, bloom tuning, and named forms became deliberate.
 
@@ -156,7 +158,7 @@ Key lesson: preserve originals when the improved version teaches a clear before-
 
 ### Causal Field
 
-File: `causal-field.html`
+File: `experiments/particles/systems/causal-field/index.html`
 
 Causal Field translates neural-system behavior into a spatial causal field: subsystem clouds, attention highways, memory loops, routing gates, safety pressure, tool paths, decoder convergence, evaluator feedback, labels, and activation injection.
 
@@ -171,7 +173,7 @@ Key lesson: abstract systems become stronger when they are mapped to visible str
 
 ### Signal City
 
-File: `signal-city.html`
+File: `experiments/particles/systems/signal-city/index.html`
 
 Signal City turns a system map into a miniature 3D environment. Districts represent ingestion, memory, models, agents, tools, risk, users, and output. Traffic, weather, load, failures, and recovery are visible as spatial behavior.
 
@@ -187,7 +189,7 @@ Key lesson: environmental metaphors can make complex systems feel concrete when 
 
 ### Crownfield Chess
 
-File: `chess.html`
+File: `experiments/games/board-games/chess/index.html`
 
 Chess is solid and functional, but the concept is inherited rather than discovered. It is competent as a board game, but less distinctive than the strongest particle and systems experiments.
 
@@ -195,7 +197,7 @@ Future direction: improve material identity, piece motion, capture feedback, atm
 
 ### Sente Garden
 
-File: `go.webgl.html`
+File: `experiments/games/board-games/go/index.html`
 
 Go became Sente Garden, a more atmospheric version of the board-game direction. It is solid, and later visual upgrades improved its presentation.
 
@@ -203,7 +205,7 @@ Future direction: make territory, influence, captures, and rhythm feel more ritu
 
 ### Crownline Checkers
 
-File: `checkers.html`
+File: `experiments/games/board-games/checkers/index.html`
 
 Checkers is another solid board-game implementation. It is stable but similarly pedestrian compared with the best custom visual systems.
 
@@ -211,7 +213,7 @@ Future direction: strengthen forced-capture drama, move staging, crown identity,
 
 ### Umbra Meridian Othello
 
-File: `othello.html`
+File: `experiments/games/board-games/othello/index.html`
 
 Othello follows the polished board-game line with a stronger named identity. It is a useful example of applying atmosphere and presentation to a known ruleset.
 
@@ -219,7 +221,7 @@ Future direction: make directional flips more satisfying and use the board state
 
 ### Axiom Breach
 
-File: `axiom-breach.html`
+File: `experiments/games/tactics/axiom-breach/index.html`
 
 Axiom Breach explored deterministic tactics with a stronger identity than the board-game ports. It helped reinforce the value of compact HUDs, deliberate visual state, readable interaction, and action feedback.
 
@@ -227,7 +229,7 @@ Key lesson: for games, rules correctness is only the baseline. Tension, feedback
 
 ### Rift Conductor
 
-File: `rift-conductor.html`
+File: `experiments/games/tactics/rift-conductor/index.html`
 
 Rift Conductor pushed the tactics direction into single-unit chain-reaction play. It combines an arena, signal routing, upgrades, enemy pressure, heat, core state, debug actions, and a signal log.
 
@@ -235,19 +237,19 @@ Key lesson: tactical experiments benefit from clear board state, obvious consequ
 
 ### Vesper Belt / Asteroids
 
-Files: `asteroids.html`, `asteroids-composer.html`, `asteroids-claude.html`, `asteroids-fable.html`, `asteroids-gemini.html`, `asteroids-gpt-5.6-sol.html`, `asteroids-grok.html`, `asteroids-grok-4.6.html`, `asteroids-3d.html`, `gpt-5-asteroids.html`, `grok-4-asteroids.html`
+Files: `experiments/games/space-combat/asteroids/codex/baseline/index.html`, `experiments/games/space-combat/asteroids/composer-2-5/index.html`, `experiments/games/space-combat/asteroids/claude-opus-4-8/index.html`, `experiments/games/space-combat/asteroids/claude-fable-5/index.html`, `experiments/games/space-combat/asteroids/gemini-3x-estimated/index.html`, `experiments/games/space-combat/asteroids/gpt-5-6-sol/planar/index.html`, `experiments/games/space-combat/asteroids/grok-4x-estimated/index.html`, `experiments/games/space-combat/asteroids/grok-4-6/index.html`, `experiments/games/space-combat/asteroids/gpt-5-6-sol/3d/index.html`, `experiments/games/space-combat/asteroids/gpt-5/index.html`, `experiments/games/space-combat/asteroids/grok-4/index.html`
 
 Asteroids has had several versions and model-generated variants. The current visual direction is acceptable, but manual playtesting showed that movement, playability, powerups, combat feel, escalation, and recovery windows require more iteration.
 
 The agent comparison set now has five distinct identity axes:
 
-- Glassquall (`asteroids-claude.html`) — **time**: hitstop, combo heat, Phase Lance.
-- Sunseed (`asteroids-fable.html`) — **light economy** on a spherical shell: kindling, eruption, lumen, flare.
-- Coilwake (`asteroids-grok.html`) — **mass as weapon** on the planar wrap field: tether latch, sling, rock-on-rock cascade, charge/overcoil. No hitstop, no star-core.
-- Gyrewake (`asteroids-grok-4.6.html`) — **guidance** on Coilwake's orbital ring: hold-to-lock seekers, corkscrew ion gyres, tempest dump. Gravity weapon removed. Blue-purple ice presentation. No hitstop, no star-core.
-- AetherTwin (`asteroids-gemini.html`) — **duality as geometry** in a binary-pulsar belt: position a ship and quantum twin around threats, cleave with the live blade between them, swap endpoints to slice the traversal lane, and spend charge on Quad-Superposition.
+- Glassquall (`experiments/games/space-combat/asteroids/claude-opus-4-8/index.html`) — **time**: hitstop, combo heat, Phase Lance.
+- Sunseed (`experiments/games/space-combat/asteroids/claude-fable-5/index.html`) — **light economy** on a spherical shell: kindling, eruption, lumen, flare.
+- Coilwake (`experiments/games/space-combat/asteroids/grok-4x-estimated/index.html`) — **mass as weapon** on the planar wrap field: tether latch, sling, rock-on-rock cascade, charge/overcoil. No hitstop, no star-core.
+- Gyrewake (`experiments/games/space-combat/asteroids/grok-4-6/index.html`) — **guidance** on Coilwake's orbital ring: hold-to-lock seekers, corkscrew ion gyres, tempest dump. Gravity weapon removed. Blue-purple ice presentation. No hitstop, no star-core.
+- AetherTwin (`experiments/games/space-combat/asteroids/gemini-3x-estimated/index.html`) — **duality as geometry** in a binary-pulsar belt: position a ship and quantum twin around threats, cleave with the live blade between them, swap endpoints to slice the traversal lane, and spend charge on Quad-Superposition.
 
-Tempest Meridian (`asteroids-gpt-5.6-sol.html`) is a deep quality and fidelity iteration on the guidance axis rather than a sixth identity axis. Its revisions concentrated on projectile correctness and pooling, smarter and longer-lived seekers, a wider ring arena, true camera behavior, spacecraft and thruster presentation, asteroid motion and wrapping, a Polyphemus-inspired gas giant, mineral-colored rings, fractal storm detail, a richer Milky Way, and procedural orbiting moons.
+Tempest Meridian (`experiments/games/space-combat/asteroids/gpt-5-6-sol/planar/index.html`) is a deep quality and fidelity iteration on the guidance axis rather than a sixth identity axis. Its revisions concentrated on projectile correctness and pooling, smarter and longer-lived seekers, a wider ring arena, true camera behavior, spacecraft and thruster presentation, asteroid motion and wrapping, a Polyphemus-inspired gas giant, mineral-colored rings, fractal storm detail, a richer Milky Way, and procedural orbiting moons.
 
 Iterations tried:
 
@@ -255,13 +257,13 @@ Iterations tried:
 - Added AI prompts to the Asteroids source.
 - Added GPT-5 and Grok 4 variants for comparison.
 - Added Glassquall, Sunseed, and Coilwake as full agent comparison variants with honest cameras, director consoles, and distinct signature verbs.
-- Added Gyrewake (`asteroids-grok-4.6.html`) as the Grok 4.6 Coilwake successor: removed tether/sling/overcoil, restored missiles as a lock-and-seek verb (hold to paint, release corkscrew seekers, tempest dump), shifted the palette to ice blue-purple, and upgraded ship/giant/missile/lock presentation without mixing Glassquall time or Sunseed light.
-- Added AetherTwin (`asteroids-gemini.html`) as the Gemini comparison variant: paired the player with a spring-following quantum twin, made the connecting Entanglement Blade the primary spatial weapon, turned Phase Swap into a traversal cleave and recovery move, and used Quad-Superposition as the charged cash-out. Entangled asteroid pairs, blade-seeking leeches, the fifth-wave Gemini Colossus, four cameras, touch controls, procedural WebAudio, and a live director console support that identity.
-- Evolved the Grok 4.6 guidance baseline into Tempest Meridian (`asteroids-gpt-5.6-sol.html`) through repeated professional review and manual visual iteration. The pass fixed swept projectile collision and pool initialization, improved seeker targeting/range, removed weapon collisions at the arena edge, widened the ring field, restored full planet/ring/weather visibility, upgraded the world to a natural gas-giant palette, refined the storm and sky, and replaced the placeholder sun disc with three cratered orbiting moons.
-- Created `asteroids-3d.html` as a byte-identical Tempest Meridian baseline and wrote `ASTEROIDS_3D_GAUNTLET.md` to govern its future conversion from a planar ring arena into coherent 3D flight combat. The prompt treats input, quaternion orientation, world topology, broadphase, swept collision, targeting, AI, cameras, HUD, VFX, and performance as coupled concerns with independent builder/critic loops.
+- Added Gyrewake (`experiments/games/space-combat/asteroids/grok-4-6/index.html`) as the Grok 4.6 Coilwake successor: removed tether/sling/overcoil, restored missiles as a lock-and-seek verb (hold to paint, release corkscrew seekers, tempest dump), shifted the palette to ice blue-purple, and upgraded ship/giant/missile/lock presentation without mixing Glassquall time or Sunseed light.
+- Added AetherTwin (`experiments/games/space-combat/asteroids/gemini-3x-estimated/index.html`) as the Gemini comparison variant: paired the player with a spring-following quantum twin, made the connecting Entanglement Blade the primary spatial weapon, turned Phase Swap into a traversal cleave and recovery move, and used Quad-Superposition as the charged cash-out. Entangled asteroid pairs, blade-seeking leeches, the fifth-wave Gemini Colossus, four cameras, touch controls, procedural WebAudio, and a live director console support that identity.
+- Evolved the Grok 4.6 guidance baseline into Tempest Meridian (`experiments/games/space-combat/asteroids/gpt-5-6-sol/planar/index.html`) through repeated professional review and manual visual iteration. The pass fixed swept projectile collision and pool initialization, improved seeker targeting/range, removed weapon collisions at the arena edge, widened the ring field, restored full planet/ring/weather visibility, upgraded the world to a natural gas-giant palette, refined the storm and sky, and replaced the placeholder sun disc with three cratered orbiting moons.
+- Created `experiments/games/space-combat/asteroids/gpt-5-6-sol/3d/index.html` as a byte-identical Tempest Meridian baseline and wrote `docs/briefs/asteroids-3d-gauntlet.md` to govern its future conversion from a planar ring arena into coherent 3D flight combat. The prompt treats input, quaternion orientation, world topology, broadphase, swept collision, targeting, AI, cameras, HUD, VFX, and performance as coupled concerns with independent builder/critic loops.
 - Upgraded the main Asteroids presentation into Vesper Belt.
 - Compared Vesper Belt against the active Vesper Belt Composer variant. The composer file mostly keeps the same gameplay backbone while adding a stronger director layer: chase/wide/tight/drift camera shots, transparent compact HUDs, shader belt backdrop, nebula dome, color grading, film grain, letterboxing, and live bloom/grade tuning.
-- Upgraded the main `asteroids.html` directly with those lessons instead of leaving them in the comparison variant: directed camera modes, atmospheric belt and nebula framing, transparent HUD surfaces, debug bloom/grade tuning, tighter thrust/drag tuning, and chain scoring for consecutive asteroid breaks.
+- Upgraded the main `experiments/games/space-combat/asteroids/codex/baseline/index.html` directly with those lessons instead of leaving them in the comparison variant: directed camera modes, atmospheric belt and nebula framing, transparent HUD surfaces, debug bloom/grade tuning, tighter thrust/drag tuning, and chain scoring for consecutive asteroid breaks.
 - Manual playtesting flagged the circular map palette as too flat, the ship silhouette as underdesigned, and the nose vector as pointless. The follow-up pass enriched the field ring palette, sculpted the ship with stronger wings/tail/cockpit/engine pods, replaced the nose vector with a detached aiming reticule, and added a visible ship gravity aura that gently pulls powerups toward the player.
 - Manual playtesting then flagged the ring map as too disco and the engines/explosions as underpowered. The follow-up pass moved the field palette into colder cyan/blue/ice/violet space colors, enlarged the engine pods, added stronger animated thruster cones and exhaust particles, and made destroyed asteroids burst into spinning triangular shard meshes plus cool shock rings.
 - The camera pass replaced the old Tactical overhead framing with a true 1st-person cockpit camera, first-person-only crosshairs, hidden external ship geometry in that mode, and a clearer `3rd-Person` label for the external camera.
@@ -279,7 +281,7 @@ Future priority: improve feel before adding more mechanics. Ship acceleration, d
 
 ### Vectorwing: Rift Patrol
 
-File: `starfox.html`
+File: `experiments/games/space-combat/vectorwing/index.html`
 
 The Starfox-style experiment explored 3D flight combat and rail-shooter energy. It remains a useful reference for camera motion, spatial movement, and arcade presentation.
 
@@ -289,7 +291,7 @@ Future direction: tighten movement feel, target readability, enemy timing, and f
 
 ### 3D Audio Meter
 
-File: `3d-audio-meter.html`
+File: `experiments/audio/meters/audio-meter/index.html`
 
 An early audio visualization experiment focused on a 3D meter concept. Useful as a simple baseline for audio-reactive WebGL.
 
@@ -297,7 +299,7 @@ Key lesson: audio tools need clear signal hierarchy and immediate readability be
 
 ### Matrix Audio Visualizer
 
-File: `matrix-audio-visualizer.html`
+File: `experiments/audio/visualizers/matrix/index.html`
 
 A themed audio visualizer using a Matrix-inspired presentation. This tested how quickly a strong visual reference can give an otherwise simple visualizer identity.
 
@@ -305,7 +307,7 @@ Key lesson: theme can help, but the signal response still needs to feel tied to 
 
 ### Fractal Music Visualizer
 
-File: `fractal-music-visualizer.html`
+File: `experiments/audio/visualizers/fractal-original/index.html`
 
 The original fractal/audio visualizer direction. It opened the path toward more expressive waveform and fractal engines.
 
@@ -313,7 +315,7 @@ Key lesson: fractal visuals become stronger when music response influences struc
 
 ### MandelTone Engine
 
-File: `fractal-music-visualizer-v2.html`
+File: `experiments/audio/visualizers/mandeltone/index.html`
 
 MandelTone pushed the fractal visualizer into a more named, engine-like artifact with stronger presentation.
 
@@ -321,7 +323,7 @@ Key lesson: naming and interface polish can turn a visual effect into a more coh
 
 ### Waveglyph Engine
 
-File: `fractal-music-visualizer-v3.html`
+File: `experiments/audio/visualizers/waveglyph/index.html`
 
 Waveglyph continued the waveform-driven visualizer line and moved further toward expressive, named systems.
 
@@ -329,7 +331,7 @@ Key lesson: the best visualizers should feel like instruments, not screensavers.
 
 ### Auralith Mastering Console
 
-File: `mastering-console-visualizer.html`
+File: `experiments/audio/consoles/auralith/index.html`
 
 Auralith Mastering Console tested an audio-production metaphor: signal chain, mastering observatory, meters, and instrument-like diagnostics.
 
@@ -339,7 +341,7 @@ Key lesson: technical UI metaphors work best when the readouts are dense but org
 
 ### Original Ball Physics
 
-File: `ball-physics-simulation.html`
+File: `experiments/simulations/kinetic-containment/original/index.html`
 
 The original r128 global-script ball-physics container demo. It remains available for comparison against Kinetic Containment.
 
@@ -367,9 +369,9 @@ The source of record should live in this git repository, especially under `webgl
 
 ## Tempest Meridian 3D Gauntlet
 
-File: `asteroids-3d.html`
+File: `experiments/games/space-combat/asteroids/gpt-5-6-sol/3d/index.html`
 
-The byte-identical Tempest Meridian baseline was converted from an annular XZ combat deck into a real 3D flight-combat shell without changing `asteroids-gpt-5.6-sol.html`.
+The byte-identical Tempest Meridian baseline was converted from an annular XZ combat deck into a real 3D flight-combat shell without changing `experiments/games/space-combat/asteroids/gpt-5-6-sol/planar/index.html`.
 
 Implemented spatial contract:
 
@@ -406,7 +408,7 @@ Manual playtesting is still required for flight feel, camera comfort, live WebGL
 
 ## Astra Meridian (2026-09-09)
 
-File: `asteroids-3d-astra.html`; source: `asteroids-3d.html`.
+File: `experiments/games/space-combat/asteroids/gpt-6-astra-estimated/index.html`; source: `experiments/games/space-combat/asteroids/gpt-5-6-sol/3d/index.html`.
 
 Started with an exact copy (SHA-256 `827025e437eaf8a126139afb8c6b6ab8894206ea406b04ba37b010977bf9e011`), then developed a separate piloting/fire-control variant. The original, its world art, and its workbench remain intact.
 
@@ -414,7 +416,7 @@ Started with an exact copy (SHA-256 `827025e437eaf8a126139afb8c6b6ab8894206ea406
 - Added switchable flight assist, inertial turning, reserve-powered boost with smooth momentum retention, and independent all-vector braking. `S` deliberately remains retro thrust; `X` brakes.
 - Added fixed 120 Hz simulation, cadence remainder preservation, real sphere-entry times, relative-motion sweeps, broadphase coverage for bosses and new fragments, and full-segment piercing. Guns converge on the predicted intercept within the assist cone; firing is explicit.
 - Kept the giant, fractal storm, rings, moons, ice asteroid appearance, seeker/Tempest loop, upgrades, and pooled effects. Added speed-responsive camera FOV and a single-batch world-space dust layer, without another postprocessing pass.
-- Split HUD and test work into independent ownership, then commissioned an independent baseline critic and fresh complete-artifact critic. Integration and verification results are tracked in [ASTRA_WORKBENCH.md](ASTRA_WORKBENCH.md).
+- Split HUD and test work into independent ownership, then commissioned an independent baseline critic and fresh complete-artifact critic. Integration and verification results are tracked in [ASTRA_WORKBENCH.md](../workbenches/astra-meridian.md).
 - The complete-artifact review caught rearward missile painting, maximum-tier projectile-pool exhaustion, fallback click/focus behavior, mixed-input firing cancellation, and a mislabeled combo readout. The second independent pass reproduced their fixes, including complete salvos at every tier and 161/168 peak slots at MK7. Those checks are CPU/logic evidence, not rendered performance or visual approval.
 - Final verification: 77 production-module Node regressions pass with zero failures/skips, plus JavaScript syntax, unique DOM IDs, and unchanged-source checksum checks. No browser automation or GPU playtesting was performed.
 
@@ -429,7 +431,7 @@ Lesson under test: precise piloting depends on agreement between motion, camera,
 - Reworked the Milky Way, gas giant, ring profiles, and moon surfaces with cached procedural DataTextures, filtered sampling, and inexpensive runtime lighting/animation. Added time-based adaptive resolution, area/dimension caps, particle detail tiers, and slow recovery probes targeting 60 FPS. Kept the giant's visible sphere consistent with its collider.
 - Replaced individual debris meshes with one instanced triangle batch. Pool transforms/colors/alpha remain CPU-inspectable; graphics tests must not mistake a populated buffer for validated GPU pixels.
 - Independent integration review reproduced distorted wide-screen rim bearings, coincident lead-label overlap, ready styling during gun cooldown, and respawn exhaust stretching over 100 world units. All four were fixed and independently rechecked. The debris instancing review also caught missing distance fog, now restored using Three.js shader chunks.
-- Final verification: 111 production-module regressions pass, zero failures/skips, independently rerun by the lead. The suite includes the review corrections, actual wing-rocket impacts, multi-target salvos, pool exhaustion/reuse, spherical effects, retro burns, warp history/lock invalidation, adaptive pixel budgets, instanced debris, and existing flight/input/collision contracts. Measured workloads and manual-only limits are recorded in [ASTRA_WORKBENCH.md](ASTRA_WORKBENCH.md).
+- Final verification: 111 production-module regressions pass, zero failures/skips, independently rerun by the lead. The suite includes the review corrections, actual wing-rocket impacts, multi-target salvos, pool exhaustion/reuse, spherical effects, retro burns, warp history/lock invalidation, adaptive pixel budgets, instanced debris, and existing flight/input/collision contracts. Measured workloads and manual-only limits are recorded in [ASTRA_WORKBENCH.md](../workbenches/astra-meridian.md).
 
 Performance lesson: bound actual work and measure the actual production update path. Texture preparation costs startup time and memory but removes repeated fragment work; instancing reduces draw submissions; dynamic resolution reduces pixel load. None establishes a universal FPS guarantee. CPU-only timing, shader inspection, manual visual judgment, and real GPU frame timing are separate kinds of evidence.
 
@@ -445,7 +447,7 @@ Lesson: test whether a homing weapon actually completes representative intercept
 
 ### Gas Giant Cloud Structure
 
-After positive manual playtesting, the user deferred the proposed 3D dogfighting encounter to focus on the planet. That idea is pinned in [ASTRA_WORKBENCH.md](ASTRA_WORKBENCH.md): one interceptor with readable attack runs, evasion, recovery, and combat above/below the rings, before adding missions or more enemy classes.
+After positive manual playtesting, the user deferred the proposed 3D dogfighting encounter to focus on the planet. That idea is pinned in [ASTRA_WORKBENCH.md](../workbenches/astra-meridian.md): one interceptor with readable attack runs, evasion, recovery, and combat above/below the rings, before adding missions or more enemy classes.
 
 The cloud pass uses [NASA/Juno cloud imagery](https://www.jpl.nasa.gov/images/pia23610-mocha-swirls-in-jupiters-turbulent-atmosphere/) as a morphology reference while preserving the fictional blue-majority palette, tan/rust accents, and compact red storm. Unequal belts share cloud material with nested vortices, torn boundaries, branching crests, and folded dark channels. The first generated texture revealed overly regular eddy spacing; varied clusters, asymmetric deformation, and smaller daughter vortices replaced it. The red storm remains filled rather than becoming a dark pupil or a clean spiral overlay.
 
@@ -471,15 +473,15 @@ The planet's mipmapped shadow lookup was also inside nonuniform fragment branche
 
 Independent review then reproduced two smaller but concrete failures. Float32 normalization could push a normal/view dot product just above one, giving fractional rim-lighting powers a negative base; planet, atmosphere, and spherical missile-pulse rim bases are now clamped. Circular inside/outside tests also disagreed with the ring's actual polygon walls in a thin radial strip; containment now follows those facets. New tests use production mesh normals and real ray intersections to retain both corrections.
 
-Nonbrowser regressions cover profile roughness, shadow texture bounds and shader sampling contracts, actual front/back/inside ray intersections, and the distinction between legitimate foreground rings and far-side planetary occlusion. These identify and protect concrete data/geometry/shader contracts; they do not prove that the reported GPU flicker is gone. Final results and independent review are recorded in [ASTRA_WORKBENCH.md](ASTRA_WORKBENCH.md).
+Nonbrowser regressions cover profile roughness, shadow texture bounds and shader sampling contracts, actual front/back/inside ray intersections, and the distinction between legitimate foreground rings and far-side planetary occlusion. These identify and protect concrete data/geometry/shader contracts; they do not prove that the reported GPU flicker is gone. Final results and independent review are recorded in [ASTRA_WORKBENCH.md](../workbenches/astra-meridian.md).
 
 Lesson: translucent top/bottom layers can double a fine pattern, and a physically motivated shadow can still read like a decal if it copies the display texture exactly. Treat visible surface detail, integrated optical depth, and shadow softness as different representations. Keep derivative-dependent texture reads out of divergent fragment control flow; bound fractional powers even when normalized vectors are theoretically safe. A square artifact is not necessarily a particle sprite. Do not equate a passing CPU geometry or arithmetic test with rendered visual approval.
 
 ## AetherTwin: Singularity (Gemini 3.8 Flash)
 
-File: `asteroids-gemini-3.8-flash.html`
+File: `experiments/games/space-combat/asteroids/gemini-3-8-flash/index.html`
 
-AetherTwin: Singularity is built by Gemini 3.8 Flash as the ultimate frontier benchmark for asteroids combat in the repository. It evolves the **duality as geometry** identity into a complete, high-fidelity experience matching and surpassing the standard set by `asteroids-gpt-5.6-sol.html`.
+AetherTwin: Singularity is built by Gemini 3.8 Flash as the ultimate frontier benchmark for asteroids combat in the repository. It evolves the **duality as geometry** identity into a complete, high-fidelity experience matching and surpassing the standard set by `experiments/games/space-combat/asteroids/gpt-5-6-sol/planar/index.html`.
 
 Core Systems:
 - **Binary Celestial System**: Features Pulsar Alpha (Cyan Magnetar) and Pulsar Omega (Magenta Singularity) with procedural corona, event horizon shaders, relativistic polar jets, a Doppler-beamed accretion disk, procedural starfields, and orbital dust lanes.
@@ -495,7 +497,7 @@ Core Systems:
 
 ## ARGON // Armillary (Gemini 4 Argon)
 
-File: `asteroids-argon.html`; regressions: `tests/asteroids-argon.test.mjs`
+File: `experiments/games/space-combat/asteroids/gemini-4-argon/index.html`; regressions: `tests/experiments/asteroids/asteroids-argon.test.mjs`
 
 Lineage, stated plainly: the engine is Astra Meridian's, assembled by an anchor-asserted build that copies Astra's module and edits it in place (every anchor must match exactly once or the build aborts). Flight, swept collisions, predictive guns, wingtip rockets, seekers, the combat HUD, celestial bakes, pools and adaptive budgets are Astra's. Earlier "Argon Wake" drafts were overwritten in place, never committed, and judged too close to other agents' variants; none of their claims (Hermite loft, analytic reflections, triplanar grain) describe this build.
 

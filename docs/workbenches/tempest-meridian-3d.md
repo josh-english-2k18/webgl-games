@@ -1,11 +1,13 @@
+> Historical evidence: paths were updated during the 2026-11-08 reorganization. Findings, test counts, and task state belong to the revisions/scopes named below. Use the [current artifact dossier](../experiments/asteroids/tempest-3d.md) for current routing; this record does not authorize resuming an old workflow.
+
 # Asteroids 3D Gauntlet Workbench
 
-Lead executed real builder/critic waves on `asteroids-3d.html`. Playtest is user-owned (no Chrome). **No final success.**
+Lead executed real builder/critic waves on `experiments/games/space-combat/asteroids/gpt-5-6-sol/3d/index.html`. Playtest is user-owned (no Chrome). **No final success.**
 
 ## Baseline and target
 
-- Source baseline: `asteroids-gpt-5.6-sol.html` — SHA-256 `d7b7665fa2e6035e7f7fa9145a908bfe3258d7b7d6323f1653539abd6032fb2f` (unchanged)
-- Target: `asteroids-3d.html`
+- Source baseline: `experiments/games/space-combat/asteroids/gpt-5-6-sol/planar/index.html` — SHA-256 `d7b7665fa2e6035e7f7fa9145a908bfe3258d7b7d6323f1653539abd6032fb2f` (unchanged)
+- Target: `experiments/games/space-combat/asteroids/gpt-5-6-sol/3d/index.html`
 
 ## Active loop
 

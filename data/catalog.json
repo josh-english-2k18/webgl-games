@@ -1,0 +1,2067 @@
+{
+  "schema_version": 2,
+  "repository_url": "https://github.com/josh-english-2k18/webgl-games",
+  "site_url": "https://josh-english-2k18.github.io/webgl-games/",
+  "experiments": [
+    {
+      "id": "prismalith",
+      "name": "Prismalith Engine",
+      "path": "experiments/particles/morphing/prismalith/index.html",
+      "category": "particles",
+      "role": "iteration",
+      "summary": "Dense morphing forms, constellation links, and restrained bloom.",
+      "intent": "Can a particle field feel like a named, expressive instrument?",
+      "controls": "Choose a form; try previous/next, auto morph, links, energy, and bloom.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [
+        {
+          "id": "holograph",
+          "relationship": "evolves the original prototype",
+          "kind": "iteration"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "The recorded visual benchmark for this collection. Shape palettes and forms live in the shapes array; preserve readable density and a strong default frame.",
+      "references": [
+        "docs/design/philosophy.md",
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__holographV2Ready"
+        ]
+      },
+      "introduced": {
+        "commit": "06ec2905020b0ac83245a7dddc5d3a2a91cbc21d",
+        "date": "2026-05-11"
+      },
+      "legacy_paths": [
+        "holograph-particle-morphing-v2.html"
+      ],
+      "family": "morphing",
+      "docs": "docs/experiments/morphing/prismalith.md",
+      "contracts": [],
+      "symbols": [
+        "shapes",
+        "setShape",
+        "state"
+      ],
+      "tests": []
+    },
+    {
+      "id": "holograph",
+      "name": "Holograph Particle Morphing",
+      "path": "experiments/particles/morphing/holograph/index.html",
+      "category": "particles",
+      "role": "original",
+      "summary": "The original holographic particle-morphing sketch.",
+      "intent": "What does the first particle-form concept look like before the polished instrument?",
+      "controls": "Use the on-page form and effect controls; compare the result with Prismalith.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Preserve the original alongside v2. The source has no HTML title or readiness assignment; those absences are catalog facts, not a reason to alter this baseline.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/",
+          "https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&display=swap"
+        ],
+        "ready_flags": []
+      },
+      "introduced": {
+        "commit": "06ec2905020b0ac83245a7dddc5d3a2a91cbc21d",
+        "date": "2026-05-11"
+      },
+      "legacy_paths": [
+        "holograph-particle-morphing.html"
+      ],
+      "family": "morphing",
+      "docs": "docs/experiments/morphing/holograph.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "causal-field",
+      "name": "Causal Field",
+      "path": "experiments/particles/systems/causal-field/index.html",
+      "category": "particles",
+      "role": "experiment",
+      "summary": "Subsystem clouds, attention routes, memory loops, and activation injection.",
+      "intent": "Can visible spatial structure make an abstract neural system inspectable?",
+      "controls": "Switch modes, click a subsystem, then try Inject, Surge, Reset, labels, inference load, and temperature.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Subsystem specs are in moduleSpecs, generated routes in pathways, and modes in scenarios. This is an explanatory model, not a measurement of a real neural network.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__causalFieldReady"
+        ]
+      },
+      "introduced": {
+        "commit": "06ec2905020b0ac83245a7dddc5d3a2a91cbc21d",
+        "date": "2026-05-11"
+      },
+      "legacy_paths": [
+        "causal-field.html"
+      ],
+      "family": "systems",
+      "docs": "docs/experiments/systems/causal-field.md",
+      "contracts": [],
+      "symbols": [
+        "moduleSpecs",
+        "pathways",
+        "scenarios"
+      ],
+      "tests": []
+    },
+    {
+      "id": "signal-city",
+      "name": "Signal City",
+      "path": "experiments/particles/systems/signal-city/index.html",
+      "category": "particles",
+      "role": "experiment",
+      "summary": "A miniature systems city with traffic, weather, load, and recovery.",
+      "intent": "Can an environmental metaphor make system pressure legible?",
+      "controls": "Choose a mode, inspect a building, and use Pulse, Storm, Reset, labels, traffic, and weather.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Keep districtSpecs, routes, and modes as the organizing structures; buildings and traffic should explain system behavior.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__signalCityReady"
+        ]
+      },
+      "introduced": {
+        "commit": "06ec2905020b0ac83245a7dddc5d3a2a91cbc21d",
+        "date": "2026-05-11"
+      },
+      "legacy_paths": [
+        "signal-city.html"
+      ],
+      "family": "systems",
+      "docs": "docs/experiments/systems/signal-city.md",
+      "contracts": [],
+      "symbols": [
+        "districtSpecs",
+        "routes",
+        "modes"
+      ],
+      "tests": []
+    },
+    {
+      "id": "gravity-loom",
+      "name": "Gravity Loom",
+      "path": "experiments/particles/gravity-loom/index.html",
+      "category": "particles",
+      "role": "experiment",
+      "summary": "Masses weave dense threads and moving shuttle traffic.",
+      "intent": "Can the shared design philosophy produce an expressive mass-thread instrument?",
+      "controls": "Select a mass; try Pulse, Knot, Unwind, mode presets, strands, tension, gravity, and flow.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Recorded playtesting praised the visual craft and HUD but found the concept less exciting than the strongest particle experiments. Keep craft and concept strength as separate judgments. Use nodeSpecs, modes, strands, packets, and state.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__gravityLoomReady"
+        ]
+      },
+      "introduced": {
+        "commit": "b8d009be3f9757c2a2077768fcf8dca8a4f5933a",
+        "date": "2026-05-17"
+      },
+      "legacy_paths": [
+        "gravity-loom.html"
+      ],
+      "family": "gravity-loom",
+      "docs": "docs/experiments/gravity-loom/gravity-loom.md",
+      "contracts": [],
+      "symbols": [
+        "nodeSpecs",
+        "modes",
+        "strands",
+        "packets",
+        "state"
+      ],
+      "tests": []
+    },
+    {
+      "id": "vector-bloom",
+      "name": "Vector Bloom",
+      "path": "experiments/particles/vector-bloom/main/index.html",
+      "category": "particles",
+      "role": "experiment",
+      "summary": "Shape particle streams through bloom gates while managing overload.",
+      "intent": "Can the particle-instrument language sustain a playable loop with pressure and consequences?",
+      "controls": "Drag force nodes; choose a node type, add nodes, Pulse or Vent, and adjust flow, field radius, and gate tension.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "docs/history/development-log.md records the implementation and acceptance question, but says a manual playtest of the main loop has not been recorded.",
+      "notes": "Gates, overload wells, score, and stability should remain readable. Particle state uses typed arrays; typeSpecs and modeSpecs define the controls.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js"
+        ],
+        "ready_flags": [
+          "__vectorBloomReady"
+        ]
+      },
+      "introduced": {
+        "commit": "858caa050c4e7d325f94a879b11b4f11daa4bc10",
+        "date": "2026-05-25"
+      },
+      "legacy_paths": [
+        "vector-bloom.html"
+      ],
+      "family": "vector-bloom",
+      "docs": "docs/experiments/vector-bloom/vector-bloom.md",
+      "contracts": [],
+      "symbols": [
+        "typeSpecs",
+        "modeSpecs",
+        "state"
+      ],
+      "tests": []
+    },
+    {
+      "id": "vector-bloom-grok",
+      "name": "Vector Bloom Grok",
+      "path": "experiments/particles/vector-bloom/grok/index.html",
+      "category": "particles",
+      "role": "comparison",
+      "summary": "A feedback-focused field instrument with links, combos, and pressure cues.",
+      "intent": "What does a professional game-loop feedback pass add to the particle instrument?",
+      "controls": "Drag nodes; try Link/Unlink, Pulse, Vent, Pause, Help, coherence bias, and Shift+R to reset.",
+      "provenance": "Grok-built comparison; reviewed fixes and follow-up work are recorded in docs/history/development-log.md.",
+      "lineage": [
+        {
+          "id": "vector-bloom",
+          "relationship": "comparison variant",
+          "kind": "design-comparison"
+        }
+      ],
+      "verification": "Recorded static reviews checked shortcuts, node visuals, link math, DOM controls, circular particles, and readiness; they do not establish play feel.",
+      "notes": "Preserve the Shift+R early return, selected-node visual rebuilding, and vertex-based resonance-link draw ranges. Surface feedback still needs to strengthen the loop.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js"
+        ],
+        "ready_flags": [
+          "__vectorBloomGrokReady"
+        ]
+      },
+      "introduced": {
+        "commit": "858caa050c4e7d325f94a879b11b4f11daa4bc10",
+        "date": "2026-05-25"
+      },
+      "legacy_paths": [
+        "vector-bloom-grok.html"
+      ],
+      "family": "vector-bloom",
+      "docs": "docs/experiments/vector-bloom/vector-bloom-grok.md",
+      "contracts": [
+        "Shift+R reset returns before mode shortcuts run.",
+        "Selected-node type changes rebuild the visual.",
+        "Resonance link draw ranges count vertices, not buffer components."
+      ],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "vector-bloom-composer",
+      "name": "Vector Bloom Composer",
+      "path": "experiments/particles/vector-bloom/composer/index.html",
+      "category": "particles",
+      "role": "comparison",
+      "summary": "Camera shots, projected labels, a flow backdrop, bloom, and grading.",
+      "intent": "How much can directed framing improve particle-flow legibility?",
+      "controls": "Use the field controls, camera shots, bloom, and grade; drag nodes in the canvas.",
+      "provenance": "Composer 2.5 attribution is recorded in the earlier README and docs/history/development-log.md.",
+      "lineage": [
+        {
+          "id": "vector-bloom",
+          "relationship": "cinematic comparison",
+          "kind": "design-comparison"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Keep film grain, letterboxing, transparent controls, and directed cameras coherent. This variant is less game-complete than the Grok pass; cinematic quality is a separate axis from game-loop depth.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/",
+          "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+        ],
+        "ready_flags": [
+          "__vectorBloomComposerReady"
+        ]
+      },
+      "introduced": {
+        "commit": "00043512778452b4d5e3dc0997bf8e2a25b30877",
+        "date": "2026-05-29"
+      },
+      "legacy_paths": [
+        "vector-bloom-composer.html"
+      ],
+      "family": "vector-bloom",
+      "docs": "docs/experiments/vector-bloom/vector-bloom-composer.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "kinetic-containment",
+      "name": "Kinetic Containment",
+      "path": "experiments/simulations/kinetic-containment/main/index.html",
+      "category": "simulation",
+      "role": "iteration",
+      "summary": "A floating chamber of small blue bodies with real body-body collisions.",
+      "intent": "Can density, collision response, and instrument-like controls improve a basic physics demo?",
+      "controls": "Switch Contain/Orbit/Pressure/Breach; inspect a body; try Pulse, Vortex, Cool, count, heat, gravity, and bounce.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [
+        {
+          "id": "ball-physics",
+          "relationship": "polished v2",
+          "kind": "iteration"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Defaults: 320 bodies, maximum 640, gravity 0, varied blue palettes and radii. Keep substepped collision resolution and spatialGrid/cellSize broadphase tuning; preserve the original.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__ballPhysicsReady",
+          "__kineticContainmentReady"
+        ]
+      },
+      "introduced": {
+        "commit": "b8d009be3f9757c2a2077768fcf8dca8a4f5933a",
+        "date": "2026-05-17"
+      },
+      "legacy_paths": [
+        "ball-physics-simulation-v2.html"
+      ],
+      "family": "kinetic-containment",
+      "docs": "docs/experiments/kinetic-containment/kinetic-containment.md",
+      "contracts": [],
+      "symbols": [
+        "createBody",
+        "cellSize",
+        "spatialGrid",
+        "state"
+      ],
+      "tests": []
+    },
+    {
+      "id": "ball-physics",
+      "name": "3D Ball Physics Simulation",
+      "path": "experiments/simulations/kinetic-containment/original/index.html",
+      "category": "simulation",
+      "role": "original",
+      "summary": "The original rotating-container ball-physics demo.",
+      "intent": "What does the simple container baseline contribute to the later chamber?",
+      "controls": "Open the scene and compare the container and bouncing bodies with Kinetic Containment.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Preserved global-script Three.js r128 baseline, with no readiness flag.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+        ],
+        "ready_flags": []
+      },
+      "introduced": {
+        "commit": "8c08903f292620eb787e787950196a7ce74197e0",
+        "date": "2025-02-04"
+      },
+      "legacy_paths": [
+        "ball-physics-simulation.html"
+      ],
+      "family": "kinetic-containment",
+      "docs": "docs/experiments/kinetic-containment/ball-physics.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "barycentric-dawn",
+      "name": "Barycentric Dawn",
+      "path": "experiments/simulations/barycentric-dawn/main/index.html",
+      "category": "simulation",
+      "role": "experiment",
+      "summary": "Two stars and a planet in a scaled Newtonian three-body field.",
+      "intent": "Can force layers clarify a live orbital simulation instead of merely decorating it?",
+      "controls": "Choose a regime; try Pause, Flare, Reset, trails, labels, fields, time scale, gravity, troposphere, magnetosphere, and solar wind.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Gravity is red; magnetosphere flow is cyan/green. Keep continuous body-local birth/death streamlines, bounded particle interaction, and visible particles. Avoid fixed squares, haystack arrows, spiderweb lines, dust piles, moth orbits, barycenter rain, and chasing fog. Bodies use createBody; force integration uses integrate and computeAccelerations.",
+      "references": [
+        "docs/design/philosophy.md",
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__barycentricDawnReady"
+        ]
+      },
+      "introduced": {
+        "commit": "5c75c8d87855017c6a890fb47058072e5bc753b2",
+        "date": "2026-05-18"
+      },
+      "legacy_paths": [
+        "barycentric-dawn.html"
+      ],
+      "family": "barycentric-dawn",
+      "docs": "docs/experiments/barycentric-dawn/barycentric-dawn.md",
+      "contracts": [],
+      "symbols": [
+        "presets",
+        "createBody",
+        "integrate",
+        "computeAccelerations",
+        "state"
+      ],
+      "tests": []
+    },
+    {
+      "id": "barycentric-composer",
+      "name": "Barycentric Dawn Composer",
+      "path": "experiments/simulations/barycentric-dawn/composer/index.html",
+      "category": "simulation",
+      "role": "comparison",
+      "summary": "The orbital suite with cinematic cameras, grade, and lens streaks.",
+      "intent": "Can cinematic framing preserve the same physical legibility?",
+      "controls": "Choose a regime and camera shot; use the simulation controls plus bloom and grade.",
+      "provenance": "Composer 2.5 attribution is recorded in the earlier README and docs/history/development-log.md.",
+      "lineage": [
+        {
+          "id": "barycentric-dawn",
+          "relationship": "cinematic comparison",
+          "kind": "design-comparison"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Preserve the force layers as well as the nebula backdrop, letterboxing, and directed framing.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/",
+          "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+        ],
+        "ready_flags": [
+          "__barycentricDawnComposerReady"
+        ]
+      },
+      "introduced": {
+        "commit": "72d604541d030a7c541536d7f8e7be7c35e20f84",
+        "date": "2026-05-22"
+      },
+      "legacy_paths": [
+        "barycentric-dawn-composer.html"
+      ],
+      "family": "barycentric-dawn",
+      "docs": "docs/experiments/barycentric-dawn/barycentric-composer.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "barycentric-agy",
+      "name": "Barycentric Dawn AGY",
+      "path": "experiments/simulations/barycentric-dawn/observatory/index.html",
+      "category": "simulation",
+      "role": "comparison",
+      "summary": "An observatory view with probe injection, telemetry, and an energy graph.",
+      "intent": "Can observatory instrumentation make orbital regimes and integration behavior inspectable?",
+      "controls": "Try regimes, Solar Flare, Inject Probe, Hard Reset, the energy graph, Debug, time expansion, gravity, luminance threshold, and mobile HUD.",
+      "provenance": "Gemini 3.5 Flash on Antigravity CLI attribution is recorded in the earlier README and docs/history/development-log.md.",
+      "lineage": [
+        {
+          "id": "barycentric-dawn",
+          "relationship": "observatory comparison",
+          "kind": "design-comparison"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Fixed-timestep regimes, compact telemetry, debug vectors, and probe behavior define this comparison. No dedicated readiness flag is present; add one only if a future test needs it.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/",
+          "https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap"
+        ],
+        "ready_flags": []
+      },
+      "introduced": {
+        "commit": "72d604541d030a7c541536d7f8e7be7c35e20f84",
+        "date": "2026-05-22"
+      },
+      "legacy_paths": [
+        "barycentric-dawn-agy.html"
+      ],
+      "family": "barycentric-dawn",
+      "docs": "docs/experiments/barycentric-dawn/barycentric-agy.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "vesper-belt",
+      "name": "Asteroids — Codex · baseline",
+      "path": "experiments/games/space-combat/asteroids/codex/baseline/index.html",
+      "category": "space",
+      "role": "experiment",
+      "summary": "Planar wrap-around Asteroids with waves, shields, heat, missiles, and upgrades.",
+      "intent": "Can the familiar shooter become a coherent flight/combat instrument?",
+      "controls": "New Run; use thrust/rotate/brake, Fire, Missile, Pause, camera choices, and the Debug console.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Preserve the wave/shield/heat/missile/pickup backbone. The base version already absorbed camera, transparent HUD, atmosphere, grading, engine, and shard-feedback lessons from comparisons. Feel remains the priority.",
+      "references": [
+        "docs/design/philosophy.md",
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__vesperBeltReady"
+        ]
+      },
+      "introduced": {
+        "commit": "b466e5235f450ed9d379b4517e527f7ed1503974",
+        "date": "2024-10-28"
+      },
+      "legacy_paths": [
+        "asteroids.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/vesper-belt.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": [],
+      "artifact_title": "Vesper Belt",
+      "model": {
+        "name": "Codex",
+        "version": null,
+        "label": "Codex · baseline",
+        "status": "unversioned",
+        "basis": "The current baseline was iterated in the Codex workflow, but the original 2024 builder and later exact model versions are not recoverable from the recorded history."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "vesper-composer",
+      "name": "Asteroids — Composer 2.5",
+      "path": "experiments/games/space-combat/asteroids/composer-2-5/index.html",
+      "category": "space",
+      "role": "comparison",
+      "summary": "The Vesper combat loop with cinematic shots, a belt backdrop, and grade.",
+      "intent": "What can the same combat backbone gain from a stronger director layer?",
+      "controls": "Use flight and camera buttons; open Debug for bloom and grade.",
+      "provenance": "Composer 2.5 attribution is recorded in the earlier README and docs/history/development-log.md.",
+      "lineage": [
+        {
+          "id": "vesper-belt",
+          "relationship": "cinematic comparison",
+          "kind": "design-comparison"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Post-processing, nebula framing, denser stars, film grain, and letterboxing are the comparison frame. Presentation does not establish better movement or combat feel.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/",
+          "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+        ],
+        "ready_flags": [
+          "__vesperBeltComposerReady"
+        ]
+      },
+      "introduced": {
+        "commit": "cfa1c734bcc33ad5468b7fa62bf8324e859efde6",
+        "date": "2026-05-29"
+      },
+      "legacy_paths": [
+        "asteroids-composer.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/vesper-composer.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": [],
+      "artifact_title": "Vesper Belt Composer",
+      "model": {
+        "name": "Composer",
+        "version": "2.5",
+        "label": "Composer 2.5",
+        "status": "recorded",
+        "basis": "Composer 2.5 is explicitly attributed in the pre-organization README."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "glassquall",
+      "name": "Asteroids — Claude Opus 4.8",
+      "path": "experiments/games/space-combat/asteroids/claude-opus-4-8/index.html",
+      "category": "space",
+      "role": "comparison",
+      "summary": "Time as a weapon: hitstop, combo heat, and a charged Phase Lance.",
+      "intent": "Can every system reinforce the half-second around a kill?",
+      "controls": "Fire, hold to charge the lance, then use Lance; try cameras, touch controls, and director sliders.",
+      "provenance": "Claude Opus 4.8 attribution and a scout/design plus adversarial review workflow are recorded in the earlier README.",
+      "lineage": [
+        {
+          "id": "vesper-belt",
+          "relationship": "time-focused comparison",
+          "kind": "design-comparison"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Adds Shardlings, homing Singers, iron-vein rocks, a fifth-wave Prism-Core, and rim threat cues. Keep hitstop and bullet-time tied to this identity.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__glassquallReady"
+        ]
+      },
+      "introduced": {
+        "commit": "e6e337051140511b8430205816ce0662961cc076",
+        "date": "2026-06-22"
+      },
+      "legacy_paths": [
+        "asteroids-claude.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/glassquall.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": [],
+      "artifact_title": "Glassquall",
+      "model": {
+        "name": "Claude Opus",
+        "version": "4.8",
+        "label": "Claude Opus 4.8",
+        "status": "recorded",
+        "basis": "Claude Opus 4.8 is explicitly attributed in the pre-organization README."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "sunseed",
+      "name": "Asteroids — Claude Fable 5",
+      "path": "experiments/games/space-combat/asteroids/claude-fable-5/index.html",
+      "category": "space",
+      "role": "comparison",
+      "summary": "A spherical shell around a star-core; light is both fuel and shared economy.",
+      "intent": "Can continuous movement and light triage create a distinct combat loop?",
+      "controls": "Fire; use Flare (E/Shift, right-click, or touch); skim rocks for lumen; choose Skim/Cockpit/Halo/Drift and tune the director.",
+      "provenance": "Claude Fable 5 attribution with adversarial review is recorded in the earlier README.",
+      "lineage": [
+        {
+          "id": "vesper-belt",
+          "relationship": "spherical light-economy comparison",
+          "kind": "design-comparison"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Kills feed embers to kindling or lumen; full kindling erupts across the shell. Duskwings steal embers and an Occluder damps kindling every fifth wave. No hitstop or slow motion by design.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__sunseedReady"
+        ]
+      },
+      "introduced": {
+        "commit": "d5b610c3e56fe0bbdc2cea31c8c6b8914140f470",
+        "date": "2026-07-10"
+      },
+      "legacy_paths": [
+        "asteroids-fable.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/sunseed.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": [],
+      "artifact_title": "Sunseed",
+      "model": {
+        "name": "Claude Fable",
+        "version": "5",
+        "label": "Claude Fable 5",
+        "status": "recorded",
+        "basis": "Claude Fable 5 is explicitly attributed in the pre-organization README."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "coilwake",
+      "name": "Asteroids — Grok 4.x ≈",
+      "path": "experiments/games/space-combat/asteroids/grok-4x-estimated/index.html",
+      "category": "space",
+      "role": "comparison",
+      "summary": "Mass as ammunition: tether, sling, cascades, and a charged Overcoil.",
+      "intent": "Can rocks become a spatial weapon rather than just targets?",
+      "controls": "Use Tether (E/M/Shift or touch) to latch and sling; build cascade charge; explore cameras and director controls.",
+      "provenance": "Grok attribution is recorded in README/DEV_LOG; an exact model version is not established there.",
+      "lineage": [
+        {
+          "id": "vesper-belt",
+          "relationship": "mass-weapon comparison",
+          "kind": "design-comparison"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Combat wraps on a plane above a gas-giant ring theater. Leeches siphon charge, iron slag is heavy ammunition, and Forge Cores arrive every fifth wave. Keep this axis separate from time manipulation and star-core light.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__coilwakeReady"
+        ]
+      },
+      "introduced": {
+        "commit": "5779c265ca7c837248aa503291a2d2b5193e6714",
+        "date": "2026-07-10"
+      },
+      "legacy_paths": [
+        "asteroids-grok.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/coilwake.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": [],
+      "artifact_title": "Coilwake",
+      "model": {
+        "name": "Grok",
+        "version": "4.x",
+        "label": "Grok 4.x ≈",
+        "status": "estimated",
+        "basis": "Owner confirms Grok; the 4.x family is inferred from the earlier Grok 4 comparison and the explicitly versioned Grok 4.6 successor. No exact minor version is recorded."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "gyrewake",
+      "name": "Asteroids — Grok 4.6",
+      "path": "experiments/games/space-combat/asteroids/grok-4-6/index.html",
+      "category": "space",
+      "role": "iteration",
+      "summary": "Lock-painted corkscrew seekers and a full-capacitor Tempest volley.",
+      "intent": "What changes when guidance replaces the magnetic weapon?",
+      "controls": "Hold Missile (E/M/Shift, button, or touch) to paint locks; release to launch; fill and dump Tempest.",
+      "provenance": "Grok 4.6 attribution is recorded in the filename and repository notes.",
+      "lineage": [
+        {
+          "id": "coilwake",
+          "relationship": "successor; replaces tether/sling/Overcoil with seekers",
+          "kind": "iteration"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Retains planar ring combat, waves, shields/heat, cameras, and director controls. Blue-purple ice, ion ribbons, real splash damage, and charge-stealing/lock-breaking jammers define the iteration.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__gyrewakeReady"
+        ]
+      },
+      "introduced": {
+        "commit": "de82081a94c2c2a010bdd6f94bcfa3955ad6a669",
+        "date": "2026-08-15"
+      },
+      "legacy_paths": [
+        "asteroids-grok-4.6.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/gyrewake.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": [],
+      "artifact_title": "Gyrewake",
+      "model": {
+        "name": "Grok",
+        "version": "4.6",
+        "label": "Grok 4.6",
+        "status": "recorded",
+        "basis": "Version appears in the original filename and README/DEV_LOG."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "tempest-meridian",
+      "name": "Asteroids — GPT-5.6-sol · planar",
+      "path": "experiments/games/space-combat/asteroids/gpt-5-6-sol/planar/index.html",
+      "category": "space",
+      "role": "iteration",
+      "summary": "A deeper guidance iteration with ice, moons, a blue giant, and restrained grade.",
+      "intent": "Can weapon correctness, camera behavior, and celestial craft strengthen the guidance frame?",
+      "controls": "Fly the annular arena, paint seeker locks, trigger Tempest, choose cameras, and use touch/director controls.",
+      "provenance": "The filename retains GPT-5.6-sol attribution; docs/history/development-log.md records repeated review and manual iteration rather than a complete per-edit authorship history.",
+      "lineage": [
+        {
+          "id": "gyrewake",
+          "relationship": "documented guidance baseline",
+          "kind": "iteration"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Gameplay remains on an annular combat plane. Includes pooled effects, triangular shard explosions, continuous thruster ribbons, mineral-toned rings, a procedural Milky Way, fractal storm, and cratered moons. Preserve as the source baseline for the 3D conversion.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__asteroidsGpt56SolReady",
+          "__tempestMeridianReady"
+        ]
+      },
+      "introduced": {
+        "commit": "e8fb85600e8552325a74c070b92c739058870db4",
+        "date": "2026-08-31"
+      },
+      "legacy_paths": [
+        "asteroids-gpt-5.6-sol.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/tempest-meridian.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": [],
+      "artifact_title": "Tempest Meridian",
+      "model": {
+        "name": "GPT-sol",
+        "version": "5.6",
+        "label": "GPT-5.6-sol · planar",
+        "status": "recorded",
+        "basis": "Model label is retained in the original filename; the artifact includes extensive subsequent review and iteration."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "tempest-3d",
+      "name": "Asteroids — GPT-5.6-sol · 3D ≈",
+      "path": "experiments/games/space-combat/asteroids/gpt-5-6-sol/3d/index.html",
+      "category": "space",
+      "role": "iteration",
+      "summary": "Quaternion flight and a spherical combat shell replace the annular deck.",
+      "intent": "Can flight, collisions, weapons, AI, HUD, cameras, and effects share full XYZ semantics?",
+      "controls": "Click the field for mouse flight; W thrust, S retro, Q/E roll; use guns, seekers, Tab cameras, Space pause, and the director.",
+      "provenance": "The 3D gauntlet and builder/critic continuation are documented in docs/briefs/asteroids-3d-gauntlet.md, docs/workbenches/tempest-meridian-3d.md, and docs/history/development-log.md.",
+      "lineage": [
+        {
+          "id": "tempest-meridian",
+          "relationship": "began as a byte-identical copy, then converted to 3D",
+          "kind": "source-copy"
+        }
+      ],
+      "verification": "Recorded syntax, spatial-math and static checks plus user flight/HUD feedback exist. The workbench does not declare final success; live diagnostics, rendering, comfort, and feel still require manual playtesting.",
+      "notes": "The old README called this completed; docs/workbenches/tempest-meridian-3d.md explicitly ends at Partial after a user playtest wave. Preserve that distinction. The gauntlet is a historical task brief, not a standing instruction to restart agent waves.",
+      "references": [
+        "docs/briefs/asteroids-3d-gauntlet.md",
+        "docs/workbenches/tempest-meridian-3d.md",
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__asteroids3DReady",
+          "__tempestMeridianReady"
+        ]
+      },
+      "introduced": {
+        "commit": "e8fb85600e8552325a74c070b92c739058870db4",
+        "date": "2026-08-31"
+      },
+      "legacy_paths": [
+        "asteroids-3d.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/tempest-3d.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": [],
+      "artifact_title": "Tempest Meridian 3D",
+      "model": {
+        "name": "GPT-sol",
+        "version": "5.6",
+        "label": "GPT-5.6-sol · 3D ≈",
+        "status": "estimated",
+        "basis": "The direct-copy baseline is explicitly GPT-5.6-sol and the conversion is recorded as a Codex gauntlet. Attribution of the conversion to the same version is a best-effort inference, not a recovered session model ID."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "astra-meridian",
+      "name": "Asteroids — GPT-6 Astra ≈",
+      "path": "experiments/games/space-combat/asteroids/gpt-6-astra-estimated/index.html",
+      "category": "space",
+      "role": "iteration",
+      "summary": "Full-3D piloting with predictive multi-target fire control and persistent contacts.",
+      "intent": "Can the motion, camera, gun solver, and instruments agree under inertial flight?",
+      "controls": "Mouse flight; W thrust, S retro, X all-vector brake, Q/E roll, Shift boost, C assist; left mouse/F guns, hold M/right mouse for seekers, R wingtip rockets; Tab cameras, Space pause, backquote director.",
+      "provenance": "A separate direct-copy derivative of Tempest Meridian 3D; the original is preserved. Independent implementation/review evidence is recorded in docs/workbenches/astra-meridian.md.",
+      "lineage": [
+        {
+          "id": "tempest-3d",
+          "relationship": "direct-copy baseline",
+          "kind": "source-copy"
+        }
+      ],
+      "verification": "A focused production-module Node suite exists. docs/workbenches/astra-meridian.md records scoped CPU/geometry checks and unresolved manual ring-density, fly-through, shadow, square-flicker, and GPU-timing checks; it makes no universal FPS guarantee.",
+      "notes": "Keep 120 Hz simulation, relative swept collisions, shared predictive gun/HUD math, projection every rendered frame, two independently reloading wingtip rockets, spherical effects, instanced debris, bounded celestial bakes, and adaptive pixel budgets. Asteroid returns reset prior positions and invalidate locks. A single interceptor dogfight is deferred, not implemented future scope.",
+      "references": [
+        "docs/workbenches/astra-meridian.md",
+        "tests/experiments/asteroids/asteroids-astra.test.mjs",
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__asteroids3DReady",
+          "__asteroidsAstraReady",
+          "__tempestMeridianReady"
+        ]
+      },
+      "introduced": {
+        "commit": "d8b18c8adcf1490c87af95786c782929748374b6",
+        "date": "2026-09-17"
+      },
+      "legacy_paths": [
+        "asteroids-3d-astra.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/astra-meridian.md",
+      "contracts": [
+        "Keep fixed 120 Hz simulation and relative swept collisions.",
+        "Gun, muzzle, and predicted HUD markers share the real solver; project contacts each rendered frame even when ranking is throttled.",
+        "S is retro, X all-vector brake, R wingtip rockets, Q/E roll.",
+        "Asteroid returns reset previous positions and invalidate stale locks.",
+        "Preserve circular particles, instanced debris, cached celestial maps, and bounded adaptive pixel budgets."
+      ],
+      "symbols": [
+        "state",
+        "solveGunIntercept",
+        "animate",
+        "updateGame",
+        "fireGuns",
+        "fireWingRockets",
+        "fireSeekers"
+      ],
+      "tests": [
+        "tests/experiments/asteroids/asteroids-astra.test.mjs"
+      ],
+      "artifact_title": "Astra Meridian",
+      "model": {
+        "name": "Astra",
+        "version": "6",
+        "label": "GPT-6 Astra ≈",
+        "status": "estimated",
+        "basis": "Owner confirms Astra as builder. GPT-6 is a best-effort model-family estimate; the original build-session version is not recorded in the repository."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "argon-armillary",
+      "name": "Asteroids — Gemini 4 Argon",
+      "path": "experiments/games/space-combat/asteroids/gemini-4-argon/index.html",
+      "category": "space",
+      "role": "iteration",
+      "summary": "Build constellations with an ion wake, tether them, then collapse them with Z-Pinch.",
+      "intent": "Can every authored combat system feed one growing spatial graph?",
+      "controls": "Use Astra flight controls; fly close to rocks to ionize, close a loop to lasso, press V/B/G or the pinch button to collapse components. R fires wingtip rockets; hold M for seekers, or M at full Excimer for the Armillary Nova.",
+      "provenance": "Gemini 4 Argon built on Astra Meridian by an anchor-asserted source-copy transformation, per docs/history/development-log.md. Earlier uncommitted Argon Wake drafts were overwritten and do not describe this build.",
+      "lineage": [
+        {
+          "id": "astra-meridian",
+          "relationship": "engine baseline with a new constellation-building identity",
+          "kind": "source-copy"
+        }
+      ],
+      "verification": "A production-module Node suite and callable diagnostics exist. docs/history/development-log.md records a screenshot-tuned pass and first-playtest fixes. Those historical records do not replace a fresh manual check for glints, rings, poles, close-range storms, or frame rate.",
+      "notes": "Lantern airframe, six clathrate-ice families, 488/514 nm lances, lilac giant, aurora, night lightning, and three Excimer-aligned Armillary rings. Preserve charged fragments, quencher tether shearing, centroid draw-in and n² scoring. Keep pinch off Q/E. Beams are double-sided; discard overlapping additive halos to prevent z-fighting.",
+      "references": [
+        "tests/experiments/asteroids/asteroids-argon.test.mjs",
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__argonArmillaryReady",
+          "__argonWakeReady",
+          "__asteroids3DReady",
+          "__asteroidsArgonReady",
+          "__asteroidsAstraReady",
+          "__tempestMeridianReady"
+        ]
+      },
+      "introduced": {
+        "commit": "681092a66d9d8e39fde22ec28f5a16bc8dd1df5e",
+        "date": "2026-10-19"
+      },
+      "legacy_paths": [
+        "asteroids-argon.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/argon-armillary.md",
+      "contracts": [
+        "Keep fixed 120 Hz simulation and relative swept collisions.",
+        "Gun, muzzle, and predicted HUD markers share the real solver; project contacts each rendered frame even when ranking is throttled.",
+        "S is retro, X all-vector brake, R wingtip rockets, Q/E roll.",
+        "Asteroid returns reset previous positions and invalidate stale locks.",
+        "Preserve circular particles, instanced debris, cached celestial maps, and bounded adaptive pixel budgets.",
+        "Z-Pinch stays on V/B/G, not Q/E; M is seekers/Nova.",
+        "Preserve double-sided tether/arc beams and discard overlapping additive halos.",
+        "Keep ionization, lasso, charged fragments, quencher shearing, centroid collapse, and Armillary Nova connected to one graph."
+      ],
+      "symbols": [
+        "state",
+        "solveGunIntercept",
+        "animate",
+        "updateGame",
+        "fireGuns",
+        "fireWingRockets",
+        "fireSeekers"
+      ],
+      "tests": [
+        "tests/experiments/asteroids/asteroids-argon.test.mjs"
+      ],
+      "artifact_title": "ARGON // Armillary",
+      "model": {
+        "name": "Gemini Argon",
+        "version": "4",
+        "label": "Gemini 4 Argon",
+        "status": "recorded",
+        "basis": "Gemini 4 Argon is explicitly attributed in README/DEV_LOG and the original filename."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "aethertwin",
+      "name": "Asteroids — Gemini 3.x ≈",
+      "path": "experiments/games/space-combat/asteroids/gemini-3x-estimated/index.html",
+      "category": "space",
+      "role": "comparison",
+      "summary": "A skiff and quantum twin form a live damaging Entanglement Blade.",
+      "intent": "Can a spatial relationship be the primary weapon?",
+      "controls": "Engage the belt; position ship and twin, Phase Swap, charge Quad-Superposition, and use Tactics/Director for controls and tuning.",
+      "provenance": "Gemini attribution is recorded in the filename and notes; the precise model version is not recorded.",
+      "lineage": [
+        {
+          "id": "vesper-belt",
+          "relationship": "duality-as-geometry comparison",
+          "kind": "design-comparison"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Spring-following twin, entangled asteroid pairs, blade-seeking leeches, Gemini Colossus, binary pulsars, four cameras, procedural WebAudio, and touch controls. Preserve endpoint separation and the readable traversal-cleave consequence of swapping.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__aethertwinReady",
+          "__asteroidsGeminiReady",
+          "__geminiReady"
+        ]
+      },
+      "introduced": {
+        "commit": "e8fb85600e8552325a74c070b92c739058870db4",
+        "date": "2026-08-31"
+      },
+      "legacy_paths": [
+        "asteroids-gemini.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/aethertwin.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": [],
+      "artifact_title": "AetherTwin",
+      "model": {
+        "name": "Gemini",
+        "version": "3.x",
+        "label": "Gemini 3.x ≈",
+        "status": "estimated",
+        "basis": "Owner confirms the filename/model naming convention. The 3.x family is inferred from neighboring documented Gemini 3.5 and 3.8 experiments; the exact AetherTwin build version is unrecorded."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "aethertwin-singularity",
+      "name": "Asteroids — Gemini 3.8 Flash",
+      "path": "experiments/games/space-combat/asteroids/gemini-3-8-flash/index.html",
+      "category": "space",
+      "role": "comparison",
+      "summary": "The duality frame in a magnetar/singularity binary with a tesseract overdrive.",
+      "intent": "How far can the duality identity expand through celestial framing, blade geometry, and sound?",
+      "controls": "Use FIRE, SWAP, SEEK, QUAD, camera choices, and director controls; Run Diagnostics is available in the console.",
+      "provenance": "Gemini 3.8 Flash attribution is recorded in the filename and docs/history/development-log.md; introduction commit a444b25 preserves the original first pass.",
+      "lineage": [
+        {
+          "id": "aethertwin",
+          "relationship": "shared duality design; direct-copy ancestry is not established",
+          "kind": "design-comparison"
+        }
+      ],
+      "verification": "Callable deterministic diagnostics are present. docs/history/development-log.md describes systems; the catalog does not treat those descriptions as proof of rendering, physical realism, or comparative quality.",
+      "notes": "Includes accretion disk, polar jets, double-helix seekers, a 4-node overdrive cage, procedural audio, and swept collision. Historical claims of being an ultimate benchmark are author descriptions, not a verified ranking.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__asteroids38FlashReady",
+          "__asteroidsGemini38FlashReady",
+          "__asteroidsGeminiReady"
+        ]
+      },
+      "introduced": {
+        "commit": "a444b2589c3048daab6c5fbcdaff6cd97f7adefc",
+        "date": "2026-09-02"
+      },
+      "legacy_paths": [
+        "asteroids-gemini-3.8-flash.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/aethertwin-singularity.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": [],
+      "artifact_title": "AetherTwin: Singularity",
+      "model": {
+        "name": "Gemini Flash",
+        "version": "3.8",
+        "label": "Gemini 3.8 Flash",
+        "status": "recorded",
+        "basis": "Version is explicit in the original filename, introduction commit, and DEV_LOG."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "vectorwing",
+      "name": "Vectorwing: Rift Patrol",
+      "path": "experiments/games/space-combat/vectorwing/index.html",
+      "category": "space",
+      "role": "experiment",
+      "summary": "A rail-shooter-style flight experiment with shields, guns, and missiles.",
+      "intent": "How do camera motion and threat timing support arcade flight?",
+      "controls": "Click the flight window, steer with pointer or WASD/arrows, use X for missile pressure, and Space to pause/resume; explore upgrades and debug controls.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "A separate flight/camera reference, not part of the Vesper-to-Astra source chain. No readiness assignment is present.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": []
+      },
+      "introduced": {
+        "commit": "182135c7b62927b637f6cc24b84187df037ba8d1",
+        "date": "2025-02-04"
+      },
+      "legacy_paths": [
+        "starfox.html"
+      ],
+      "family": "vectorwing",
+      "docs": "docs/experiments/vectorwing/vectorwing.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "asteroids-gpt5",
+      "name": "Asteroids — GPT-5",
+      "path": "experiments/games/space-combat/asteroids/gpt-5/index.html",
+      "category": "space",
+      "role": "comparison",
+      "summary": "An earlier Asteroids Neo comparison with its own dependency version.",
+      "intent": "What does the earlier model-built shooter contribute to later comparisons?",
+      "controls": "Arrow keys fly, Shift boosts, Space fires, 1/2/3 select weapons, P pauses, Enter restarts.",
+      "provenance": "GPT-5 attribution is retained in the filename and README; a full build/edit history is not recorded.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Uses Three.js 0.161.0 from unpkg. Preserve the source separately; it is not the Tempest Meridian filename despite the similar model prefix.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://unpkg.com/three@0.161.0/build/three.module.js",
+          "https://unpkg.com/three@0.161.0/examples/jsm/"
+        ],
+        "ready_flags": []
+      },
+      "introduced": {
+        "commit": "457208156d373ada0ee23a061e1a5d6ac5710866",
+        "date": "2025-09-10"
+      },
+      "legacy_paths": [
+        "gpt-5-asteroids.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/asteroids-gpt5.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": [],
+      "artifact_title": "Asteroids (GPT-5)",
+      "model": {
+        "name": "GPT",
+        "version": "5",
+        "label": "GPT-5",
+        "status": "recorded",
+        "basis": "Version is explicit in the original filename and README."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "asteroids-grok4",
+      "name": "Asteroids — Grok 4",
+      "path": "experiments/games/space-combat/asteroids/grok-4/index.html",
+      "category": "space",
+      "role": "comparison",
+      "summary": "An earlier open-world Asteroids model comparison.",
+      "intent": "What does the earlier Grok flight/combat experiment reveal?",
+      "controls": "Aim with the mouse, W/Up thrusts, and Space fires.",
+      "provenance": "Grok 4 attribution is retained in the filename and README; a full build/edit history is not recorded.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Uses Three.js 0.178.0. This is distinct from Coilwake and Gyrewake; a direct-copy chain between them is not established by the notes.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.178.0/build/three.module.min.js",
+          "https://cdn.jsdelivr.net/npm/three@0.178.0/examples/jsm/"
+        ],
+        "ready_flags": []
+      },
+      "introduced": {
+        "commit": "457208156d373ada0ee23a061e1a5d6ac5710866",
+        "date": "2025-09-10"
+      },
+      "legacy_paths": [
+        "grok-4-asteroids.html"
+      ],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/asteroids-grok4.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": [],
+      "artifact_title": "Asteroids (Grok 4)",
+      "model": {
+        "name": "Grok",
+        "version": "4",
+        "label": "Grok 4",
+        "status": "recorded",
+        "basis": "Version is explicit in the original filename and README."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through authored Asteroids variants.",
+        "comparability": "These are related, unevenly iterated artifacts, not a controlled same-prompt benchmark or a scored ranking. Preserve baseline, model attribution, and later human/agent interventions separately."
+      }
+    },
+    {
+      "id": "axiom-breach",
+      "name": "Axiom Breach",
+      "path": "experiments/games/tactics/axiom-breach/index.html",
+      "category": "tactics",
+      "role": "experiment",
+      "summary": "Deterministic tactics with plans, skills, undo, and explicit commitment.",
+      "intent": "Can compact state and action feedback give a small tactics game identity?",
+      "controls": "Select actions with Move/Skill/Special, plan on the board, Undo or Reset Plan, then Commit; Hint and Focus help inspect the state.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__axiomBreachReady"
+        ]
+      },
+      "introduced": {
+        "commit": "c43283fb3209047c7ff698dfccbbb445a56dc40e",
+        "date": "2026-05-15"
+      },
+      "legacy_paths": [
+        "axiom-breach.html"
+      ],
+      "family": "tactics",
+      "docs": "docs/experiments/tactics/axiom-breach.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "rift-conductor",
+      "name": "Rift Conductor",
+      "path": "experiments/games/tactics/rift-conductor/index.html",
+      "category": "tactics",
+      "role": "experiment",
+      "summary": "Single-unit chain-reaction tactics with routing, heat, and upgrades.",
+      "intent": "Can signal routing explain tactical consequences through visible system behavior?",
+      "controls": "Plan Move/Beam/Fork/Mine actions, inspect the signal log, Undo, then Commit; use Focus and the debug actions when inspecting.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__riftConductorReady"
+        ]
+      },
+      "introduced": {
+        "commit": "e23faa3b5ce196ee759a32a31f501c26b0aa46aa",
+        "date": "2026-05-16"
+      },
+      "legacy_paths": [
+        "rift-conductor.html"
+      ],
+      "family": "tactics",
+      "docs": "docs/experiments/tactics/rift-conductor.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "crownfield",
+      "name": "Crownfield Chess",
+      "path": "experiments/games/board-games/chess/index.html",
+      "category": "tactics",
+      "role": "experiment",
+      "summary": "Atmospheric 3D chess with a toggleable engine and board tools.",
+      "intent": "How much identity can presentation add to a familiar ruleset?",
+      "controls": "Click pieces and destinations; try New, Undo, Flip, Engine, Focus, and promotion choices.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Uses chess.js 1.4.0 alongside Three.js. No readiness assignment is present. Recorded future work concerns material identity, motion, capture feedback, and analysis/replay tools.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/esm/chess.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": []
+      },
+      "introduced": {
+        "commit": "0fd42d475fb94d8d0e8df1f62718412f27c9cb9e",
+        "date": "2024-10-14"
+      },
+      "legacy_paths": [
+        "chess.html"
+      ],
+      "family": "board-games",
+      "docs": "docs/experiments/board-games/crownfield.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "sente-garden",
+      "name": "Sente Garden",
+      "path": "experiments/games/board-games/go/index.html",
+      "category": "tactics",
+      "role": "experiment",
+      "summary": "A spatial, atmospheric Go board.",
+      "intent": "Can territory, influence, captures, and rhythm feel more expressive?",
+      "controls": "Place stones; try Pass, Undo, Engine, New, and Focus.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Keep the unusual go.webgl.html filename: it is a published URL.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__senteGardenReady"
+        ]
+      },
+      "introduced": {
+        "commit": "cccc77ca6e3280101dd4c6dbda7ce84d68f83f83",
+        "date": "2024-10-22"
+      },
+      "legacy_paths": [
+        "go.webgl.html"
+      ],
+      "family": "board-games",
+      "docs": "docs/experiments/board-games/sente-garden.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "crownline",
+      "name": "Crownline Checkers",
+      "path": "experiments/games/board-games/checkers/index.html",
+      "category": "tactics",
+      "role": "experiment",
+      "summary": "A polished 3D checkers board with hint and engine controls.",
+      "intent": "Can forced captures and crowns become more than a competent board-game implementation?",
+      "controls": "Select pieces and destinations; try New, Undo, Engine, Hint, and Focus.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "The development log calls for stronger move staging, crown identity, and capture feedback; this is direction, not an assertion that the work is done.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__crownlineCheckersReady"
+        ]
+      },
+      "introduced": {
+        "commit": "deed692edf6ed01792b0b0e1ee48ecc6f1c495f2",
+        "date": "2026-05-14"
+      },
+      "legacy_paths": [
+        "checkers.html"
+      ],
+      "family": "board-games",
+      "docs": "docs/experiments/board-games/crownline.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "umbra-meridian",
+      "name": "Umbra Meridian Othello",
+      "path": "experiments/games/board-games/othello/index.html",
+      "category": "tactics",
+      "role": "experiment",
+      "summary": "A named atmospheric Othello board with move assistance.",
+      "intent": "Can directional flips and changing board state carry visible tension?",
+      "controls": "Place a disc; try New, Undo, Engine, Hint, and Focus.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__umbraMeridianOthelloReady"
+        ]
+      },
+      "introduced": {
+        "commit": "532f00024f1871705dc828c49e1f0c2c69a5f5ef",
+        "date": "2026-05-15"
+      },
+      "legacy_paths": [
+        "othello.html"
+      ],
+      "family": "board-games",
+      "docs": "docs/experiments/board-games/umbra-meridian.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "audio-meter",
+      "name": "3D Audio Meter",
+      "path": "experiments/audio/meters/audio-meter/index.html",
+      "category": "audio",
+      "role": "original",
+      "summary": "A 4×16 reactive bar grid driven by a local MP3.",
+      "intent": "How clear can an audio signal be in a simple 3D meter?",
+      "controls": "Choose a local MP3, use the audio player, and right-drag to rotate the view.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Three.js r128 global script. Audio playback needs a user gesture; the local audio file is not a repository asset.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+        ],
+        "ready_flags": []
+      },
+      "introduced": {
+        "commit": "b9605c5cdce5874843fb8e106007a0b65cb5a0ff",
+        "date": "2024-10-30"
+      },
+      "legacy_paths": [
+        "3d-audio-meter.html"
+      ],
+      "family": "audio-meter",
+      "docs": "docs/experiments/audio-meter/audio-meter.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "matrix-audio",
+      "name": "Matrix Audio Visualizer",
+      "path": "experiments/audio/visualizers/matrix/index.html",
+      "category": "audio",
+      "role": "experiment",
+      "summary": "A themed audio visualizer with playlist and mode controls.",
+      "intent": "Does a strong visual reference improve the readability of signal response?",
+      "controls": "Load local audio, use Previous/Play/Next, and change the visualization mode.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "The source mixes Three.js r128 core with 0.132.2 example scripts. This mismatch is recorded, not normalized during organization; changing it is a separate runtime/dependency task.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js",
+          "https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/postprocessing/EffectComposer.js",
+          "https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/postprocessing/RenderPass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/postprocessing/ShaderPass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/postprocessing/UnrealBloomPass.js",
+          "https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/shaders/CopyShader.js",
+          "https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/shaders/LuminosityHighPassShader.js",
+          "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+        ],
+        "ready_flags": []
+      },
+      "introduced": {
+        "commit": "06e54199bd1808db734e6893fb997a6d86e9aafa",
+        "date": "2024-11-06"
+      },
+      "legacy_paths": [
+        "matrix-audio-visualizer.html"
+      ],
+      "family": "audio-visualizers",
+      "docs": "docs/experiments/audio-visualizers/matrix-audio.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "fractal-original",
+      "name": "Fractal Music Visualizer",
+      "path": "experiments/audio/visualizers/fractal-original/index.html",
+      "category": "audio",
+      "role": "original",
+      "summary": "The original MP3-driven fractal visualizer.",
+      "intent": "Can music reshape fractal structure instead of only brightness?",
+      "controls": "Select local MP3 files and press Start.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Preserved Three.js r128 baseline with a Google Fonts stylesheet.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+          "https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap"
+        ],
+        "ready_flags": []
+      },
+      "introduced": {
+        "commit": "457208156d373ada0ee23a061e1a5d6ac5710866",
+        "date": "2025-09-10"
+      },
+      "legacy_paths": [
+        "fractal-music-visualizer.html"
+      ],
+      "family": "audio-visualizers",
+      "docs": "docs/experiments/audio-visualizers/fractal-original.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "mandeltone",
+      "name": "MandelTone Engine",
+      "path": "experiments/audio/visualizers/mandeltone/index.html",
+      "category": "audio",
+      "role": "iteration",
+      "summary": "A named fractal/audio instrument with multiple forms and playlist controls.",
+      "intent": "Can a visual effect become a coherent instrument?",
+      "controls": "Load audio; try Prev/Play/Next and Mandel Shell, Clifford Bloom, Torus Choir, Lorenz Ribbon, and Julia Crown.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [
+        {
+          "id": "fractal-original",
+          "relationship": "v2 of the documented fractal/audio line",
+          "kind": "series"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__fractalV2Ready"
+        ]
+      },
+      "introduced": {
+        "commit": "ed6257b9bb9e5b551df678c8ef983928dad0a6d7",
+        "date": "2026-05-14"
+      },
+      "legacy_paths": [
+        "fractal-music-visualizer-v2.html"
+      ],
+      "family": "audio-visualizers",
+      "docs": "docs/experiments/audio-visualizers/mandeltone.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "waveglyph",
+      "name": "Waveglyph Engine",
+      "path": "experiments/audio/visualizers/waveglyph/index.html",
+      "category": "audio",
+      "role": "iteration",
+      "summary": "A waveform-driven continuation of the fractal visualizer line.",
+      "intent": "Can signal response shape the visual structure strongly enough to feel expressive?",
+      "controls": "Load local audio, use Prev/Play/Next, then explore the waveform and visual controls.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [
+        {
+          "id": "mandeltone",
+          "relationship": "v3 in the documented visualizer series; exact copy ancestry not established",
+          "kind": "series"
+        }
+      ],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__waveglyphReady"
+        ]
+      },
+      "introduced": {
+        "commit": "ed6257b9bb9e5b551df678c8ef983928dad0a6d7",
+        "date": "2026-05-14"
+      },
+      "legacy_paths": [
+        "fractal-music-visualizer-v3.html"
+      ],
+      "family": "audio-visualizers",
+      "docs": "docs/experiments/audio-visualizers/waveglyph.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    },
+    {
+      "id": "auralith",
+      "name": "Auralith Mastering Console",
+      "path": "experiments/audio/consoles/auralith/index.html",
+      "category": "audio",
+      "role": "experiment",
+      "summary": "A signal-chain observatory with meters, capture, mastering, and export.",
+      "intent": "Can dense technical readouts remain meaningful and organized?",
+      "controls": "Load local audio or choose Mic, then use Play/Stop, Capture, Apply/Reset, Master, Export, and Save MP3.",
+      "provenance": "The repository records the experiment, but does not establish a precise model/version for its authorship.",
+      "lineage": [],
+      "verification": "Historical design/iteration notes exist in docs/history/development-log.md; no fresh browser or manual playtest was performed for the catalog.",
+      "notes": "Optional microphone input uses getUserMedia and browser permission. MP3 encoding uses lamejs 1.2.1. These are browser-side tools; do not infer calibrated mastering accuracy from the UI.",
+      "references": [
+        "docs/history/development-log.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": []
+      },
+      "introduced": {
+        "commit": "9f020ead997691feb70806726f4534b56d531121",
+        "date": "2026-05-13"
+      },
+      "legacy_paths": [
+        "mastering-console-visualizer.html"
+      ],
+      "family": "auralith",
+      "docs": "docs/experiments/auralith/auralith.md",
+      "contracts": [],
+      "symbols": [],
+      "tests": []
+    }
+  ],
+  "$schema": "./catalog.schema.json",
+  "migration_baseline": "681092a66d9d8e39fde22ec28f5a16bc8dd1df5e",
+  "families": [
+    {
+      "id": "morphing",
+      "name": "Particle morphing",
+      "root": "experiments/particles/morphing",
+      "category": "particles",
+      "constraints": [
+        "Keep the original Holograph source separate from Prismalith.",
+        "Preserve dense readable circular particles and controls that visibly reshape forms."
+      ],
+      "docs": "docs/experiments/morphing/index.md"
+    },
+    {
+      "id": "systems",
+      "name": "Spatial systems",
+      "root": "experiments/particles/systems",
+      "category": "particles",
+      "constraints": [
+        "Preserve the semantic role of clouds, routes, buildings, and traffic.",
+        "Modes must change visible behavior, not just palette."
+      ],
+      "docs": "docs/experiments/systems/index.md"
+    },
+    {
+      "id": "gravity-loom",
+      "name": "Gravity Loom",
+      "root": "experiments/particles/gravity-loom",
+      "category": "particles",
+      "constraints": [
+        "Preserve readable thread density, shuttle flow, and strong default presentation.",
+        "Keep craft quality and recorded concept excitement as separate judgments."
+      ],
+      "docs": "docs/experiments/gravity-loom/index.md"
+    },
+    {
+      "id": "vector-bloom",
+      "name": "Vector Bloom",
+      "root": "experiments/particles/vector-bloom",
+      "category": "particles",
+      "constraints": [
+        "Preserve dense readable flow, draggable nodes, gate feedback, overload pressure, score, and stability.",
+        "Keep Grok feedback and Composer cinematic framing as distinct comparison frames."
+      ],
+      "docs": "docs/experiments/vector-bloom/index.md"
+    },
+    {
+      "id": "kinetic-containment",
+      "name": "Kinetic Containment",
+      "root": "experiments/simulations/kinetic-containment",
+      "category": "simulation",
+      "constraints": [
+        "Preserve the original container demo alongside v2.",
+        "V2 defaults stay at 320 small varied blue bodies, maximum 640, gravity zero, and substepped collisions."
+      ],
+      "docs": "docs/experiments/kinetic-containment/index.md"
+    },
+    {
+      "id": "barycentric-dawn",
+      "name": "Barycentric Dawn",
+      "root": "experiments/simulations/barycentric-dawn",
+      "category": "simulation",
+      "constraints": [
+        "Keep live Newtonian body motion and readable force layers.",
+        "Gravity streamlines remain body-local with bounded interaction offsets; primary gets most particles, planet least while visible.",
+        "Gravity is red; magnetosphere flow is cyan/green. Keep the starfield dim.",
+        "Preserve celestial connection lines when replacing a failed force layer.",
+        "Avoid fixed squares, invisible particles, haystack arrows, spiderweb lines, dust piles, moth orbits, barycenter rain, and chasing fog."
+      ],
+      "docs": "docs/experiments/barycentric-dawn/index.md"
+    },
+    {
+      "id": "asteroids",
+      "name": "Asteroids laboratory",
+      "root": "experiments/games/space-combat/asteroids",
+      "category": "space",
+      "constraints": [
+        "Preserve each variant and its distinct identity; do not merge whole files.",
+        "Protect wave, shield, heat, missile, pickup, and HUD contracts where present.",
+        "Astra/ARGON have focused CPU regressions; passing them is not GPU or play-feel acceptance."
+      ],
+      "docs": "docs/experiments/asteroids/index.md"
+    },
+    {
+      "id": "vectorwing",
+      "name": "Vectorwing",
+      "root": "experiments/games/space-combat/vectorwing",
+      "category": "space",
+      "constraints": [
+        "Treat this as a separate flight/camera experiment, not an Asteroids source derivative."
+      ],
+      "docs": "docs/experiments/vectorwing/index.md"
+    },
+    {
+      "id": "board-games",
+      "name": "Board games",
+      "root": "experiments/games/board-games",
+      "category": "tactics",
+      "constraints": [
+        "Preserve legal-move, undo, engine, selection, and board readability behavior.",
+        "Keep presentation identity and rules correctness separate in evaluation."
+      ],
+      "docs": "docs/experiments/board-games/index.md"
+    },
+    {
+      "id": "tactics",
+      "name": "Authored tactics",
+      "root": "experiments/games/tactics",
+      "category": "tactics",
+      "constraints": [
+        "Preserve planning, undo, commit, and readable consequences.",
+        "Keep Axiom Breach deterministic tactics distinct from Rift Conductor chain reactions."
+      ],
+      "docs": "docs/experiments/tactics/index.md"
+    },
+    {
+      "id": "audio-meter",
+      "name": "3D Audio Meter",
+      "root": "experiments/audio/meters/audio-meter",
+      "category": "audio",
+      "constraints": [
+        "Preserve the r128 original; avoid dependency upgrades during organization."
+      ],
+      "docs": "docs/experiments/audio-meter/index.md"
+    },
+    {
+      "id": "audio-visualizers",
+      "name": "Audio visualizers",
+      "root": "experiments/audio/visualizers",
+      "category": "audio",
+      "constraints": [
+        "Preserve the fractal original, MandelTone, and Waveglyph as separate iterations.",
+        "Keep Matrix's existing mixed dependency versions documented; repair only in a dedicated change.",
+        "Audio response should shape structure rather than just decorate it."
+      ],
+      "docs": "docs/experiments/audio-visualizers/index.md"
+    },
+    {
+      "id": "auralith",
+      "name": "Auralith Mastering Console",
+      "root": "experiments/audio/consoles/auralith",
+      "category": "audio",
+      "constraints": [
+        "Keep local audio, optional microphone, mastering controls, and export behavior explicit.",
+        "Do not infer calibrated audio accuracy from technical-looking UI."
+      ],
+      "docs": "docs/experiments/auralith/index.md"
+    }
+  ],
+  "document_aliases": [
+    {
+      "path": "DESIGN.html",
+      "target": "docs/design/philosophy.html",
+      "source": "docs/design/philosophy.md"
+    },
+    {
+      "path": "DEV_LOG.html",
+      "target": "docs/history/development-log.html",
+      "source": "docs/history/development-log.md"
+    },
+    {
+      "path": "ASTRA_WORKBENCH.html",
+      "target": "docs/workbenches/astra-meridian.html",
+      "source": "docs/workbenches/astra-meridian.md"
+    },
+    {
+      "path": "ASTEROIDS_3D_GAUNTLET.html",
+      "target": "docs/briefs/asteroids-3d-gauntlet.html",
+      "source": "docs/briefs/asteroids-3d-gauntlet.md"
+    },
+    {
+      "path": "workbench.html",
+      "target": "docs/workbenches/tempest-meridian-3d.html",
+      "source": "docs/workbenches/tempest-meridian-3d.md"
+    }
+  ]
+}

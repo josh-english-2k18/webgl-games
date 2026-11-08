@@ -1,10 +1,12 @@
+> Historical evidence: paths were updated during the 2026-11-08 reorganization. Findings, test counts, and task state belong to the revisions/scopes named below. Use the [current corpus index](../experiments/asteroids/index.md) for current routing; this record does not authorize resuming an old workflow.
+
 # Asteroids 3D Gauntlet Prompt
 
 You are the lead agent running an autonomous Gauntlet Loop.
 
 ## Goal
 
-Transform `webgl-games/asteroids-3d.html` from Tempest Meridian's planar ring-arena
+Transform `webgl-games/experiments/games/space-combat/asteroids/gpt-5-6-sol/3d/index.html` from Tempest Meridian's planar ring-arena
 gameplay into a polished, genuinely three-dimensional space-flight combat game.
 
 The rings remain a major visual and navigational landmark around the gas giant, but
@@ -23,15 +25,15 @@ audio, HUD hierarchy, camera variety, and live director controls.
 
 ## Baseline
 
-- Source baseline: `webgl-games/asteroids-gpt-5.6-sol.html`
-- Target artifact: `webgl-games/asteroids-3d.html`
+- Source baseline: `webgl-games/experiments/games/space-combat/asteroids/gpt-5-6-sol/planar/index.html`
+- Target artifact: `webgl-games/experiments/games/space-combat/asteroids/gpt-5-6-sol/3d/index.html`
 - Baseline SHA-256 at creation:
   `d7b7665fa2e6035e7f7fa9145a908bfe3258d7b7d6323f1653539abd6032fb2f`
 - The target was byte-identical to the baseline when this prompt was created.
-- Never modify or overwrite `asteroids-gpt-5.6-sol.html`.
+- Never modify or overwrite `experiments/games/space-combat/asteroids/gpt-5-6-sol/planar/index.html`.
 - Keep all implementation source inside the `webgl-games` git repository.
 
-Read `AGENTS.md`, `DESIGN.md`, `DEV_LOG.md`, and the target source before changing
+Read `AGENTS.md`, `docs/design/philosophy.md`, `docs/history/development-log.md`, and the target source before changing
 the implementation. Treat existing dirty files as user work and do not revert,
 rewrite, or include them unless the task requires it.
 
@@ -220,7 +222,7 @@ Run and record:
 
 ## Hard Constraints
 
-- Do not modify `asteroids-gpt-5.6-sol.html`.
+- Do not modify `experiments/games/space-combat/asteroids/gpt-5-6-sol/planar/index.html`.
 - Do not modify unrelated dirty files or overwrite user changes.
 - Do not remove the rings; remove their role as the 2D playing field.
 - Do not replace the existing game with a minimal flight demo.
@@ -302,7 +304,7 @@ this original prompt. The builder never grades itself.
 
 ## Workbench
 
-Maintain `workbench.md` in the git repository root (`webgl-games/workbench.md` from
+Maintain `docs/workbenches/tempest-meridian-3d.md` in the git repository root (`webgl-games/docs/workbenches/tempest-meridian-3d.md` from
 the workspace root) during the run. Keep it lightweight and current:
 
 - Baseline and current target identity

@@ -152,7 +152,7 @@ Priorities:
 - Camera labels should describe real viewpoints. A `1st-Person` mode needs an actual ship-forward camera and first-person-only crosshairs; an external chase view should be labeled `3rd-Person`.
 - Scoring pressure and escalation.
 
-`asteroids-composer.html` is a useful comparison because it mostly preserves the Vesper Belt loop while changing the experience frame: chase/wide/tight/drift camera shots, quieter transparent HUDs, shader belt backdrop, nebula dome, film grain, letterboxing, color grading, and live bloom/grade tuning. The lesson is not to hand off taste to another tool. The lesson is that future Codex game passes should include this director layer from the start so movement, camera, combat, and presentation can be judged together.
+`experiments/games/space-combat/asteroids/composer-2-5/index.html` is a useful comparison because it mostly preserves the Vesper Belt loop while changing the experience frame: chase/wide/tight/drift camera shots, quieter transparent HUDs, shader belt backdrop, nebula dome, film grain, letterboxing, color grading, and live bloom/grade tuning. The lesson is not to hand off taste to another tool. The lesson is that future Codex game passes should include this director layer from the start so movement, camera, combat, and presentation can be judged together.
 
 The later agent variants prove that a strong identity axis beats feature pile-on:
 
@@ -167,7 +167,7 @@ When evaluating or building the next asteroids pass, pick one axis and make ever
 
 Tempest Meridian is a fidelity evolution of Gyrewake's guidance axis, not another mechanic axis. Its lesson is that sustained review and manual iteration can turn the same core loop into a more coherent world through projectile correctness, camera honesty, seeker behavior, spacecraft construction, atmospheric rendering, ring material language, sky detail, and orbital context.
 
-The implemented `asteroids-3d.html` conversion changes the spatial contract rather than adding a mechanic. Quaternion mouse flight, volumetric spawning, three-axis broadphase, swept collision, aiming, missiles, enemies, ship-relative cameras, trails, effects, and HUD have to agree about the same 3D reality, including Three.js camera space (look down local -Z versus a ship that flies +Z). This remains the standard for future spatial conversions: allowing Y movement while retaining XZ collision, planar targeting, or world-up cameras is not a 3D flight game.
+The implemented `experiments/games/space-combat/asteroids/gpt-5-6-sol/3d/index.html` conversion changes the spatial contract rather than adding a mechanic. Quaternion mouse flight, volumetric spawning, three-axis broadphase, swept collision, aiming, missiles, enemies, ship-relative cameras, trails, effects, and HUD have to agree about the same 3D reality, including Three.js camera space (look down local -Z versus a ship that flies +Z). This remains the standard for future spatial conversions: allowing Y movement while retaining XZ collision, planar targeting, or world-up cameras is not a 3D flight game.
 
 AetherTwin adds a useful spatial-design constraint: the signature weapon is the relationship between two moving bodies, not an effect emitted from one ship. Both endpoints, the blade between them, its collision area, swap destination, and resulting lane cleave must remain readable in every camera. If the twin becomes a cosmetic follower or automatic turret, the identity collapses.
 
@@ -202,9 +202,9 @@ What to preserve during iteration:
 
 The main playtesting risk is that it becomes a beautiful toy rather than a game. If the loop is not exciting, iterate on pressure, timing, gate feedback, and node affordance before adding new node types.
 
-`vector-bloom-grok.html` is the external-agent comparison variant. Treat it as a useful test of the same philosophy: keep the original readable particle instrument intact, then evaluate whether professional game-development polish actually clarifies intent. Valuable upgrades include explicit player feedback for gates, combos, pressure, and recovery; discoverable controls instead of hidden shortcuts; and bug fixes that preserve visual state, such as rebuilding node geometry when the selected type changes.
+`experiments/particles/vector-bloom/grok/index.html` is the external-agent comparison variant. Treat it as a useful test of the same philosophy: keep the original readable particle instrument intact, then evaluate whether professional game-development polish actually clarifies intent. Valuable upgrades include explicit player feedback for gates, combos, pressure, and recovery; discoverable controls instead of hidden shortcuts; and bug fixes that preserve visual state, such as rebuilding node geometry when the selected type changes.
 
-`vector-bloom-composer.html` is the cinematic comparison variant. It shows that framing can be a mechanic-adjacent design tool: camera shots, projected field labels, post-processing bloom, color grade, film grain, letterboxing, and a quieter editorial HUD can make the same particle system feel more legible and premium. Preserve that lesson without confusing it for game-loop depth. Cinematic presentation can reveal a good system, but it can also hide a weak loop if pressure, timing, and interaction feedback are not strong.
+`experiments/particles/vector-bloom/composer/index.html` is the cinematic comparison variant. It shows that framing can be a mechanic-adjacent design tool: camera shots, projected field labels, post-processing bloom, color grade, film grain, letterboxing, and a quieter editorial HUD can make the same particle system feel more legible and premium. Preserve that lesson without confusing it for game-loop depth. Cinematic presentation can reveal a good system, but it can also hide a weak loop if pressure, timing, and interaction feedback are not strong.
 
 When using AI-generated variants, review them like production submissions. Check shortcut conflicts, stale rendered state, draw-range math, selector wiring, particle-sprite hygiene, and whether new feedback strengthens the core loop rather than burying it.
 
@@ -228,7 +228,7 @@ Current design constraints:
 
 Barycentric Dawn is the current test for realistic simulation as an expressive artifact. It should read as a gravity-driven two-star one-planet system first, then as a beautiful particle scene second.
 
-`barycentric-dawn-composer.html` and `barycentric-dawn-agy.html` are comparison variants, not replacements for the primary simulation. Composer tests cinematic presentation over the same force-language family: shot presets, bloom, color grading, lens streaks, nebula backdrop, film grain, and letterboxing should amplify the physical drama without hiding orbital readability. AGY tests an observatory/operator framing: fixed-timestep regimes, probe injection, telemetry, energy graphing, debug force readouts, and compact HUD controls should make the simulation more inspectable rather than simply busier.
+`experiments/simulations/barycentric-dawn/composer/index.html` and `experiments/simulations/barycentric-dawn/observatory/index.html` are comparison variants, not replacements for the primary simulation. Composer tests cinematic presentation over the same force-language family: shot presets, bloom, color grading, lens streaks, nebula backdrop, film grain, and letterboxing should amplify the physical drama without hiding orbital readability. AGY tests an observatory/operator framing: fixed-timestep regimes, probe injection, telemetry, energy graphing, debug force readouts, and compact HUD controls should make the simulation more inspectable rather than simply busier.
 
 Current design constraints:
 
