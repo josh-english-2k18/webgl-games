@@ -4,7 +4,7 @@
 
 [Documentation](../../README.md) · [Catalog](../../catalog.md)
 
-**Source root:** `experiments/games/space-combat/asteroids` · **Artifacts:** 14
+**Source root:** `experiments/games/space-combat/asteroids` · **Artifacts:** 15
 
 [Scoped agent instructions](../../../experiments/games/space-combat/asteroids/AGENTS.md)
 
@@ -24,6 +24,7 @@
 | [Asteroids — Gemini 3.8 Flash](aethertwin-singularity.md) | AetherTwin: Singularity | The duality frame in a magnetar/singularity binary with a tesseract overdrive. |
 | [Asteroids — GPT-5](asteroids-gpt5.md) | Asteroids (GPT-5) | An earlier Asteroids Neo comparison with its own dependency version. |
 | [Asteroids — Grok 4](asteroids-grok4.md) | Asteroids (Grok 4) | An earlier open-world Asteroids model comparison. |
+| [Asteroids — Astra 6.2 · planar](afterimage.md) | Afterimage | Rewind three seconds of flight and catch drifting asteroids in crossfire with your recorded self. |
 
 ## Family contracts
 

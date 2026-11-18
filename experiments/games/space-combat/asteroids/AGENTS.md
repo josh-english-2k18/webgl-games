@@ -22,6 +22,7 @@ Read the inherited root and experiments instructions, then load one dossier. His
 - `aethertwin-singularity` — Asteroids — Gemini 3.8 Flash: [dossier](../../../../docs/experiments/asteroids/aethertwin-singularity.md); source `gemini-3-8-flash/index.html`.
 - `asteroids-gpt5` — Asteroids — GPT-5: [dossier](../../../../docs/experiments/asteroids/asteroids-gpt5.md); source `gpt-5/index.html`.
 - `asteroids-grok4` — Asteroids — Grok 4: [dossier](../../../../docs/experiments/asteroids/asteroids-grok4.md); source `grok-4/index.html`.
+- `afterimage` — Asteroids — Astra 6.2 · planar: [dossier](../../../../docs/experiments/asteroids/afterimage.md); source `codex/gpt-6/index.html`.
 
 ## Contracts
 

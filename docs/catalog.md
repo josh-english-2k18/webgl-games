@@ -50,6 +50,7 @@ Every executable entry point has one catalog record and one focused dossier. Nam
 | [Vectorwing: Rift Patrol](experiments/vectorwing/vectorwing.md) | experiment | A rail-shooter-style flight experiment with shields, guns, and missiles. |
 | [Asteroids — GPT-5](experiments/asteroids/asteroids-gpt5.md) | Asteroids (GPT-5) | An earlier Asteroids Neo comparison with its own dependency version. |
 | [Asteroids — Grok 4](experiments/asteroids/asteroids-grok4.md) | Asteroids (Grok 4) | An earlier open-world Asteroids model comparison. |
+| [Asteroids — Astra 6.2 · planar](experiments/asteroids/afterimage.md) | Afterimage | Rewind three seconds of flight and catch drifting asteroids in crossfire with your recorded self. |
 
 ## Boards & tactics
 

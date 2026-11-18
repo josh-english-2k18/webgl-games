@@ -1422,6 +1422,73 @@
       }
     },
     {
+      "id": "afterimage",
+      "name": "Asteroids — Astra 6.2 · planar",
+      "path": "experiments/games/space-combat/asteroids/codex/gpt-6/index.html",
+      "category": "space",
+      "role": "experiment",
+      "summary": "Rewind three seconds of flight and catch drifting asteroids in crossfire with your recorded self.",
+      "intent": "Can a pilot plan a second firing angle using a visible recording of the first pass?",
+      "controls": "Launch with Enter. A/D turn, W thrusts, S brakes, Space fires, X or Shift rewinds, P or Esc pauses. Click and hold to aim and fire, or use the touch stick and buttons.",
+      "provenance": "New standalone implementation by Codex based on GPT-6, starting at repository revision a6c4535 after a source and history study of all fourteen preceding Asteroids entries.",
+      "lineage": [
+        {
+          "id": "aethertwin",
+          "relationship": "Compared how two visible craft describe a damaging spatial relationship.",
+          "kind": "design-comparison"
+        },
+        {
+          "id": "astra-meridian",
+          "relationship": "Compared how the simulation and its instruments share exact geometry.",
+          "kind": "design-comparison"
+        }
+      ],
+      "verification": "Nine production-code CPU regressions, a full scripted four-sector flight, adapter-based lifecycle checks, and standalone ES 2 shader compilation are recorded in docs/history/afterimage.md. Human playtesting remains open.",
+      "notes": "Four authored sector layouts end with a relay core that requires a crosscut. All visuals and sound are procedural. The software fallback uses the same mesh data and rules.",
+      "references": [
+        "docs/history/afterimage.md"
+      ],
+      "source": {
+        "runtime_urls": [],
+        "ready_flags": [
+          "__afterimageReady"
+        ]
+      },
+      "legacy_paths": [],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/afterimage.md",
+      "contracts": [
+        "Retain the 120 Hz flight clock and the three-second tape. Draw the return point and echo from the same samples used for replay.",
+        "Rewind flight motion while preserving hull, score, world time, and accumulated rock damage.",
+        "Keep impacts continuous across wrap boundaries. Opposite-timeline shots can crosscut a rock through its four-second stationary imprint."
+      ],
+      "symbols": [
+        "createFlight",
+        "beginSector",
+        "stepFlight",
+        "rewindFlight",
+        "contactTime",
+        "hitRock",
+        "FlightRenderer",
+        "flightScene"
+      ],
+      "tests": [
+        "tests/experiments/asteroids/asteroids-afterimage.test.mjs"
+      ],
+      "artifact_title": "Afterimage",
+      "model": {
+        "name": "Astra",
+        "version": "6.2",
+        "label": "Astra 6.2",
+        "status": "owner-confirmed",
+        "basis": "The owner identified the builder for this session as Astra 6.2 after the planar submission. The session initially identified its agent as Codex based on GPT-6."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model performance exploration through an original Asteroids build after reviewing the existing corpus.",
+        "comparability": "This trial includes a source review of fourteen prior entries. Their differing prompts, starting points, and iteration histories limit direct model comparisons."
+      }
+    },
+    {
       "id": "axiom-breach",
       "name": "Axiom Breach",
       "path": "experiments/games/tactics/axiom-breach/index.html",
