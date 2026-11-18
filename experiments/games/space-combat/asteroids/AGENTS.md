@@ -24,6 +24,7 @@ Read the inherited root and experiments instructions, then load one dossier. His
 - `asteroids-grok4` — Asteroids — Grok 4: [dossier](../../../../docs/experiments/asteroids/asteroids-grok4.md); source `grok-4/index.html`.
 - `afterimage` — Asteroids — Astra 6.2 · planar: [dossier](../../../../docs/experiments/asteroids/afterimage.md); source `codex/gpt-6/index.html`.
 - `hollow-reach` — Asteroids — Astra 6.2 · hollow geodes: [dossier](../../../../docs/experiments/asteroids/hollow-reach.md); source `astra-6-2/index.html`.
+- `diamond-anvil` — Asteroids — Gemini 4 Carbon: [dossier](../../../../docs/experiments/asteroids/diamond-anvil.md); source `gemini-4-carbon/index.html`.
 
 ## Contracts
 

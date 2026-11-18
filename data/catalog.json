@@ -1558,6 +1558,87 @@
       }
     },
     {
+      "id": "diamond-anvil",
+      "name": "Asteroids — Gemini 4 Carbon",
+      "path": "experiments/games/space-combat/asteroids/gemini-4-carbon/index.html",
+      "category": "space",
+      "role": "experiment",
+      "summary": "Shock-compress sp2 graphite into crystalline sp3 diamonds inside BPM-37093's accretion shell, then cleave multi-hop Brillouin cascades.",
+      "intent": "Can phase transitions between matte graphite and refractive sp3 diamond create a distinct 3D spatial-tactical loop around combat compression and optical chaining?",
+      "controls": "Click field for pointer-lock 3D pitch/yaw (or drag to look); W/S thrust/retro, A/D yaw, Q/E roll, Shift Mach boost, X vector brake, C flight assist. LMB/F fire Carbon-Arc cannons; RMB/V press Anvil GPa shockwaves; R fires UV Cleave cascade beams; G triggers C-12 Starquake; 1-4 or Tab switch cameras; Space pauses; ` opens Director.",
+      "provenance": "New standalone implementation authored by Gemini 4 Carbon starting at repository revision a6c4535 after inspecting the fourteen cataloged Asteroids variants; Three.js r174 is the pinned runtime dependency.",
+      "lineage": [
+        {
+          "id": "vesper-belt",
+          "relationship": "Heat-stalled shield regen, 3D shards, and magnetic pickup conventions informed baseline expectations.",
+          "kind": "design-comparison"
+        },
+        {
+          "id": "astra-meridian",
+          "relationship": "6-DOF quaternion alignment, 120 Hz fixed stepping, quadratic intercept solver, and non-browser VM test harness informed spatial engineering contracts.",
+          "kind": "design-comparison"
+        },
+        {
+          "id": "argon-armillary",
+          "relationship": "Compared multi-node spatial chain reactions, particle circular-discard hygiene, and double-sided beam batching while pursuing a distinct phase-transition mechanic.",
+          "kind": "design-comparison"
+        }
+      ],
+      "verification": "Nine nonbrowser production-module regressions pass in Node against Three.js r174 with GPU stubs (simulation clock, 6-DOF flight, GPa/Mach crystallization, multi-hop sp3 cascade, 3D intercept/CCD, Annealer/C-60 boss containment and slag volleys, Target Track HUD, constellation link preview, VFX/beam ring rotation, input cleanup, and GLSL/Points hygiene); recorded in docs/history/diamond-anvil.md. Live WebGL browser playtesting remains open.",
+      "notes": "Orbiting crystallized white dwarf BPM-37093 with custom allotrope phase shader, procedural WebAudio Brillouin modal bells, Mach-cone wake crystallization, and 6-facet Fullerene C-60 bosses.",
+      "references": [
+        "docs/history/diamond-anvil.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        ],
+        "ready_flags": [
+          "__asteroids3DReady",
+          "__asteroidsCarbonReady",
+          "__diamondAnvilReady"
+        ]
+      },
+      "legacy_paths": [],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/diamond-anvil.md",
+      "contracts": [
+        "Keep fixed 120 Hz quaternion 6-DOF stepping, swept 3D CCD, and quadratic lead convergence shared between projectiles and HUD reticle.",
+        "Preserve sp2-to-sp3 phase transitions via Anvil GPa shockwaves and supersonic Mach wake, and sp3 tetrahedral Brillouin cascades up to five hops.",
+        "Keep every THREE.Points renderer backed by circular gl_PointCoord discard and capped gl_PointSize with zero raw PointsMaterial instances."
+      ],
+      "symbols": [
+        "stepSimulation",
+        "updatePlayerFlight",
+        "compressAsteroid",
+        "resolveBrillouinCascade",
+        "fireCleaveBeam",
+        "triggerAnvilShock",
+        "solveGunIntercept",
+        "sweepSegmentSphere",
+        "SpatialHash3D",
+        "BeamBatcher",
+        "createCircularPointMaterial",
+        "carbonOpticalGradeShader"
+      ],
+      "tests": [
+        "tests/experiments/asteroids/asteroids-carbon.test.mjs"
+      ],
+      "artifact_title": "Diamond Anvil",
+      "model": {
+        "name": "Gemini Carbon",
+        "version": "4",
+        "label": "Gemini 4 Carbon",
+        "status": "recorded",
+        "basis": "Active builder model during implementation of experiments/games/space-combat/asteroids/gemini-4-carbon/index.html and its initial test suite (session model later switched to Gemini 4 Hydrogen during final packaging)."
+      },
+      "evaluation": {
+        "purpose": "Frontier-model Asteroids build authored after deep inspection of the existing fourteen-variant corpus.",
+        "comparability": "Informed by source and history inspection of prior entries rather than a blind zero-context prompt; preserve full provenance and manual-playtest limits."
+      }
+    },
+    {
       "id": "axiom-breach",
       "name": "Axiom Breach",
       "path": "experiments/games/tactics/axiom-breach/index.html",

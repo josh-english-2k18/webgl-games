@@ -52,6 +52,7 @@ Every executable entry point has one catalog record and one focused dossier. Nam
 | [Asteroids — Grok 4](experiments/asteroids/asteroids-grok4.md) | Asteroids (Grok 4) | An earlier open-world Asteroids model comparison. |
 | [Asteroids — Astra 6.2 · planar](experiments/asteroids/afterimage.md) | Afterimage | Rewind three seconds of flight and catch drifting asteroids in crossfire with your recorded self. |
 | [Asteroids — Astra 6.2 · hollow geodes](experiments/asteroids/hollow-reach.md) | Hollow Reach | Pilot a salvage skiff through three rotating asteroids, sound their curved passages, and carry each core out through a collapsing fault. |
+| [Asteroids — Gemini 4 Carbon](experiments/asteroids/diamond-anvil.md) | Diamond Anvil | Shock-compress sp2 graphite into crystalline sp3 diamonds inside BPM-37093's accretion shell, then cleave multi-hop Brillouin cascades. |
 
 ## Boards & tactics
 

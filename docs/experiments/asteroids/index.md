@@ -4,7 +4,7 @@
 
 [Documentation](../../README.md) · [Catalog](../../catalog.md)
 
-**Source root:** `experiments/games/space-combat/asteroids` · **Artifacts:** 16
+**Source root:** `experiments/games/space-combat/asteroids` · **Artifacts:** 17
 
 [Scoped agent instructions](../../../experiments/games/space-combat/asteroids/AGENTS.md)
 
@@ -26,6 +26,7 @@
 | [Asteroids — Grok 4](asteroids-grok4.md) | Asteroids (Grok 4) | An earlier open-world Asteroids model comparison. |
 | [Asteroids — Astra 6.2 · planar](afterimage.md) | Afterimage | Rewind three seconds of flight and catch drifting asteroids in crossfire with your recorded self. |
 | [Asteroids — Astra 6.2 · hollow geodes](hollow-reach.md) | Hollow Reach | Pilot a salvage skiff through three rotating asteroids, sound their curved passages, and carry each core out through a collapsing fault. |
+| [Asteroids — Gemini 4 Carbon](diamond-anvil.md) | Diamond Anvil | Shock-compress sp2 graphite into crystalline sp3 diamonds inside BPM-37093's accretion shell, then cleave multi-hop Brillouin cascades. |
 
 ## Family contracts
 
