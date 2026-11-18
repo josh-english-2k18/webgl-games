@@ -1,0 +1,1705 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#070e15">
+    <title>Hollow Reach · Asteroids</title>
+    <style>
+        :root { color-scheme:dark; --white:#f3eee1; --blue:#87f3e3; --amber:#ffc47d; --line:#c9e0dc40; --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace; --display:"Barlow Condensed","Avenir Next Condensed","Arial Narrow",Impact,sans-serif; --inset:clamp(16px,4vw,72px); }
+        * { box-sizing:border-box; }
+        [hidden] { display:none !important; }
+        html,body { width:100%;height:100%;margin:0;overflow:hidden;background:#070e15;color:var(--white);font:16px/1.45 Inter,system-ui,sans-serif; }
+        body { -webkit-tap-highlight-color:transparent; }
+        canvas,#gauges,#space { position:fixed;inset:0;width:100%;height:100%; }
+        canvas { display:block;touch-action:none; }
+        #gauges { pointer-events:none; }
+        #shade { position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#060d14ed,#06111b8a 36%,transparent 69%),linear-gradient(0deg,#071019aa,transparent 25%); }
+        body[data-mode="flight"] #shade { background:radial-gradient(ellipse at center,transparent 50%,#03091355); }
+        header,footer { position:fixed;left:var(--inset);right:var(--inset);display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none; }
+        header { top:max(18px,env(safe-area-inset-top));align-items:flex-start; }
+        footer { bottom:max(18px,env(safe-area-inset-bottom));border-top:1px solid var(--line);padding-top:12px; }
+        button { cursor:pointer;color:inherit;font:inherit;pointer-events:auto;touch-action:manipulation; }
+        button:focus-visible { outline:2px solid var(--blue);outline-offset:4px; }
+        .wordmark { display:flex;align-items:center;gap:10px;font:800 16px var(--display);text-transform:uppercase;letter-spacing:.12em; }
+        .sigil { display:inline-block;width:22px;height:26px;background:var(--blue);clip-path:polygon(53% 0,100% 24%,100% 60%,77% 71%,77% 37%,53% 24%,24% 40%,24% 70%,48% 85%,69% 74%,69% 91%,46% 100%,0 76%,0 28%); }
+        .buttons { display:flex;gap:5px; }
+        .tool { background:#09151db8;border:1px solid var(--line);border-radius:3px;padding:8px 11px;font:12px var(--mono); }
+        .tool:hover { background:#284146; }
+        #front { position:absolute;left:var(--inset);top:49%;transform:translateY(-50%);max-width:42vw; }
+        .kicker,.cap { color:var(--blue);font:11px/1.5 var(--mono);letter-spacing:.15em;text-transform:uppercase; }
+        .kicker::before { content:"";width:30px;height:2px;display:inline-block;vertical-align:middle;margin-right:12px;background:var(--blue); }
+        h1 { margin:.16em 0 .13em -.045em;font:900 italic clamp(60px,8.1vw,152px)/.83 var(--display);letter-spacing:-.062em;text-transform:uppercase; }
+        h1 span { display:block;color:#aee5de; }
+        #deck-copy { max-width:34ch;margin:21px 0 24px;color:#d4dedb;font-size:clamp(16px,1.25vw,20px); }
+        .primary { padding:12px 20px;border:0;border-radius:2px;background:var(--amber);color:#191711;font-weight:780; }
+        .primary:hover { background:#ffdc9d; }
+        kbd { display:inline-block;border:1px solid #9aaaaa77;border-radius:3px;color:#e4eee9;font:11px var(--mono);padding:2px 5px; }
+        .primary kbd { margin-left:15px;color:#5b4529;border-color:#8a6943; }
+        .help { font:12px var(--mono);color:#bdc9c9; }
+        .help kbd { margin-left:13px; }
+        .help kbd:first-child { margin:0; }
+        #goal { margin-top:21px;max-width:310px;text-shadow:0 2px 7px #04090e; }
+        #goal strong { display:block;font:650 22px var(--display); }
+        #directive { margin-top:4px;color:#d6deda;font-size:14px; }
+        #telemetry { display:flex;align-items:center;gap:22px;font:14px var(--mono);text-shadow:0 1px 6px black; }
+        .cap { display:block;font-size:10px;color:#a4b8b8; }
+        #hull-bar { display:inline-block;width:64px;height:5px;background:#405152;vertical-align:middle; }
+        #hull-fill { display:block;height:100%;background:var(--blue);transform-origin:left; }
+        #event { pointer-events:none;position:fixed;left:50%;top:17%;transform:translateX(-50%);margin:0;text-align:center;color:var(--amber);font:600 15px var(--mono);text-shadow:0 1px 5px #000; }
+        dialog { border:1px solid var(--line);border-top:3px solid var(--blue);padding:24px;background:#101c25;color:var(--white);max-height:84vh;width:min(475px,92vw); }
+        dialog::backdrop { background:#03080bc9; }
+        dialog h2 { font:800 italic 34px var(--display);margin:0; }
+        dialog dl { display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px; }
+        dialog dd { margin:0;color:var(--blue);font-family:var(--mono); }
+        #pad { position:fixed;bottom:65px;left:14px;right:14px;display:none;align-items:end;justify-content:space-between;pointer-events:none; }
+        #pad button { touch-action:none;user-select:none;background:#0d1d27be;border:1px solid var(--line);border-radius:6px;padding:12px 9px;font:12px var(--mono); }
+        #pad button:active { background:#416264; }
+        #stick { border:1px solid #bcdbd680;border-radius:50%;width:86px;height:86px;display:grid;place-items:center;background:#0a172477;pointer-events:auto;touch-action:none; }
+        #knob { display:block;width:27px;height:27px;border-radius:50%;border:1px solid var(--blue);background:#8bdedc30; }
+        @media(pointer:coarse) { body[data-mode="flight"] #pad { display:flex; } .help,.primary kbd { display:none; } }
+        @media(max-width:700px) { header { top:12px; } .tool { padding:7px; } .help { display:none; } #telemetry { gap:12px; } #goal { max-width:190px; } #directive { font-size:12px; } #goal strong { font-size:18px; } }
+        @media(max-aspect-ratio:4/5) { #front { max-width:92vw;top:auto;bottom:12%;transform:none; } h1 { font-size:clamp(59px,15vw,92px); } h1 span { display:inline; } #deck-copy { max-width:31ch;margin:12px 0 16px; } #shade { background:linear-gradient(0deg,#050e15 4%,#0a1520c9 36%,transparent 70%); } }
+        @media(max-height:460px) { #front { top:48%; } h1 { font-size:53px; } #deck-copy { margin:8px 0; } #goal { margin-top:7px; } footer { bottom:6px;padding-top:3px; } }
+    </style>
+</head>
+<body data-mode="title">
+    <canvas id="space" aria-label="Three-dimensional flight through a hollow asteroid"></canvas>
+    <div id="shade"></div><canvas id="gauges" aria-hidden="true"></canvas>
+    <header>
+        <div><div class="wordmark"><i class="sigil" aria-hidden="true"></i>Hollow Reach</div>
+        <div id="goal" hidden><div class="kicker" id="stratum"></div><strong id="task"></strong><div id="directive"></div></div></div>
+        <div class="buttons"><button class="tool" id="sound" aria-pressed="true">Sound on</button><button class="tool" id="manual">Controls</button><button class="tool" id="pause" hidden>Pause</button></div>
+    </header>
+    <section id="front">
+        <div class="kicker" id="deck-label">Asteroids / Deep extraction</div>
+        <h1 id="deck-title">Hollow <span>Reach</span></h1>
+        <p id="deck-copy">Cut into a rotating asteroid. Follow the sounding through its heart. Get out before the mountain comes apart.</p>
+        <button class="primary" id="launch" disabled><span id="launch-label">Starting flight instruments…</span> <kbd>Enter</kbd></button>
+    </section>
+    <p id="event" role="status"></p>
+    <div id="pad"><div id="stick" aria-label="Pitch and yaw"><i id="knob"></i></div><div><button data-pilot="scan">Ping</button> <button data-pilot="brake">Brake</button> <button data-pilot="thrust">Thrust</button> <button data-pilot="fire">Fire</button></div></div>
+    <footer>
+        <div id="menu-foot" class="help"><kbd>Mouse / arrows</kbd> Aim <kbd>W S</kbd> Thrust / retro <kbd>Space</kbd> Fire <kbd>V</kbd> Sounding</div>
+        <div id="telemetry" hidden>
+            <div><small class="cap">Hull</small><span id="hull-bar"><i id="hull-fill"></i></span> <b id="hull"></b></div>
+            <div><small class="cap">Velocity</small><b id="speed"></b></div>
+            <div><small class="cap">Sounding</small><b id="ping"></b></div>
+            <div><small class="cap">Salvage</small><b id="points"></b></div>
+        </div>
+        <button class="tool" id="view" hidden>Pursuit · C</button>
+    </footer>
+    <dialog id="guide"><h2>Flight controls</h2>
+        <p>Fire into the amber seal and enter the opening. A sounding reveals the bore ahead. Pass through the blue core, then leave through the far mouth before the fault collapses.</p>
+        <dl><dt>Pitch / yaw</dt><dd>Mouse or arrows</dd><dt>Thrust / retro</dt><dd>W / S</dd><dt>Strafe / roll</dt><dd>A D / Q E</dd><dt>Boost / brake</dt><dd>Shift / X</dd><dt>Cutting guns</dt><dd>Click / Space</dd><dt>Sounding pulse</dt><dd>V</dd><dt>Camera / pause</dt><dd>C / P</dd></dl>
+        <p>On touchscreens, steer with the stick. On desktop, click the flight field for mouse capture. Esc releases the mouse.</p><button class="primary" id="close-guide">Back</button>
+    </dialog>
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js"}}</script>
+    <script>
+        window.addEventListener("error", event => {
+            if (!window.__hollowReachReady && (event.target.tagName === "SCRIPT" || event.message)) {
+                document.getElementById("launch-label").textContent = "Startup failed · reload to retry";
+                document.getElementById("deck-copy").textContent = "Hollow Reach requires WebGL 2 and access to its pinned Three.js module.";
+            }
+        }, true);
+    </script>
+    <script type="module">
+import * as THREE from "three";
+
+const STEP = 1 / 120, TAU = Math.PI * 2;
+const clamp = THREE.MathUtils.clamp;
+const vec = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const axisX = vec(1, 0, 0), axisY = vec(0, 1, 0), axisZ = vec(0, 0, 1);
+const quat = () => new THREE.Quaternion();
+const strata = [
+    { name: "Vesper Hollow", center: [0, 0, 0], pitch: .06, yaw: -.08, roll: .15, half: 44, width: 12, bend: 6, spin: .047, limit: 24, hue: .46 },
+    { name: "The Dogleg", center: [56, 58, -240], pitch: .34, yaw: -.29, roll: 1.1, half: 54, width: 10.8, bend: 14, spin: -.071, limit: 24, hue: .55 },
+    { name: "Ember Cathedral", center: [-61, -3, -494], pitch: -.31, yaw: .46, roll: -.65, half: 64, width: 10.6, bend: 19, spin: .094, limit: 25, hue: .09 }
+];
+function rand32(seed) {
+    return () => {
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        return seed / 4294967296;
+    };
+}
+function axisAt(spec, t, out = vec()) {
+    const s = Math.sin(Math.PI * t);
+    return out.set(spec.bend * s * Math.sin(TAU * t + .4), spec.bend * s * Math.cos(Math.PI * t - .55), spec.half * (1 - 2 * t));
+}
+function radiusAt(spec, t) {
+    return spec.width * (1 + .48 * Math.exp(-Math.pow((t - .52) / .15, 2)) + .18 * Math.pow(Math.abs(2 * t - 1), 4));
+}
+
+// All three surfaces are closed by the same indexed rings. Axial bins hold the exact triangles rendered.
+function carveGeode(spec, index) {
+    const rows = 32, sides = 38, bins = Array.from({ length: rows }, () => []);
+    const positions = [], colors = [], layers = [], random = rand32(1847 + index * 83);
+    const inner = [], outer = [];
+    for (let r = 0; r <= rows; r++) {
+        const t = r / rows, center = axisAt(spec, t), inside = [], outside = [];
+        const profile = .40 + .60 * Math.pow(Math.max(0, Math.sin(Math.PI * t)), .57);
+        for (let j = 0; j < sides; j++) {
+            const a = j / sides * TAU, c = Math.cos(a), s = Math.sin(a);
+            const ripple = .05 * Math.sin(5 * a + 4 * t) + .05 * Math.cos(3 * a - 5 * t) + .04 * (random() - .5);
+            const bore = radiusAt(spec, t) * (1 + ripple);
+            const crust = (46 + index * 4) * profile * (1 + .14 * Math.cos(3 * a + 1.8 * t) + .08 * Math.sin(7 * a - 4 * t) + .05 * random());
+            inside.push(vec(center.x + c * bore, center.y + s * bore, center.z));
+            outside.push(vec(center.x * .31 + c * Math.max(crust, bore + 4.2), center.y * .31 + s * Math.max(crust * .88, bore + 4.3), center.z));
+        }
+        inner.push(inside);
+        outer.push(outside);
+    }
+    function face(a, b, c, layer, bin) {
+        const triangle = new THREE.Triangle(a, b, c);
+        bins[bin].push(triangle);
+        const mix = .76 + random() * .36;
+        const pigment = layer === 1 ? [.13, .25, .28] : layer === 2 ? [.54, .34, .20] : [.32, .28, .28];
+        for (const v of [a, b, c]) {
+            positions.push(v.x, v.y, v.z);
+            colors.push(...pigment.map(k => k * mix));
+            layers.push(layer);
+        }
+    }
+    for (let r = 0; r < rows; r++) for (let j = 0; j < sides; j++) {
+        const k = (j + 1) % sides;
+        for (const [grid, layer] of [[inner, 1], [outer, 0]]) {
+            const a = grid[r][j], b = grid[r][k], c = grid[r + 1][k], d = grid[r + 1][j];
+            if ((r + j) % 2) {
+                face(a, b, d, layer, r);
+                face(b, c, d, layer, r);
+            }
+            else {
+                face(a, b, c, layer, r);
+                face(a, c, d, layer, r);
+            }
+        }
+        if (r === 0 || r === rows - 1) {
+            const end = r === 0 ? 0 : rows;
+            const a = inner[end][j], b = inner[end][k], c = outer[end][k], d = outer[end][j];
+            face(a, b, c, 2, r);
+            face(a, c, d, 2, r);
+        }
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    geometry.setAttribute("layer", new THREE.Float32BufferAttribute(layers, 1));
+    geometry.computeVertexNormals();
+    geometry.computeBoundingSphere();
+    return { spec, geometry, bins, inner, center: vec(...spec.center), orientation: quat(), inverse: quat(), base: quat().setFromEuler(new THREE.Euler(spec.pitch, spec.yaw, spec.roll, "YXZ")), spin: 0 };
+}
+const tempQ = quat();
+function orientGeode(body, t) {
+    body.spin = body.spec.spin * t;
+    body.orientation.copy(body.base).multiply(tempQ.setFromAxisAngle(axisZ, body.spin));
+    body.inverse.copy(body.orientation).invert();
+}
+function toWorld(body, p, out = vec()) { return out.copy(p).applyQuaternion(body.orientation).add(body.center); }
+function toLocal(body, p, out = vec()) { return out.copy(p).sub(body.center).applyQuaternion(body.inverse); }
+function route(body, t, out = vec()) { return toWorld(body, axisAt(body.spec, t, out), out); }
+
+const traceA = vec(), traceB = vec(), traceDir = vec(), tracePoint = vec(), traceClosest = vec(), traceNormal = vec(), traceRay = new THREE.Ray();
+function bandIndex(body, z) { return clamp(Math.floor((body.spec.half - z) / (body.spec.half * 2) * body.bins.length), 0, body.bins.length - 1); }
+function binRange(body, a, b, r) {
+    const hi = Math.max(a.z, b.z) + r, lo = Math.min(a.z, b.z) - r, h = body.spec.half;
+    if (lo > h || hi < -h) return null;
+    if (Math.min(a.x, b.x) > 80 + r || Math.max(a.x, b.x) < -80 - r || Math.min(a.y, b.y) > 80 + r || Math.max(a.y, b.y) < -80 - r) return null;
+    return [bandIndex(body, hi), bandIndex(body, lo)];
+}
+// First surface hit along a projectile or camera segment, measured as a segment fraction.
+function traceShell(body, start, end) {
+    toLocal(body, start, traceA);
+    toLocal(body, end, traceB);
+    const range = binRange(body, traceA, traceB, 0);
+    if (!range) return Infinity;
+    traceDir.subVectors(traceB, traceA);
+    const length = traceDir.length();
+    if (length < 1e-7) return Infinity;
+    traceRay.set(traceA, traceDir.multiplyScalar(1 / length));
+    let first = Infinity;
+    for (let k = range[0]; k <= range[1]; k++) for (const tri of body.bins[k]) {
+        if (traceRay.intersectTriangle(tri.a, tri.b, tri.c, false, tracePoint)) {
+            const d = tracePoint.distanceTo(traceA);
+            if (d <= length && d < first) first = d;
+        }
+    }
+    return first / length;
+}
+// Test the swept hull at sub-radius intervals. Starting the next tick outside the skin is essential.
+function hullContact(body, start, end, radius) {
+    toLocal(body, start, traceA);
+    toLocal(body, end, traceB);
+    if (!binRange(body, traceA, traceB, radius)) return null;
+    const steps = Math.max(1, Math.ceil(traceA.distanceTo(traceB) / (radius * .52)));
+    for (let i = 1; i <= steps; i++) {
+        tracePoint.lerpVectors(traceA, traceB, i / steps);
+        const range = binRange(body, tracePoint, tracePoint, radius);
+        if (!range) continue;
+        let nearest = radius * radius, touched = false;
+        for (let k = range[0]; k <= range[1]; k++) for (const tri of body.bins[k]) {
+            tri.closestPointToPoint(tracePoint, traceClosest);
+            const d = traceClosest.distanceToSquared(tracePoint);
+            if (d < nearest) {
+                nearest = d;
+                touched = true;
+                traceNormal.subVectors(tracePoint, traceClosest);
+                if (d < .0000001) tri.getNormal(traceNormal);
+            }
+        }
+        if (touched) {
+            const normal = traceNormal.clone().normalize().applyQuaternion(body.orientation);
+            return { normal, position: toWorld(body, tracePoint).addScaledVector(normal, radius - Math.sqrt(nearest) + .035) };
+        }
+    }
+    return null;
+}
+const relative = vec(), segment = vec();
+function sphereTime(a, b, center, radius, previous = center) {
+    relative.subVectors(a, previous);
+    segment.subVectors(b, a).sub(center).add(previous);
+    const c = relative.lengthSq() - radius * radius;
+    if (c <= 0) return 0;
+    const h = relative.dot(segment), n = segment.lengthSq(), disc = h * h - n * c;
+    if (n < 1e-10 || h >= 0 || disc < 0) return Infinity;
+    const t = (-h - Math.sqrt(disc)) / n;
+    return t <= 1 ? t : Infinity;
+}
+function sealTime(body, a, b, r = 0) {
+    const p = toLocal(body, a), q = toLocal(body, b), z = body.spec.half - 2.5;
+    if (Math.min(p.z, q.z) > z + r + .51 || Math.max(p.z, q.z) < z - r - .51) return Infinity;
+    const dz = q.z - p.z;
+    const contact = p.z > z ? z + r + .50 : z - r - .50;
+    const t = dz ? clamp((contact - p.z) / dz, 0, 1) : 0;
+    const v = p.lerp(q, t), center = axisAt(body.spec, 2.5 / (2 * body.spec.half));
+    return Math.hypot(v.x - center.x, v.y - center.y) < radiusAt(body.spec, 0) * 1.14 + r ? t : Infinity;
+}
+function barrierTime(g, a, b) {
+    let first = Infinity;
+    for (let i = g.sector; i < g.bodies.length; i++) {
+        const body = g.bodies[i];
+        first = Math.min(first, traceShell(body, a, b));
+        if (i > g.sector) first = Math.min(first, sealTime(body, a, b));
+    }
+    return first;
+}
+function newRun(bodies, seed = 4586) {
+    const game = {
+bodies, sector: 0, time: 0, phase: "breach", hull: 100, score: 0, recovered: 0, seal: 4, clock: 0,
+        cooldown: 0, scanTime: 9, scanOrigin: vec(), gun: 0, barrel: 0, guard: 1.5, shotId: 0, rockId: 0,
+        pose: quat(), position: vec(), previous: vec(), velocity: vec(), shots: [], rocks: [], events: [], rng: rand32(seed), boost: 1
+};
+    bodies.forEach(b => orientGeode(b, 0));
+    const b = bodies[0];
+    toWorld(b, vec(0, 0, b.spec.half + 67), game.position);
+    game.previous.copy(game.position);
+    game.pose.copy(b.orientation);
+    populateBelt(game);
+    return game;
+}
+function rock(game, p, v, tier) {
+    const r = { id: ++game.rockId, position: p, previous: p.clone(), v, tier, radius: [1.5, 3.1, 5.4][tier] * (.82 + game.rng() * .32), hp: [1, 2, 4][tier], seed: game.rng() * 90 };
+    game.rocks.push(r);
+    return r;
+}
+function populateBelt(g) {
+    const b = g.bodies[g.sector], s = b.spec;
+    for (let i = 0; i < 24 + g.sector * 5; i++) {
+        const a = g.rng() * TAU, dist = 18 + g.rng() * 94;
+        const p = vec(Math.cos(a) * dist, Math.sin(a) * dist, s.half + 10 + g.rng() * 99);
+        const v = vec(-Math.sin(a), Math.cos(a), g.rng() - .5).multiplyScalar(1.3 + g.rng() * 2.6).applyQuaternion(b.orientation);
+        rock(g, toWorld(b, p), v, i % 3);
+    }
+}
+function spawnBurst(g, type, point, extra = {}) { g.events.push({ type, point: point.clone(), ...extra }); }
+function damageHull(g, amount, point) {
+    if (g.guard > 0 || g.phase === "lost" || g.phase === "won") return;
+    g.hull = Math.max(0, g.hull - amount);
+    g.guard = 1;
+    spawnBurst(g, "damage", point);
+    if (!g.hull) {
+        g.phase = "lost";
+        g.reason = "Hull lost in the belt";
+    }
+}
+function cutRock(g, r, p) {
+    r.hp--;
+    if (r.hp > 0) {
+        spawnBurst(g, "chip", p);
+        return;
+    }
+    g.rocks.splice(g.rocks.indexOf(r), 1);
+    g.score += [40, 85, 150][r.tier];
+    spawnBurst(g, "rock", r.position, { size: r.radius });
+    if (r.tier > 0) {
+        const axis = vec(g.rng() - .5, g.rng() - .5, g.rng() - .5).normalize();
+        for (const sign of [-1, 1]) rock(g, r.position.clone().addScaledVector(axis, sign * r.radius * .45), r.v.clone().addScaledVector(axis, sign * 4), r.tier - 1);
+    }
+}
+function fireGun(g) {
+    const side = g.barrel++ % 2 ? -.83 : .83;
+    const p = vec(side, -.12, -2.4).applyQuaternion(g.pose).add(g.position);
+    if (Number.isFinite(barrierTime(g, g.position, p)) ||
+        g.phase === "breach" && Number.isFinite(sealTime(g.bodies[g.sector], g.position, p))) p.copy(g.position);
+    const v = vec(-side / 90, .12 / 90, -1).normalize().applyQuaternion(g.pose).multiplyScalar(189).add(g.velocity);
+    g.shots.push({ id: ++g.shotId, p, old: p.clone(), v, life: 1.65 });
+    spawnBurst(g, "fire", p);
+    g.gun = .132;
+}
+function updateShots(g, b, dt) {
+    for (let i = g.shots.length - 1; i >= 0; i--) {
+        const s = g.shots[i];
+        s.old.copy(s.p);
+        s.p.addScaledVector(s.v, dt);
+        s.life -= dt;
+        let first = barrierTime(g, s.old, s.p), kind = "wall", target;
+        if (g.phase === "breach") {
+            const t = sealTime(b, s.old, s.p);
+            if (t < first) {
+                first = t;
+                kind = "seal";
+            }
+        }
+        for (const r of g.rocks) {
+            const t = sphereTime(s.old, s.p, r.position, r.radius + .10, r.previous);
+            if (t < first) {
+                first = t;
+                kind = "rock";
+                target = r;
+            }
+        }
+        if (Number.isFinite(first)) {
+            const p = s.old.clone().lerp(s.p, first);
+            if (kind === "rock") cutRock(g, target, p);
+            else if (kind === "seal") {
+                g.seal--;
+                spawnBurst(g, "sealHit", p);
+                if (g.seal === 0) {
+                    g.phase = "ingress";
+                    g.score += 200;
+                    spawnBurst(g, "breach", route(b, .025));
+                }
+            } else spawnBurst(g, "chip", p);
+            s.life = 0;
+        }
+        if (s.life <= 0) g.shots.splice(i, 1);
+    }
+}
+const localVelocity = vec(), impulse = vec();
+const hullStations = [
+    [vec(0, 0, 0), 1.19], [vec(0, 0, -2.32), .70], [vec(-1.89, 0, .98), .82],
+    [vec(1.89, 0, .98), .82], [vec(0, 0, 1.50), .83]
+];
+const oldPose = quat(), oldOffset = vec(), newOffset = vec(), hullStart = vec(), hullEnd = vec();
+function shipContact(g, body, sealed) {
+    for (const [offset, radius] of hullStations) {
+        hullStart.copy(g.previous).add(oldOffset.copy(offset).applyQuaternion(oldPose));
+        hullEnd.copy(g.position).add(newOffset.copy(offset).applyQuaternion(g.pose));
+        const hit = hullContact(body, hullStart, hullEnd, radius);
+        if (hit) {
+            hit.position.sub(newOffset);
+            return hit;
+        }
+        if (sealed && Number.isFinite(sealTime(body, hullStart, hullEnd, radius))) {
+            const n = axisZ.clone().applyQuaternion(body.orientation);
+            if (toLocal(body, hullStart).z < body.spec.half - 2.5) n.negate();
+            return { position: g.previous.clone().addScaledVector(n, .08), normal: n };
+        }
+    }
+    return null;
+}
+function steerShip(g, input, dt) {
+    g.pose.multiply(tempQ.setFromAxisAngle(axisY, -(input.yaw || 0) * dt * 1.82 - (input.dx || 0) * .0025));
+    g.pose.multiply(tempQ.setFromAxisAngle(axisX, (input.pitch || 0) * dt * 1.52 - (input.dy || 0) * .0025));
+    g.pose.multiply(tempQ.setFromAxisAngle(axisZ, (input.roll || 0) * dt * 2.35)).normalize();
+    if (g.boost <= .015) g.driveLocked = true;
+    if (g.boost >= .32) g.driveLocked = false;
+    const boost = input.boost && input.thrust > 0 && !g.driveLocked;
+    g.boost = clamp(g.boost + dt * (boost ? -.22 : .105), 0, 1);
+    g.burning = boost;
+    localVelocity.copy(g.velocity).applyQuaternion(tempQ.copy(g.pose).invert());
+    localVelocity.x *= Math.exp(-1.36 * dt);
+    localVelocity.y *= Math.exp(-1.36 * dt);
+    localVelocity.z *= Math.exp(-.41 * dt);
+    localVelocity.x += (input.strafe || 0) * 19 * dt;
+    localVelocity.z -= (input.thrust || 0) * (boost ? 57 : 28) * dt;
+    g.velocity.copy(localVelocity).applyQuaternion(g.pose).clampLength(0, boost ? 65 : 44);
+    if (input.brake) g.velocity.multiplyScalar(Math.exp(-4.5 * dt));
+    g.throttle = input.thrust || 0;
+}
+function finishExtraction(g, b) {
+    g.recovered++;
+    g.score += 1200 + Math.ceil(g.clock) * 10;
+    spawnBurst(g, "collapse", b.center, { sector: g.sector });
+    if (g.recovered === g.bodies.length) {
+        g.phase = "won";
+        return;
+    }
+    g.phase = "breach";
+    g.sector++;
+    g.seal = 4 + g.sector * 2;
+    g.clock = 0;
+    g.hull = Math.min(100, g.hull + 30);
+    g.guard = 2;
+    g.shots.length = 0;
+    g.rocks.length = 0;
+    populateBelt(g);
+}
+function faultFall(g, b, t, side) {
+    const p = axisAt(b.spec, t), r = radiusAt(b.spec, t);
+    const dir = vec(Math.cos(side), Math.sin(side), 0);
+    p.addScaledVector(dir, r * .64);
+    const v = dir.multiplyScalar(-5 - g.sector * 1.5).applyQuaternion(b.orientation);
+    const stone = rock(g, toWorld(b, p), v, g.sector > 0 ? 1 : 0);
+    stone.fall = true;
+    spawnBurst(g, "fall", stone.position, { size: stone.radius });
+}
+function stepFlight(g, input, dt = STEP) {
+    if (g.phase === "won" || g.phase === "lost") return;
+    g.time += dt;
+    g.guard = Math.max(0, g.guard - dt);
+    g.gun = Math.max(0, g.gun - dt);
+    g.cooldown = Math.max(0, g.cooldown - dt);
+    g.scanTime += dt;
+    for (const b of g.bodies) orientGeode(b, g.time);
+    const b = g.bodies[g.sector];
+    if (input.scan && !g.cooldown) {
+        g.scanTime = 0;
+        g.scanOrigin.copy(g.position);
+        g.cooldown = 3.2;
+        spawnBurst(g, "ping", g.position);
+    }
+    g.previous.copy(g.position);
+    oldPose.copy(g.pose);
+    steerShip(g, input, dt);
+    g.position.addScaledVector(g.velocity, dt);
+    let hit = null;
+    for (let i = g.sector; i < g.bodies.length && !hit; i++) {
+        const body = g.bodies[i];
+        hit = shipContact(g, body, i > g.sector || g.phase === "breach");
+    }
+    if (hit) {
+        const closing = Math.max(0, -g.velocity.dot(hit.normal));
+        g.position.copy(hit.position);
+        g.velocity.addScaledVector(hit.normal, closing * 1.28);
+        if (closing > 3.5) damageHull(g, clamp(4 + closing * .65, 6, 31), g.position);
+    }
+    for (let i = g.rocks.length - 1; i >= 0; i--) {
+        const r = g.rocks[i];
+        r.previous.copy(r.position);
+        r.position.addScaledVector(r.v, dt);
+        const contact = hullContact(b, r.previous, r.position, r.radius * .91);
+        if (contact) {
+            if (r.fall) {
+                spawnBurst(g, "chip", r.position);
+                g.rocks.splice(i, 1);
+                continue;
+            }
+            r.position.copy(contact.position);
+            const inward = r.v.dot(contact.normal);
+            if (inward < 0) r.v.addScaledVector(contact.normal, -1.72 * inward);
+        }
+        if (Number.isFinite(sphereTime(g.previous, g.position, r.position, r.radius + 1.18, r.previous))) {
+            const n = impulse.subVectors(g.position, r.position).normalize();
+            g.position.copy(r.position).addScaledVector(n, r.radius + 1.24);
+            g.velocity.addScaledVector(n, Math.max(0, -g.velocity.dot(n)) + 5);
+            damageHull(g, 12 + r.tier * 4, g.position);
+        }
+    }
+    if (g.phase === "lost") return;
+    if (input.fire && !g.gun) fireGun(g);
+    updateShots(g, b, dt);
+    if (g.phase === "ingress" && Number.isFinite(sphereTime(g.previous, g.position, route(b, .53), 6))) {
+        g.phase = "escape";
+        g.clock = b.spec.limit;
+        g.score += 400;
+        spawnBurst(g, "capture", g.position);
+        faultFall(g, b, .76, 1.8 + g.sector);
+        faultFall(g, b, .92, -.5 - g.sector * .83);
+    }
+    if (g.phase === "escape") {
+        const lastBeat = Math.floor((b.spec.limit - g.clock) / 3);
+        g.clock -= dt;
+        if (Math.floor((b.spec.limit - g.clock) / 3) > lastBeat) {
+            faultFall(g, b, .68 + g.rng() * .27, g.rng() * TAU);
+        }
+        const before = toLocal(b, g.previous), after = toLocal(b, g.position);
+        if (before.z >= -b.spec.half && after.z < -b.spec.half &&
+            Math.hypot(after.x, after.y) < radiusAt(b.spec, 1) * 1.15) finishExtraction(g, b);
+        else if (g.clock <= 0) {
+            g.phase = "lost";
+            g.reason = "Caught in the collapse";
+            spawnBurst(g, "collapse", b.center, { sector: g.sector });
+        }
+    }
+}
+
+const noiseGL = `
+    float hash(vec3 p){p=fract(p*.31831+vec3(.11,.27,.43));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+    float noise3(vec3 p){
+        vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+        return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+                   mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+1.),f.x),f.y),f.z);
+    }
+    float fb(vec3 p){return .56*noise3(p)+.28*noise3(2.03*p+4.8)+.14*noise3(4.13*p-2.7);}
+`;
+const stoneVS = `
+    attribute float layer;
+    varying vec3 point,world,n,pigment;
+    varying float faceKind;
+    void main(){
+        point=position;world=(modelMatrix*vec4(position,1.)).xyz;
+        n=mat3(modelMatrix)*normal;pigment=color;faceKind=layer;
+        gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
+    }`;
+const stoneFS = `
+    uniform vec3 lamp,beam,source,tone;
+    uniform float radius,alarm,clock;
+    varying vec3 point,world,n,pigment;
+    varying float faceKind;
+    ${noiseGL}
+    void main(){
+        vec3 N=normalize(n),V=normalize(cameraPosition-world);
+        if(dot(N,V)<0.)N=-N;
+        float inside=step(.6,faceKind)*(1.-step(1.5,faceKind));
+        float lip=step(1.5,faceKind);
+        float grain=fb(point*.29),micro=noise3(point*2.1);
+        float fold=.5+.5*sin(point.y*.86+point.z*.13+9.*fb(point*.075));
+        float bed=smoothstep(.15,.7,fold);
+        float fault=abs(sin(.43*point.z+point.y*.13+7.5*grain));
+        float vein=(1.-smoothstep(.025,.12,fault))*smoothstep(.25,.66,grain);
+        vec3 L=normalize(vec3(-.65,.61,.43)),toLamp=lamp-world;
+        float d=length(toLamp),cone=smoothstep(.63,.95,dot(-toLamp/max(d,.01),beam));
+        float head=(.30+2.6*cone)*max(.18,dot(N,toLamp/max(d,.01)))/(1.+.0017*d*d);
+        float sun=max(0.,dot(N,L));
+        vec3 rock=pigment*(.49+.59*grain+.26*bed+.19*micro);
+        vec3 lit=rock*(vec3(.28,.36,.44)+vec3(2.15,1.55,1.08)*sun*(1.-.86*inside)+vec3(.8,1.19,1.28)*head);
+        vec3 mineral=mix(tone,vec3(1.,.31,.06),alarm);
+        lit+=mineral*(inside*(.12+.21*grain)+lip*.09+vein*(.38+inside*2.6+lip*.94));
+        float dist=distance(source,world);
+        float front=1.-smoothstep(.65,3.8,abs(dist-radius));
+        float after=step(dist,radius)*exp(-max(0.,radius-dist)*.03);
+        lit+=tone*(front*(.62+1.5*vein)+after*(.12+.60*vein));
+        lit+=alarm*vec3(1.,.22,.025)*vein*(.7+.3*sin(clock*8.+point.z*.16))*2.7;
+        gl_FragColor=vec4(lit,1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+    }`;
+const planetVS = `varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const planetFS = `
+    varying vec3 p;uniform float time;
+    ${noiseGL}
+    void main(){
+        vec3 n=normalize(p);
+        float lat=dot(n,normalize(vec3(.24,.93,.17)));
+        float turbulence=fb(n*vec3(9.,21.,10.)+time*.001);
+        float band=sin(lat*107.+6.*turbulence)+.53*sin(lat*197.+turbulence*4.);
+        float storm=fb(n*vec3(31.,52.,23.)+4.*turbulence);
+        vec3 cloud=mix(vec3(.27,.14,.12),vec3(1.,.73,.43),clamp(.54+band*.19+(storm-.4)*.65,0.,1.));
+        float light=dot(n,normalize(vec3(-.8,.42,.31)));
+        float rim=pow(1.-max(0.,dot(n,normalize(vec3(.42,-.24,.85)))),3.);
+        gl_FragColor=vec4(cloud*(.047+1.42*pow(max(0.,light),.64))+vec3(.58,.32,.18)*rim*max(.0,light+.35),1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+    }`;
+const ringFS = `
+    varying vec2 rUV;
+    void main(){float r=rUV.y;
+        float lanes=.57+.16*sin(r*246.)+.13*sin(521.*r)+.10*sin(864.*r);
+        float gap=(1.-.87*exp(-abs(r-.58)*140.))*(1.-.56*exp(-abs(r-.27)*98.));
+        float edge=smoothstep(0.,.035,r)*(1.-smoothstep(.91,1.,r));
+        float shadow=smoothstep(-.63,-.12,sin(rUV.x*6.283+1.8)+.36*r);
+        gl_FragColor=vec4(mix(vec3(.32,.22,.19),vec3(.98,.78,.54),lanes)*(.17+.82*shadow),edge*gap*lanes*.90);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+    }`;
+function glowTexture() {
+    const c = document.createElement("canvas");
+    c.width = c.height = 64;
+    const x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, "white");
+    g.addColorStop(.13, "rgba(255,255,255,.89)");
+    g.addColorStop(.43, "rgba(255,255,255,.19)");
+    g.addColorStop(1, "transparent");
+    x.fillStyle = g;
+    x.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+}
+function aura(texture, color, size, opacity = .8) {
+    const m = new THREE.SpriteMaterial({ map: texture, color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
+    const s = new THREE.Sprite(m);
+    s.scale.setScalar(size);
+    return s;
+}
+function line(points, color, opacity = 1) {
+    return new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), new THREE.LineBasicMaterial({ color, transparent: opacity < 1, opacity, depthWrite: false }));
+}
+function material(color, metal = .25, rough = .51) {
+    return new THREE.MeshStandardMaterial({ color, metalness: metal, roughness: rough, flatShading: true });
+}
+function mesh(parent, geom, mat, x = 0, y = 0, z = 0) {
+    const o = new THREE.Mesh(geom, mat);
+    o.position.set(x, y, z);
+    parent.add(o);
+    return o;
+}
+function skyDome(scene, sprite) {
+    const seed = rand32(91931), canvas = document.createElement("canvas");
+    canvas.width = 1536;
+    canvas.height = 768;
+    const x = canvas.getContext("2d");
+    x.fillStyle = "#070c18";
+    x.fillRect(0, 0, 1536, 768);
+    // Bake the galactic dust lane once; individual stars occupy real spherical directions.
+    for (let i = 0; i < 2700; i++) {
+        const u = seed(), w = 18 + seed() * 98, mid = 395 + 155 * Math.sin(u * TAU + .6);
+        const y = mid + (seed() + seed() + seed() - 1.5) * 100;
+        const g = x.createRadialGradient(u * 1536, y, 0, u * 1536, y, w);
+        const color = i % 5 < 2 ? "196,133,103" : "74,134,161";
+        g.addColorStop(0, "rgba(" + color + "," + (seed() * .025 + .009) + ")");
+        g.addColorStop(1, "rgba(" + color + ",0)");
+        x.fillStyle = g;
+        x.fillRect(u * 1536 - w, y - w, 2 * w, 2 * w);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = THREE.RepeatWrapping;
+    const sky = mesh(scene, new THREE.SphereGeometry(5400, 64, 34), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false }));
+    const stars = [], colors = [];
+    for (let i = 0; i < 4900; i++) {
+        const z = seed() * 2 - 1, a = seed() * TAU, d = Math.sqrt(1 - z * z), r = 3500 + seed() * 700;
+        stars.push(d * Math.cos(a) * r, z * r, d * Math.sin(a) * r);
+        const c = new THREE.Color().setHSL(seed() < .78 ? .54 + seed() * .1 : .08, .19 + seed() * .14, .52 + seed() * .44);
+        colors.push(c.r, c.g, c.b);
+    }
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute("position", new THREE.Float32BufferAttribute(stars, 3));
+    geom.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    sky.add(new THREE.Points(geom, new THREE.PointsMaterial({ map: sprite, vertexColors: true, size: 1.65, sizeAttenuation: false, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })));
+    const giant = mesh(scene, new THREE.SphereGeometry(610, 96, 64), new THREE.ShaderMaterial({ vertexShader: planetVS, fragmentShader: planetFS, uniforms: { time: { value: 0 } } }), -935, 522, -1970);
+    const ringGeom = new THREE.RingGeometry(748, 1290, 240, 6), pos = ringGeom.attributes.position, uv = ringGeom.attributes.uv;
+    for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i);
+        uv.setXY(i, (Math.atan2(y, x) / TAU + 1) % 1, (Math.hypot(x, y) - 748) / 542);
+    }
+    const ringMesh = mesh(giant, ringGeom, new THREE.ShaderMaterial({ vertexShader: "varying vec2 rUV;void main(){rUV=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}", fragmentShader: ringFS, side: THREE.DoubleSide, transparent: true, depthWrite: false }));
+    ringMesh.rotation.set(1.27, .14, -.27);
+    const sun = vec(-2600, 1100, 270);
+    const halo = aura(sprite, 0xffbb85, 540, .9);
+    halo.position.copy(sun);
+    scene.add(halo);
+    return { sky, giant };
+}
+function makeShip(sprite) {
+    const root = new THREE.Group(), frame = new THREE.Group();
+    root.add(frame);
+    const ceramic = material(0xc7d0c8, .44, .38), graphite = material(0x28323c, .63, .37), bronze = material(0xec9c4e, .58, .32), glass = material(0x123d50, .76, .18);
+    glass.emissive.setHex(0x0a2732);
+    const hot = new THREE.MeshBasicMaterial({ color: 0xb0fff1 }), copper = new THREE.MeshBasicMaterial({ color: 0xffb86e });
+    function hull(stations, offset, mat) {
+        const vs = [], idx = [], sides = 8;
+        for (const [z, w, h, y] of stations) for (let i = 0; i < sides; i++) {
+            const a = TAU * (i + .5) / sides;
+            vs.push(Math.cos(a) * w + offset, y + Math.sin(a) * h, z);
+        }
+        for (let j = 1; j < stations.length; j++)for (let i = 0; i < sides; i++) {
+            const a = (j - 1) * sides + i, b = (j - 1) * sides + (i + 1) % sides, c = b + sides, d = a + sides;
+            idx.push(a, b, d, b, c, d);
+        }
+        for (let i = 1; i < 7; i++) {
+            const n = vs.length / 3 - 8;
+            idx.push(0, i + 1, i, n, n + i, n + i + 1);
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(vs, 3));
+        g.setIndex(idx);
+        g.computeVertexNormals();
+        mat.side = THREE.DoubleSide;
+        return mesh(frame, g, mat);
+    }
+    hull([[-3.1, .06, .06, .06], [-2, .39, .22, .08], [-.61, .74, .44, .10], [.5, .78, .51, .06], [1.7, .63, .39, 0], [2, .37, .24, 0]], 0, ceramic);
+    hull([[-1.8, .08, .07, .29], [-.91, .43, .28, .39], [-.19, .47, .35, .40], [.15, .34, .21, .46]], 0, glass);
+    hull([[-.24, .46, .04, .64], [-.16, .45, .04, .64]], 0, graphite);
+    const jets = [];
+    for (const s of [-1, 1]) {
+        const shape = new THREE.Shape();
+        shape.moveTo(.40, -1.55);
+        shape.lineTo(2.68, 1.16);
+        shape.lineTo(2.52, 1.70);
+        shape.lineTo(.60, 1.14);
+        shape.closePath();
+        const wing = mesh(frame, new THREE.ExtrudeGeometry(shape, { depth: .12, bevelEnabled: true, bevelSegments: 1, steps: 1, bevelSize: .07, bevelThickness: .05 }), ceramic);
+        wing.rotation.x = Math.PI / 2;
+        wing.scale.x = s;
+        const stripe = mesh(frame, new THREE.BoxGeometry(.18, .07, 1.24), bronze, 1.75 * s, .10, .62);
+        stripe.rotation.y = .72 * s;
+        hull([[-1.1, .12, .15, .11], [-.64, .39, .32, .05], [1.19, .44, .41, .1], [1.88, .35, .33, .14], [2.04, .27, .24, .14]], 1.04 * s, graphite);
+        hull([[-.44, .38, .32, .12], [-.24, .40, .38, .11], [.79, .43, .40, .11], [1.1, .44, .39, .11]], 1.04 * s, bronze);
+        for (let j = 0; j < 4; j++)mesh(frame, new THREE.BoxGeometry(.45, .055, .10), graphite, 1.04 * s, .49, .03 + j * .21);
+        const fin = mesh(frame, new THREE.BoxGeometry(.09, .87, .78), graphite, .97 * s, .65, 1.12);
+        fin.rotation.z = -s * .32;
+        fin.rotation.x = -.34;
+        const disk = mesh(frame, new THREE.CircleGeometry(.26, 16), hot, 1.04 * s, .14, 2.055);
+        disk.material.side = THREE.DoubleSide;
+        const jet = aura(sprite, 0x9dfff2, 1.65);
+        jet.position.copy(disk.position).z += .19;
+        frame.add(jet);
+        const plume = mesh(frame, new THREE.ConeGeometry(.25, 1.2, 14, 1, true), new THREE.MeshBasicMaterial({ color: 0x70e7fb, transparent: true, opacity: .44, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }), 1.04 * s, .14, 2.68);
+        plume.rotation.x = Math.PI / 2;
+        const light = mesh(frame, new THREE.SphereGeometry(.07, 6, 4), s < 0 ? copper : hot, 2.52 * s, .04, 1.1);
+        light.add(aura(sprite, s < 0 ? 0xffa457 : 0x6bfff1, .62, .8));
+        jets.push({ jet, plume });
+    }
+    const cargo = mesh(frame, new THREE.OctahedronGeometry(.47), new THREE.MeshBasicMaterial({ color: 0xa3ffdf }), 0, .53, 1.01);
+    cargo.scale.set(.77, 1.22, .77);
+    cargo.add(aura(sprite, 0x64f5d1, 2.12, .73));
+    cargo.visible = false;
+    return { root, jets, cargo };
+}
+function createGeodeArt(body, sprite, index) {
+    const root = new THREE.Group();
+    root.position.copy(body.center);
+    const tint = new THREE.Color().setHSL(body.spec.hue, .7, .53);
+    const uniforms = { lamp: { value: vec() }, beam: { value: vec(0, 0, -1) }, source: { value: vec() }, tone: { value: tint }, radius: { value: -1000 }, alarm: { value: 0 }, clock: { value: 0 } };
+    const mat = new THREE.ShaderMaterial({ uniforms, vertexShader: stoneVS, fragmentShader: stoneFS, vertexColors: true, side: THREE.DoubleSide });
+    mesh(root, body.geometry, mat);
+    const seal = new THREE.Group();
+    root.add(seal);
+    seal.position.copy(axisAt(body.spec, 2.5 / (body.spec.half * 2)));
+    const size = radiusAt(body.spec, 0) * 1.14;
+    const mem = new THREE.MeshBasicMaterial({ color: 0x844123, side: THREE.DoubleSide, transparent: true, opacity: .88 });
+    mesh(seal, new THREE.CircleGeometry(size, 48), mem);
+    const random = rand32(332 + index);
+    for (let i = 0; i < 15; i++) {
+        const a = (i + random() * .38) * TAU / 15;
+        const points = [];
+        for (let j = 0; j < 8; j++) {
+            const d = j / 7 * size, ang = a + (random() - .5) * .25;
+            points.push(vec(Math.cos(ang) * d, Math.sin(ang) * d, .49));
+        }
+        seal.add(line(points, 0xffba69, .86));
+    }
+    const centre = mesh(seal, new THREE.IcosahedronGeometry(2.1, 0), material(0xffa257, .35, .31), 0, 0, .16);
+    centre.scale.z = .24;
+    centre.material.emissive.setHex(0x8e3d06);
+    seal.add(aura(sprite, 0xff872e, 11, .74));
+    const core = new THREE.Group();
+    root.add(core);
+    core.position.copy(axisAt(body.spec, .53));
+    const crystal = material(0xadfff3, .38, .19);
+    crystal.emissive.setHex(0x16716a);
+    const gem = mesh(core, new THREE.OctahedronGeometry(2.1), crystal);
+    gem.scale.set(.84, 1.55, .81);
+    for (let i = 0; i < 5; i++) {
+        const a = i / 5 * TAU;
+        const sliver = mesh(core, new THREE.OctahedronGeometry(1), crystal, Math.cos(a) * 1.9, .3 * Math.sin(a * 2), Math.sin(a) * 1.9);
+        sliver.scale.set(.32, 1.18, .43);
+        sliver.rotation.z = Math.cos(a) * .38;
+    }
+    core.add(aura(sprite, 0x61fff0, 11, .84));
+    const points = [];
+    for (let i = 0; i <= 58; i++)points.push(axisAt(body.spec, i / 58));
+    const thread = line(points, 0x77fff1, .3);
+    root.add(thread);
+    // An acoustic return is visible through rock, but only after the pulse reaches that exact wall ring.
+    const returns = [];
+    for (let j = 0; j < body.inner.length; j += 2) {
+        const ring = body.inner[j];
+        for (let k = 0; k < ring.length; k++) {
+            returns.push(ring[k], ring[(k + 1) % ring.length]);
+            if (j > 0 && k % 6 === 0) returns.push(ring[k], body.inner[j - 2][k]);
+        }
+    }
+    const sounding = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(returns), new THREE.ShaderMaterial({
+        uniforms, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: `varying vec3 world;void main(){world=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);}`,
+        fragmentShader: `uniform vec3 source,tone;uniform float radius;varying vec3 world;
+            void main(){float age=radius-distance(source,world);if(age<0.||age>162.)discard;
+            gl_FragColor=vec4(tone,.16*exp(-age*.015)+.61*exp(-age*.24));}`
+    }));
+    sounding.renderOrder = 4;
+    root.add(sounding);
+    for (let i = 2; i <= 24; i += 2) {
+        const t = i / 26, p = axisAt(body.spec, t);
+        const radius = radiusAt(body.spec, t) * .91;
+        const arc = [];
+        for (let k = 0; k <= 14; k++) {
+            const a = .43 + i * 1.4 + k / 14 * .76;
+            arc.push(vec(p.x + Math.cos(a) * radius, p.y + Math.sin(a) * radius, p.z));
+        }
+        const guide = line(arc, 0x68e3d6, .62);
+        root.add(guide);
+    }
+    return { root, seal, membrane: mem, core, thread, sounding, uniforms };
+}
+
+function buildRockShapes() {
+    return Array.from({ length: 8 }, (_, i) => {
+        const g = new THREE.IcosahedronGeometry(1, i % 3 === 0 ? 2 : 1), a = g.attributes.position;
+        const c = [], tone = new THREE.Color();
+        for (let j = 0; j < a.count; j++) {
+            const x = a.getX(j), y = a.getY(j), z = a.getZ(j);
+            const f = .97 + .12 * Math.sin(x * 4.7 + y * 3.1 + i) * Math.cos(z * 4.1 - i) + .09 * Math.cos(y * 5 - z * 2 + i);
+            a.setXYZ(j, x * f * (1 + i * .018), y * f * (.87 + i * .015), z * f);
+            if (j % 3 === 0) tone.setHSL(.085 + i * .004, .09 + .14 * Math.abs(z), .33 + .14 * (.5 + .5 * Math.sin(j * 1.43 + i)));
+            c.push(tone.r, tone.g, tone.b);
+        }
+        g.setAttribute("color", new THREE.Float32BufferAttribute(c, 3));
+        g.computeVertexNormals();
+        return g;
+    });
+}
+function makeEffects(scene) {
+    const capacity = 1100, pos = new Float32Array(capacity * 3), col = new Float32Array(capacity * 3), size = new Float32Array(capacity);
+    const sparks = Array.from({ length: capacity }, () => ({ p: vec(), v: vec(), life: 0, total: 1, r: 1 }));
+    const geom = new THREE.BufferGeometry();
+    for (const [name, array, n] of [["position", pos, 3], ["shade", col, 3], ["radius", size, 1]]) geom.setAttribute(name, new THREE.BufferAttribute(array, n).setUsage(THREE.DynamicDrawUsage));
+    const points = new THREE.Points(geom, new THREE.ShaderMaterial({
+        transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+        vertexShader: `attribute vec3 shade;attribute float radius;uniform float pixels;varying vec3 rgb;
+            void main(){rgb=shade;vec4 v=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*v;
+            gl_PointSize=clamp(radius*pixels/max(1.,-v.z),0.,34.);if(radius<=0.)gl_Position=vec4(2.,2.,2.,1.);}`,
+        fragmentShader: `varying vec3 rgb;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;gl_FragColor=vec4(rgb,(1.-r)*(1.-r));}`,
+        uniforms: { pixels: { value: 720 } }
+    }));
+    points.frustumCulled = false;
+    scene.add(points);
+    let cursor = 0;
+    function emit(p, n, color, speed, spread = 0) {
+        const tint = new THREE.Color(color);
+        for (let i = 0; i < n; i++) {
+            const j = cursor++ % capacity, e = sparks[j], dir = e.v.randomDirection();
+            e.p.copy(p).addScaledVector(dir, Math.random() * spread);
+            dir.multiplyScalar(speed * (.12 + Math.random() * .95));
+            e.life = e.total = .32 + Math.random() * .89;
+            e.r = .14 + Math.random() * .53;
+            col[j * 3] = tint.r * 2.6;
+            col[j * 3 + 1] = tint.g * 2.6;
+            col[j * 3 + 2] = tint.b * 2.6;
+        }
+        geom.attributes.shade.needsUpdate = true;
+    }
+    const pieces = [];
+    function fractureSeal(body) {
+        const r = radiusAt(body.spec, 0) * 1.14;
+        const cap = axisAt(body.spec, 2.5 / (body.spec.half * 2));
+        for (let i = 0; i < 18; i++) {
+            const a = i * TAU / 18, b = (i + 1) * TAU / 18;
+            const geom = new THREE.BufferGeometry().setFromPoints([
+                vec(0, 0, .15), vec(r * Math.cos(a), r * Math.sin(a), 0), vec(r * Math.cos(b), r * Math.sin(b), .18)
+            ]);
+            const center = vec(r * (Math.cos(a) + Math.cos(b)) / 3, r * (Math.sin(a) + Math.sin(b)) / 3, .11);
+            geom.translate(-center.x, -center.y, -center.z);
+            geom.computeVertexNormals();
+            const mat = material(i % 3 ? 0xb67248 : 0xffbb68, .40, .41);
+            mat.side = THREE.DoubleSide;
+            const part = mesh(scene, geom, mat);
+            part.position.copy(toWorld(body, center.clone().add(cap)));
+            part.quaternion.copy(body.orientation);
+            const v = vec(Math.cos(a) * 12, Math.sin(a) * 12, -5 - Math.random() * 7).applyQuaternion(body.orientation);
+            pieces.push({ part, v, axis: vec().randomDirection(), spin: 1.1 + Math.random(), life: 1.35 });
+        }
+    }
+    function fracture(body, art) {
+        const p = body.geometry.attributes.position, phase = body.spec.half;
+        const bins = Array.from({ length: 30 }, () => []);
+        for (let i = 0; i < p.count; i += 3) {
+            const sector = Math.floor((Math.atan2(p.getY(i), p.getX(i)) / TAU + 1) * 10) % 10;
+            const row = clamp(Math.floor((p.getZ(i) + phase) / (2 * phase) * 3), 0, 2);
+            const array = bins[row * 10 + sector];
+            for (let j = i; j < i + 3; j++)array.push(p.getX(j), p.getY(j), p.getZ(j));
+        }
+        for (const array of bins) {
+            if (!array.length) continue;
+            const g = new THREE.BufferGeometry();
+            g.setAttribute("position", new THREE.Float32BufferAttribute(array, 3));
+            g.computeBoundingBox();
+            const center = g.boundingBox.getCenter(vec());
+            g.translate(-center.x, -center.y, -center.z);
+            g.computeVertexNormals();
+            const m = material(0x926e5d, .22, .66);
+            m.side = THREE.DoubleSide;
+            m.emissive.setHex(0x552211);
+            const part = mesh(scene, g, m);
+            part.position.copy(toWorld(body, center));
+            part.quaternion.copy(body.orientation);
+            const v = center.clone().normalize().applyQuaternion(body.orientation).multiplyScalar(11 + Math.random() * 16);
+            pieces.push({ part, v, axis: vec().randomDirection(), spin: Math.random() * .48, life: 4.6 });
+        }
+        art.root.visible = false;
+        emit(body.center, 210, 0xffc276, 39, body.spec.half * .75);
+    }
+    function tick(dt, pixels) {
+        points.material.uniforms.pixels.value = pixels;
+        for (let i = 0; i < capacity; i++) {
+            const e = sparks[i];
+            if (e.life <= 0) {
+                size[i] = 0;
+                continue;
+            }
+            e.life = Math.max(0, e.life - dt);
+            e.p.addScaledVector(e.v, dt);
+            e.p.toArray(pos, i * 3);
+            size[i] = e.r * e.life / e.total;
+        }
+        geom.attributes.position.needsUpdate = true;
+        geom.attributes.radius.needsUpdate = true;
+        for (let i = pieces.length - 1; i >= 0; i--) {
+            const e = pieces[i];
+            e.life -= dt;
+            e.part.position.addScaledVector(e.v, dt);
+            e.part.rotateOnAxis(e.axis, e.spin * dt);
+            e.part.scale.setScalar(clamp(e.life + .1, 0, 1));
+            if (e.life <= 0) {
+                scene.remove(e.part);
+                e.part.geometry.dispose();
+                e.part.material.dispose();
+                pieces.splice(i, 1);
+            }
+        }
+    }
+    function reset() {
+        for (const s of sparks) s.life = 0;
+        for (const e of pieces) e.life = 0;
+        tick(0, 1);
+    }
+    return { emit, fracture, fractureSeal, tick, reset };
+}
+function makeAudio() {
+    let context, master, engine, level, enabled = true;
+    function unlock() {
+        if (!enabled) return;
+        try {
+            if (!context) {
+                const Audio = window.AudioContext || window.webkitAudioContext;
+                if (!Audio) return;
+                context = new Audio();
+                master = context.createGain();
+                master.gain.value = .35;
+                const compressor = context.createDynamicsCompressor();
+                master.connect(compressor);
+                compressor.connect(context.destination);
+                engine = context.createOscillator();
+                engine.type = "sawtooth";
+                level = context.createGain();
+                level.gain.value = 0;
+                const low = context.createBiquadFilter();
+                low.type = "lowpass";
+                low.frequency.value = 230;
+                engine.connect(low);
+                low.connect(level);
+                level.connect(master);
+                engine.start();
+            }
+            if (context.state === "suspended") context.resume().catch(() => { });
+        } catch { }
+    }
+    function note(f, end, duration, type = "sine", gain = .24, delay = 0) {
+        if (!enabled || !context || context.state !== "running") return;
+        const t = context.currentTime + delay, o = context.createOscillator(), g = context.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f, t);
+        o.frequency.exponentialRampToValueAtTime(end, t + duration);
+        g.gain.setValueAtTime(.0001, t);
+        g.gain.exponentialRampToValueAtTime(gain, t + .012);
+        g.gain.exponentialRampToValueAtTime(.0001, t + duration);
+        o.connect(g);
+        g.connect(master);
+        o.start(t);
+        o.stop(t + duration + .01);
+        o.onended = () => {
+            o.disconnect();
+            g.disconnect();
+        };
+    }
+    function thrust(power, speed) {
+if (level) {
+            engine.frequency.setTargetAtTime(30 + speed * .57, context.currentTime, .08);
+            level.gain.setTargetAtTime(enabled ? power * .14 : 0, context.currentTime, .08);
+        }
+}
+    function toggle() {
+        enabled = !enabled;
+        if (master) master.gain.value = enabled ? .35 : 0;
+        if (enabled) unlock();
+        return enabled;
+    }
+    return { unlock, note, thrust, toggle };
+}
+function boot() {
+    const $ = id => document.getElementById(id), canvas = $("space"), dial = $("gauges"), hud = dial.getContext("2d");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.17;
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x080e17);
+    const camera = new THREE.PerspectiveCamera(65, 1, .13, 7900);
+    const sprite = glowTexture(), sky = skyDome(scene, sprite);
+    scene.add(new THREE.HemisphereLight(0xc9e3fc, 0x63617a, 1.53));
+    const sun = new THREE.DirectionalLight(0xffdfb4, 3.25);
+    sun.position.set(-42, 49, 34);
+    scene.add(sun);
+    const rim = new THREE.DirectionalLight(0x74dfe7, 1.7);
+    rim.position.set(19, -13, -26);
+    scene.add(rim);
+    const torch = new THREE.PointLight(0xa7fff0, 38, 42, 1.35);
+    scene.add(torch);
+    const bodies = strata.map(carveGeode), arts = bodies.map((b, i) => createGeodeArt(b, sprite, i));
+    for (const art of arts) scene.add(art.root);
+    const skiff = makeShip(sprite);
+    scene.add(skiff.root);
+    const shapes = buildRockShapes(), stoneMat = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: .17, roughness: .75, flatShading: true });
+    const rockMeshes = [];
+    const boltMat = new THREE.MeshBasicMaterial({ color: 0xffecaa });
+    const boltGeo = new THREE.CylinderGeometry(.075, .11, 2.2, 6);
+    boltGeo.rotateX(Math.PI / 2);
+    const shotMeshes = [];
+    const fx = makeEffects(scene), audio = makeAudio();
+    const lens = new THREE.Mesh(new THREE.SphereGeometry(1, 30, 20), new THREE.ShaderMaterial({
+        side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { strength: { value: 0 } },
+        vertexShader: `varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}`,
+        fragmentShader: `varying vec3 n,v;uniform float strength;void main(){float rim=pow(1.-abs(dot(normalize(n),normalize(v))),4.);gl_FragColor=vec4(.24,.94,.88,strength*(.012+.43*rim));}`
+    }));
+    scene.add(lens);
+    const keys = new Set(), stick = { id: null, x: 0, y: 0 }, touch = new Set();
+    const pressIds = new Map();
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let game = newRun(bodies), mode = "title", cockpit = false, clickFire = false, scan = false, dragId = null, dx = 0, dy = 0, mouseX = 0, mouseY = 0;
+    let elapsed = 0, last = 0, acc = 0, w = 1, h = 1, dpr = 1, layout = 0, shake = 0, noticeUntil = 0, manualResume = false;
+    let cutaway = 0, cutBody = 0, ignoreRelease = false, best = 0;
+    let menuTime = 0;
+    try { best = Number(localStorage.getItem("hollow-reach-high-score")) || 0; } catch { }
+    function resize() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        dpr = Math.min(devicePixelRatio || 1, 1.65, Math.sqrt(2400000 / (w * h)));
+        renderer.setPixelRatio(dpr);
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        dial.width = Math.round(w * dpr);
+        dial.height = Math.round(h * dpr);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+    function notice(text, duration = 2) {
+        $("event").textContent = text;
+        noticeUntil = elapsed + duration;
+    }
+    function resetInput() {
+        keys.clear();
+        touch.clear();
+        pressIds.clear();
+        clickFire = false;
+        dx = dy = 0;
+        dragId = null;
+        stick.id = null;
+        stick.x = stick.y = 0;
+        scan = false;
+        $("knob").style.transform = "";
+    }
+    function setMode(s) {
+        mode = s;
+        document.body.dataset.mode = s;
+        const fly = s === "flight", hudMode = fly || s === "paused";
+        $("front").hidden = fly;
+        $("pause").hidden = !fly;
+        $("telemetry").hidden = !hudMode;
+        $("view").hidden = !fly;
+        $("menu-foot").hidden = hudMode;
+        $("goal").hidden = !fly;
+        if (!fly) {
+            audio.thrust(0, 0);
+            resetInput();
+            if (document.pointerLockElement === canvas) {
+                ignoreRelease = true;
+                document.exitPointerLock();
+            }
+        }
+    }
+    function capture() {
+        if (matchMedia("(pointer: coarse)").matches || document.pointerLockElement === canvas || !canvas.requestPointerLock) return;
+        try {
+            const pending = canvas.requestPointerLock();
+            if (pending?.catch) pending.catch(() => { });
+        } catch { }
+    }
+    function fly() {
+        if ($("guide").open || mode === "flight") return;
+        audio.unlock();
+        resetInput();
+        if (mode !== "paused") {
+            game = newRun(bodies);
+            fx.reset();
+            cutaway = 0;
+            shake = 0;
+            cockpit = false;
+            notice("", 0);
+            for (const art of arts) art.root.visible = true;
+        }
+        acc = 0;
+        last = performance.now();
+        setMode("flight");
+        $("launch").blur();
+        capture();
+        cameraFlight(0, true);
+        updateHud();
+    }
+    function pause() {
+        if (mode !== "flight") return;
+        setMode("paused");
+        $("deck-label").textContent = "Flight recorder / Hold";
+        $("deck-title").textContent = "Paused";
+        $("deck-copy").textContent = strata[game.sector].name + " · " + objective()[0];
+        $("launch-label").textContent = "Resume flight";
+        $("launch").focus({ preventScroll: true });
+    }
+    function finish() {
+        const won = game.phase === "won";
+        setMode("result");
+        best = Math.max(best, game.score);
+        try { localStorage.setItem("hollow-reach-high-score", String(best)); } catch { }
+        $("deck-label").textContent = won ? "All cores recovered" : "Flight recorder recovered";
+        $("deck-title").textContent = won ? "Clear space" : "Signal lost";
+        $("deck-copy").textContent = (won ? "Three mountains, three cores." : game.reason + ".") + "  " + game.score.toLocaleString() + " points · Best " + best.toLocaleString() + ".";
+        $("launch-label").textContent = "Fly again";
+        $("launch").focus({ preventScroll: true });
+    }
+    $("launch").onclick = fly;
+    $("pause").onclick = pause;
+    $("manual").onclick = () => {
+        manualResume = mode === "flight";
+        if (manualResume) pause();
+        $("guide").showModal();
+    };
+    $("close-guide").onclick = () => $("guide").close();
+    $("guide").addEventListener("close", () => {
+        if (manualResume && !document.hidden && document.hasFocus()) fly();
+        manualResume = false;
+    });
+    $("sound").onclick = () => {
+        const on = audio.toggle();
+        $("sound").textContent = on ? "Sound on" : "Muted";
+        $("sound").setAttribute("aria-pressed", String(on));
+    };
+    function switchView() {
+        cockpit = !cockpit;
+        $("view").textContent = cockpit ? "Cockpit · C" : "Pursuit · C";
+        cameraFlight(0, true);
+    }
+    $("view").onclick = switchView;
+    window.addEventListener("blur", () => {
+        manualResume = false;
+        pause();
+    });
+    document.addEventListener("visibilitychange", () => {
+if (document.hidden) {
+            manualResume = false;
+            pause();
+        }
+});
+    document.addEventListener("pointerlockchange", () => {
+        if (document.pointerLockElement !== canvas) {
+            clickFire = false;
+            if (!ignoreRelease && mode === "flight") pause();
+        }
+        ignoreRelease = false;
+    });
+    document.addEventListener("pointerlockerror", () => { if (mode === "flight") notice("Mouse capture unavailable · steer with arrows or drag", 3); });
+    window.addEventListener("keydown", e => {
+        if ($("guide").open || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.code === "Enter" && mode !== "flight" && (!e.target.closest?.("button") || e.target === $("launch"))) {
+            e.preventDefault();
+            if (!e.repeat) fly();
+            return;
+        }
+        if (e.code === "KeyP" || e.code === "Escape") {
+            if (!e.repeat) { if (mode === "flight") pause(); else if (mode === "paused" && e.code === "KeyP") fly(); }
+            return;
+        }
+        if (mode !== "flight") return;
+        if (e.code.startsWith("Arrow") || e.code === "Space") e.preventDefault();
+        if (!e.repeat) {
+            if (e.code === "KeyC") switchView();
+            if (e.code === "KeyV") scan = true;
+        }
+        keys.add(e.code);
+    });
+    window.addEventListener("keyup", e => keys.delete(e.code));
+    canvas.addEventListener("pointerdown", e => {
+        if (mode !== "flight" || e.button !== 0) return;
+        audio.unlock();
+        clickFire = true;
+        if (document.pointerLockElement !== canvas) {
+            dragId = e.pointerId;
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            canvas.setPointerCapture(e.pointerId);
+            if (e.pointerType !== "touch") capture();
+        }
+    });
+    document.addEventListener("mousemove", e => {
+if (mode === "flight" && document.pointerLockElement === canvas) {
+            dx += e.movementX;
+            dy += e.movementY;
+        }
+});
+    canvas.addEventListener("pointermove", e => {
+        if (e.pointerId === dragId && document.pointerLockElement !== canvas) {
+            dx += e.clientX - mouseX;
+            dy += e.clientY - mouseY;
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        }
+    });
+    window.addEventListener("pointerup", e => {
+        if (e.button === 0) clickFire = false;
+        if (e.pointerId === dragId) dragId = null;
+    });
+    canvas.addEventListener("pointercancel", () => {
+        clickFire = false;
+        dragId = null;
+    });
+    $("stick").onpointerdown = e => {
+        if (stick.id !== null) return;
+        e.preventDefault();
+        stick.id = e.pointerId;
+        $("stick").setPointerCapture(e.pointerId);
+        moveStick(e);
+    };
+    function moveStick(e) {
+        if (e.pointerId !== stick.id) return;
+        const r = $("stick").getBoundingClientRect();
+        stick.x = clamp((e.clientX - r.left - r.width / 2) / (r.width * .37), -1, 1);
+        stick.y = clamp((e.clientY - r.top - r.height / 2) / (r.height * .37), -1, 1);
+        $("knob").style.transform = "translate(" + stick.x * 24 + "px," + stick.y * 24 + "px)";
+    }
+    $("stick").onpointermove = moveStick;
+    $("stick").onlostpointercapture = () => {
+        stick.id = null;
+        stick.x = stick.y = 0;
+        $("knob").style.transform = "";
+    };
+    for (const btn of document.querySelectorAll("[data-pilot]")) {
+        btn.onpointerdown = e => {
+            e.preventDefault();
+            const k = btn.dataset.pilot;
+            btn.setPointerCapture(e.pointerId);
+            pressIds.set(e.pointerId, k);
+            touch.add(k);
+            if (k === "scan") scan = true;
+        };
+        btn.onlostpointercapture = e => {
+            const k = pressIds.get(e.pointerId);
+            pressIds.delete(e.pointerId);
+            if (![...pressIds.values()].includes(k)) touch.delete(k);
+        };
+    }
+    function inputFrame() {
+        const down = k => Number(keys.has(k));
+        return {
+yaw: down("ArrowRight") - down("ArrowLeft") + stick.x, pitch: down("ArrowUp") - down("ArrowDown") - stick.y,
+            strafe: down("KeyD") - down("KeyA"), roll: down("KeyQ") - down("KeyE"),
+            thrust: Math.max(down("KeyW"), +touch.has("thrust")) - down("KeyS"), brake: keys.has("KeyX") || touch.has("brake"),
+            boost: keys.has("ShiftLeft") || keys.has("ShiftRight"), fire: keys.has("Space") || clickFire || touch.has("fire")
+};
+    }
+    function objective() {
+        if (game.phase === "breach") return ["Break the amber seal", "Fire into the glowing face at the near mouth."];
+        if (game.phase === "ingress") return ["Recover the core", "Enter the bore. Sound it with V and fly through the blue crystal."];
+        return ["Clear the far mouth", "Follow the passage forward. Boost on the straight."];
+    }
+    function updateHud() {
+        const b = bodies[game.sector], task = objective();
+        $("stratum").textContent = "0" + (game.sector + 1) + " / 03   " + b.spec.name;
+        $("task").textContent = task[0];
+        $("directive").textContent = task[1];
+        $("speed").textContent = Math.round(game.velocity.length()) + " u/s";
+        $("hull").textContent = Math.ceil(game.hull);
+        $("hull-fill").style.transform = "scaleX(" + game.hull / 100 + ")";
+        $("points").textContent = String(game.score).padStart(5, "0");
+        $("ping").textContent = game.phase === "escape" ? game.clock.toFixed(1) + " s" : game.cooldown ? game.cooldown.toFixed(1) + " s" : "Ready · V";
+        $("ping").previousElementSibling.textContent = game.phase === "escape" ? "Collapse" : "Sounding";
+        $("view").textContent = cockpit ? "Cockpit · C" : "Pursuit · C";
+    }
+    function consumeEvents() {
+        for (const e of game.events) {
+            if (e.type === "fire") { audio.note(430, 88, .092, "triangle", .23); }
+            else if (e.type === "chip" || e.type === "sealHit") {
+                fx.emit(e.point, 12, e.type === "chip" ? 0xc6eae5 : 0xffaa53, 8);
+                audio.note(169, 92, .065, "triangle", .10);
+            }
+            else if (e.type === "rock") {
+                fx.emit(e.point, 45, 0xffca91, 14, e.size * .36);
+                audio.note(116, 31, .24, "sawtooth", .2);
+            }
+            else if (e.type === "fall") {
+                fx.emit(e.point, 32, 0xff9462, 4, e.size);
+                audio.note(110, 54, .28, "triangle", .18);
+            }
+            else if (e.type === "damage") {
+                shake = .39;
+                fx.emit(e.point, 42, 0xff8c58, 12);
+                audio.note(107, 39, .27, "square", .15);
+                notice("Hull impact", .9);
+            }
+            else if (e.type === "ping") {
+                audio.note(435, 910, .19);
+                const delay = clamp(game.position.distanceTo(bodies[game.sector].center) / 160, .18, 1.0);
+                audio.note(1100, 920, .21, "sine", .15, delay);
+            } else if (e.type === "breach") {
+                fx.fractureSeal(bodies[game.sector]);
+                fx.emit(e.point, 95, 0xffc078, 16, 7);
+                shake = .16;
+                audio.note(196, 44, .32, "sawtooth", .24);
+                notice("Seal fractured · enter the bore", 2.2);
+            } else if (e.type === "capture") {
+                fx.emit(e.point, 85, 0x7affdf, 13, 2);
+                audio.note(392, 784, .23);
+                audio.note(587, 1174, .28, "sine", .23, .13);
+                notice("Core aboard · clear the far mouth", 2.4);
+            } else if (e.type === "collapse") {
+                cutBody = e.sector;
+                cutaway = 2.25;
+                fx.fracture(bodies[e.sector], arts[e.sector]);
+                shake = .40;
+                audio.note(96, 23, .96, "sawtooth", .38);
+                audio.note(194, 43, .73, "triangle", .21, .13);
+                notice(game.phase === "lost" ? "Fault collapsed" : "Core secured · fault collapsed", 2.2);
+            }
+        }
+        game.events.length = 0;
+    }
+    const rayStart = vec(), eye = vec(), target = vec(), camQuat = quat(), camBasis = new THREE.Matrix4(), up = vec(), fw = vec();
+    function cameraFlight(dt, snap = false) {
+        const b = bodies[game.sector];
+        fw.set(0, 0, -1).applyQuaternion(game.pose);
+        up.set(0, 1, 0).applyQuaternion(game.pose);
+        rayStart.copy(game.position);
+        if (cockpit) {
+            eye.set(0, .39, -.82).applyQuaternion(game.pose).add(game.position);
+            camQuat.copy(game.pose);
+        } else {
+            eye.set(0, 3.45, 9.6).applyQuaternion(game.pose).add(game.position);
+            let t = barrierTime(game, rayStart, eye);
+            if (game.phase === "breach") t = Math.min(t, sealTime(b, rayStart, eye, .15));
+            if (Number.isFinite(t)) eye.lerpVectors(rayStart, eye, Math.max(.01, t - .055));
+            target.copy(game.position).addScaledVector(fw, 32);
+            camBasis.lookAt(eye, target, up);
+            camQuat.setFromRotationMatrix(camBasis);
+        }
+        if (snap || cockpit) {
+            camera.position.copy(eye);
+            camera.quaternion.copy(camQuat);
+        }
+        else {
+            camera.position.lerp(eye, 1 - Math.exp(-16 * dt));
+            camera.quaternion.slerp(camQuat, 1 - Math.exp(-18 * dt));
+            let t = barrierTime(game, rayStart, camera.position);
+            if (game.phase === "breach") t = Math.min(t, sealTime(b, rayStart, camera.position, .15));
+            if (Number.isFinite(t)) camera.position.lerpVectors(rayStart, camera.position, Math.max(0, t - .055));
+        }
+        if (!reduceMotion && shake > .005) {
+            camera.position.x += Math.sin(elapsed * 79) * shake * .17;
+            camera.position.y += Math.cos(elapsed * 89) * shake * .13;
+        }
+        const fov = (cockpit ? 72 : 64) + (game.burning ? 5 : 0);
+        if (Math.abs(camera.fov - fov) > .02) {
+            camera.fov += snap ? fov - camera.fov : (fov - camera.fov) * (1 - Math.exp(-6 * dt));
+            camera.updateProjectionMatrix();
+        }
+        skiff.root.visible = !cockpit && camera.position.distanceTo(game.position) > 2.8;
+    }
+    function cameraMenu() {
+        const b = bodies[0], m = reduceMotion ? 0 : menuTime;
+        const portrait = w < h * .85;
+        const look = toWorld(b, vec(portrait ? 1 : -19, portrait ? -13 : 2, 3));
+        const eye = toWorld(b, vec(38 + Math.sin(m * .105) * 7, 18 + Math.sin(m * .12) * 4, 107));
+        camera.position.copy(eye);
+        camera.up.set(0, 1, 0);
+        camera.lookAt(look);
+        skiff.root.visible = true;
+        skiff.root.position.copy(toWorld(b, vec(16 + Math.sin(m * .17) * 1.2, 1 + Math.sin(m * .25) * .8, 72)));
+        skiff.root.quaternion.copy(b.orientation).multiply(tempQ.setFromEuler(new THREE.Euler(-.1, -.27, .23 + Math.sin(m * .25) * .1)));
+        skiff.root.scale.setScalar(1.58);
+    }
+    function cameraRupture() {
+        const b = bodies[cutBody];
+        camera.position.copy(toWorld(b, vec(91, 37, -b.spec.half - 74)));
+        camera.up.set(0, 1, 0);
+        camera.lookAt(b.center);
+        skiff.root.visible = true;
+    }
+    function syncScene(dt) {
+        const title = mode === "title", g = game, b = bodies[g.sector], scanRadius = g.scanTime < 3.8 ? g.scanTime * 99 : -100;
+        if (title) {
+            menuTime += dt;
+            for (const geo of bodies) orientGeode(geo, menuTime * .76);
+        }
+        for (let i = 0; i < arts.length; i++) {
+            const a = arts[i], body = bodies[i];
+            if (!a.root.visible) continue;
+            a.root.quaternion.copy(body.orientation);
+            const u = a.uniforms;
+            u.lamp.value.copy(title ? camera.position : g.position);
+            u.beam.value.set(0, 0, -1).applyQuaternion(g.pose);
+            u.source.value.copy(g.scanOrigin);
+            u.radius.value = title ? -100 : scanRadius;
+            u.clock.value = elapsed;
+            u.alarm.value = i === g.sector && g.phase === "escape" ? clamp(.5 + (body.spec.limit - g.clock) * .032, 0, 1) : 0;
+            a.seal.visible = i > g.sector || (i === g.sector && g.phase === "breach");
+            if (i === g.sector) a.membrane.opacity = .35 + .52 * g.seal / (4 + 2 * i);
+            if (title && i === 0) a.seal.visible = false;
+            a.core.visible = i > g.sector || i === g.sector && ["breach", "ingress"].includes(g.phase);
+            a.core.rotation.set(elapsed * .19, elapsed * .75, Math.sin(elapsed * .54) * .19);
+            a.thread.visible = i === g.sector && !title && g.phase !== "breach" && g.scanTime < 3;
+            a.sounding.visible = i === g.sector && !title && g.scanTime < 3.8;
+            a.thread.material.opacity = .35 * clamp((3 - g.scanTime) * 1.4, 0, 1);
+        }
+        if (!title) {
+            skiff.root.scale.setScalar(1);
+            skiff.root.position.copy(g.position);
+            skiff.root.quaternion.copy(g.pose);
+        }
+        skiff.cargo.visible = !title && g.phase === "escape";
+        skiff.cargo.rotation.y = elapsed * 1.9;
+        for (const e of skiff.jets) {
+            const power = title ? .76 : Math.max(.16, g.throttle || 0) * (g.burning ? 1.6 : 1);
+            e.plume.scale.y = .43 + power * (.9 + .16 * Math.sin(elapsed * 42));
+            e.plume.position.z = 2.06 + .60 * e.plume.scale.y;
+            e.jet.scale.setScalar(1.1 + power);
+        }
+        while (rockMeshes.length < g.rocks.length) { rockMeshes.push(mesh(scene, shapes[0], stoneMat)); }
+        for (let i = 0; i < rockMeshes.length; i++) {
+            const o = rockMeshes[i], r = g.rocks[i];
+            o.visible = !!r;
+            if (!r) continue;
+            o.geometry = shapes[r.id % shapes.length];
+            o.position.copy(r.position);
+            if (title) o.position.addScaledVector(r.v, Math.sin(menuTime * .08) * 2.4);
+            o.rotation.set(r.seed + elapsed * .18, elapsed * .12 + r.seed * .53, r.seed * .4);
+            o.scale.setScalar(r.radius);
+        }
+        while (shotMeshes.length < g.shots.length) {
+            const o = mesh(scene, boltGeo, boltMat);
+            o.add(aura(sprite, 0xffa755, .91));
+            shotMeshes.push(o);
+        }
+        for (let i = 0; i < shotMeshes.length; i++) {
+            const o = shotMeshes[i], s = g.shots[i];
+            o.visible = !!s && !title;
+            if (!s) continue;
+            o.position.copy(s.p);
+            o.quaternion.setFromUnitVectors(axisZ, fw.copy(s.v).normalize());
+        }
+        lens.visible = !title && g.scanTime < 1.7;
+        if (lens.visible) {
+            lens.position.copy(g.scanOrigin);
+            lens.scale.setScalar(Math.max(.1, scanRadius));
+            lens.material.uniforms.strength.value = clamp(1.1 - g.scanTime * .58, 0, 1);
+        }
+        sky.sky.position.copy(camera.position);
+        sky.giant.material.uniforms.time.value = elapsed;
+        torch.position.copy(g.position);
+        torch.intensity = g.phase === "escape" ? 60 : 40;
+        fx.tick(dt, h * dpr * .76);
+        shake = Math.max(0, shake - dt * .7);
+    }
+    const ndc = vec(), viewPoint = vec();
+    function project(p) {
+        viewPoint.copy(p).applyMatrix4(camera.matrixWorldInverse);
+        ndc.copy(p).project(camera);
+        return { x: (ndc.x * .5 + .5) * w, y: (.5 - ndc.y * .5) * h, behind: viewPoint.z >= -.01 };
+    }
+    function diamond(x, y, r, color) {
+        hud.strokeStyle = color;
+        hud.lineWidth = 1.4;
+        hud.beginPath();
+        hud.moveTo(x, y - r);
+        hud.lineTo(x + r, y);
+        hud.lineTo(x, y + r);
+        hud.lineTo(x - r, y);
+        hud.closePath();
+        hud.stroke();
+    }
+    function gauges() {
+        hud.setTransform(dpr, 0, 0, dpr, 0, 0);
+        hud.clearRect(0, 0, w, h);
+        if (mode !== "flight" || cutaway > 0) return;
+        const g = game, b = bodies[g.sector], p = toLocal(b, g.position), t = clamp((b.spec.half - p.z) / (2 * b.spec.half), 0, 1);
+        let targetT, label;
+        if (g.phase === "breach") {
+            targetT = .024;
+            label = "SEAL  " + g.seal;
+        }
+        else if (g.phase === "ingress") {
+            targetT = Math.min(.53, t + .14);
+            label = targetT === .53 ? "CORE" : "BORE";
+        }
+        else {
+            targetT = Math.min(1, t + .17);
+            label = "EGRESS";
+        }
+        const wp = route(b, targetT);
+        const range = g.position.distanceTo(wp), a = project(wp);
+        const color = g.phase === "breach" ? "#ffd291" : g.phase === "escape" ? "#ffab77" : "#8effe8";
+        let x = a.x, y = a.y;
+        const boundX = w / 2 - 34, boundY = h / 2 - 83;
+        if (a.behind || Math.abs(x - w / 2) > boundX || Math.abs(y - h / 2) > boundY) {
+            let u = viewPoint.x, v = -viewPoint.y;
+            if (Math.abs(u) + Math.abs(v) < .01) v = -1;
+            const f = Math.min(boundX / Math.max(.001, Math.abs(u)), Math.max(25, boundY) / Math.max(.001, Math.abs(v)));
+            x = w / 2 + u * f;
+            y = h / 2 + v * f;
+            label = a.behind ? "TURN · " + label : label;
+        }
+        diamond(x, y, 10, color);
+        hud.font = "600 11px ui-monospace,monospace";
+        hud.fillStyle = color;
+        hud.textAlign = x > w * .77 ? "right" : "left";
+        hud.shadowColor = "#071016";
+        hud.shadowBlur = 4;
+        hud.fillText(label + "  " + Math.round(range) + " u", x + (x > w * .77 ? -16 : 16), y - 5);
+        hud.shadowBlur = 0;
+        // Project the shared convergence point of the two physical gun barrels.
+        const flightTime = Math.hypot(90, .83, .12) / 189;
+        const aim = project(vec(0, 0, -92.4).applyQuaternion(g.pose).add(g.position).addScaledVector(g.velocity, flightTime));
+        hud.strokeStyle = "#f2f5dfcf";
+        hud.lineWidth = 1.25;
+        hud.beginPath();
+        for (let i = 0; i < 4; i++) {
+            const ang = i * Math.PI / 2;
+            hud.moveTo(aim.x + Math.cos(ang) * 5, aim.y + Math.sin(ang) * 5);
+            hud.lineTo(aim.x + Math.cos(ang) * 11, aim.y + Math.sin(ang) * 11);
+        }
+        hud.stroke();
+        // The velocity ring lets a drifting pilot see whether the hull will follow the nose around a bend.
+        if (g.velocity.lengthSq() > 9) {
+            const ahead = g.position.clone().addScaledVector(g.velocity, 1.4);
+            const tWall = barrierTime(g, g.position, ahead);
+            const drift = project(ahead);
+            if (!drift.behind && drift.x > 16 && drift.x < w - 16 && drift.y > 16 && drift.y < h - 16) {
+                hud.strokeStyle = Number.isFinite(tWall) ? "#ff9e73" : "#a2ede3";
+                hud.lineWidth = 1;
+                hud.beginPath();
+                hud.arc(drift.x, drift.y, 5, 0, TAU);
+                hud.moveTo(drift.x - 13, drift.y);
+                hud.lineTo(drift.x - 5, drift.y);
+                hud.moveTo(drift.x + 5, drift.y);
+                hud.lineTo(drift.x + 13, drift.y);
+                hud.moveTo(drift.x, drift.y - 5);
+                hud.lineTo(drift.x, drift.y - 11);
+                hud.stroke();
+                if (Number.isFinite(tWall)) {
+                    hud.textAlign = "center";
+                    hud.fillStyle = "#ffad83";
+                    hud.fillText("WALL  " + (1.4 * tWall).toFixed(1) + " s", drift.x, drift.y + 21);
+                }
+            }
+        }
+        if (cockpit) {
+            // A bank scale and shallow canopy sill frame the pilot's eye without masking the passage.
+            const right = vec(1, 0, 0).applyQuaternion(g.pose), up = vec(0, 1, 0).applyQuaternion(g.pose);
+            const bank = Math.atan2(right.y, up.y);
+            hud.save();
+            hud.translate(w / 2, h * .235);
+            hud.strokeStyle = "#c5e7dd88";
+            for (let j = -3; j <= 3; j++) {
+                const a = j * .134, r = Math.min(w, h) * .16;
+                hud.beginPath();
+                hud.moveTo(r * Math.sin(a), r * (1 - Math.cos(a)));
+                hud.lineTo((r - 5) * Math.sin(a), r - (r - 5) * Math.cos(a));
+                hud.stroke();
+            }
+            const a = clamp(bank, -.403, .403), r = Math.min(w, h) * .16;
+            hud.fillStyle = "#f9cd8d";
+            hud.fillRect(r * Math.sin(a) - 2, r * (1 - Math.cos(a)) - 5, 4, 3);
+            hud.restore();
+            for (const side of [-1, 1]) {
+                const edge = side < 0 ? 0 : w, inward = -side;
+                hud.fillStyle = "#18242bd4";
+                hud.beginPath();
+                hud.moveTo(edge, h * .70);
+                hud.lineTo(edge + inward * w * .16, h);
+                hud.lineTo(edge + inward * w * .135, h);
+                hud.lineTo(edge, h * .77);
+                hud.fill();
+            }
+        }
+        if (g.phase === "ingress" || g.phase === "escape") {
+            const length = Math.min(174, w * .34), left = (w - length) / 2, y = h - 38;
+            hud.fillStyle = "#5b737c";
+            hud.fillRect(left, y, length, 2);
+            hud.fillStyle = color;
+            hud.fillRect(left, y, length * t, 2);
+            diamond(left + length * .53, y, 3.5, "#91f5dc");
+        }
+    }
+    function animate(now) {
+        const dt = last ? Math.min(.075, Math.max(0, (now - last) / 1000)) : 0;
+        last = now;
+        if (mode !== "paused") elapsed += dt;
+        const motionDt = mode === "paused" ? 0 : dt;
+        if (mode === "flight" && cutaway <= 0) {
+            acc += dt;
+            const steps = Math.floor((acc + 1e-9) / STEP), cmd = inputFrame();
+            cmd.dx = steps ? dx / steps : 0;
+            cmd.dy = steps ? dy / steps : 0;
+            for (let i = 0; i < steps; i++) {
+                cmd.scan = scan;
+                stepFlight(game, cmd);
+                scan = false;
+                acc -= STEP;
+                consumeEvents();
+                if (cutaway > 0 || game.phase === "lost" || game.phase === "won") {
+                    acc = 0;
+                    break;
+                }
+            }
+            if (steps) {
+                dx = 0;
+                dy = 0;
+            }
+            if (cutaway <= 0 && (game.phase === "lost" || game.phase === "won")) finish();
+            else if (++layout % 4 === 0) updateHud();
+            if (mode === "flight") audio.thrust(Math.max(0, game.throttle || 0) * (game.burning ? 1.4 : 1), game.velocity.length());
+        }
+        if (cutaway > 0) {
+            cameraRupture();
+            cutaway = Math.max(0, cutaway - motionDt);
+            if (!cutaway) {
+                if (game.phase === "lost" || game.phase === "won") finish();
+                else {
+                    dx = dy = 0;
+                    scan = false;
+                    cameraFlight(0, true);
+                    updateHud();
+                }
+            }
+        } else if (mode === "title") cameraMenu();
+        else if (mode === "flight") cameraFlight(dt);
+        syncScene(motionDt);
+        camera.updateMatrixWorld();
+        gauges();
+        renderer.render(scene, camera);
+        if (elapsed >= noticeUntil && $("event").textContent) $("event").textContent = "";
+        requestAnimationFrame(animate);
+    }
+    $("launch").disabled = false;
+    $("launch-label").textContent = "Enter the belt";
+    cameraMenu();
+    syncScene(0);
+    renderer.render(scene, camera);
+    window.__hollowReachReady = true;
+    requestAnimationFrame(animate);
+}
+if (typeof document !== "undefined") {
+    try { boot(); } catch (error) {
+        console.error(error);
+        document.getElementById("deck-copy").textContent = "Flight startup failed. Enable WebGL 2 and reload.";
+        document.getElementById("launch-label").textContent = "WebGL unavailable";
+    }
+}
+</script>
+</body>
+</html>

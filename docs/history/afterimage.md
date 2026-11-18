@@ -37,3 +37,7 @@ The WebGL renderer uses an authored faceted skiff, seeded rock meshes, and a sky
 - A separate CPU flight drove heading, thrust, fire, and rewind through all four sectors of a 1120 × 650 arena. It reached mission completion in 105.42 simulated seconds with six crosscuts and 12,055 points. This establishes one reachable route through the production rules.
 - Both shader pairs compiled and linked in a standalone ANGLE software OpenGL ES 2 context. A separate DOM/canvas-adapter smoke check exercised title, launch, recorder, manual, pause, resume, loss, and retry.
 - Manual review remains open for ship and echo readability under overlapping fire, steering feel, touch reach, audio balance, and frame pacing. The CPU flight gives no human difficulty rating.
+
+## Owner feedback
+
+The owner identified the session as Astra 6.2 and rejected the planar arena as too close to a conventional Asteroids clone. The catalog now records that attribution. A second standalone entry places the pilot inside three flyable geodes. [Hollow Reach trial](hollow-reach.md)

@@ -1489,6 +1489,75 @@
       }
     },
     {
+      "id": "hollow-reach",
+      "name": "Asteroids — Astra 6.2 · hollow geodes",
+      "path": "experiments/games/space-combat/asteroids/astra-6-2/index.html",
+      "category": "space",
+      "role": "experiment",
+      "summary": "Pilot a salvage skiff through three rotating asteroids, sound their curved passages, and carry each core out through a collapsing fault.",
+      "intent": "Can the interior of a destructible asteroid support a complete three-dimensional flight encounter?",
+      "controls": "Enter launches. Mouse or arrows pitch and yaw, W/S thrust and retro, A/D strafe, Q/E roll, Shift boosts, X brakes. Click or Space fires, V sounds the passage, C switches cockpit and pursuit, and P pauses. Touch controls support steering, thrust, braking, firing, and sounding.",
+      "provenance": "Fresh source after the owner rejected the planar Afterimage trial. The preceding corpus review and an additional read-only Astra Meridian architecture review informed the build. Three.js r174 is the pinned runtime dependency.",
+      "lineage": [
+        {
+          "id": "afterimage",
+          "kind": "series",
+          "relationship": "Second submission in the same evaluation session after owner feedback on the planar arena."
+        },
+        {
+          "id": "astra-meridian",
+          "kind": "design-comparison",
+          "relationship": "Studied full-space flight, swept contact, instrument projection, and camera clearance before implementing the new game."
+        }
+      ],
+      "verification": "Eight production-module regressions include a continuous three-core sortie using ordinary flight controls. Separate checks exercised scene startup and input lifecycle with adapters and compiled six custom shader pairs in software OpenGL ES 3. Manual flight and rendering acceptance remain open.",
+      "notes": "The sounding returns follow the actual inner wall rings. The three geodes have different axes, bend amplitudes, spin rates, and escape layouts.",
+      "references": [
+        "docs/history/hollow-reach.md"
+      ],
+      "source": {
+        "runtime_urls": [
+          "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js"
+        ],
+        "ready_flags": [
+          "__hollowReachReady"
+        ]
+      },
+      "legacy_paths": [],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/hollow-reach.md",
+      "contracts": [
+        "Retain quaternion attitude, full XYZ motion, and the fixed 120 Hz flight clock.",
+        "Use the rendered shell triangles for wall and projectile contact and chase-camera clearance. Keep sounding returns registered to the rotating bore.",
+        "Core recovery requires entering the chamber and crossing the far mouth with the core before collapse."
+      ],
+      "symbols": [
+        "carveGeode",
+        "traceShell",
+        "hullContact",
+        "shipContact",
+        "stepFlight",
+        "finishExtraction",
+        "createGeodeArt",
+        "cameraFlight"
+      ],
+      "tests": [
+        "tests/experiments/asteroids/asteroids-hollow-reach.test.mjs"
+      ],
+      "artifact_title": "Hollow Reach",
+      "model": {
+        "name": "Astra",
+        "version": "6.2",
+        "label": "Astra 6.2",
+        "status": "owner-confirmed",
+        "basis": "The owner identified the builder for this session as Astra 6.2 after the planar submission. The session initially identified its agent as Codex based on GPT-6."
+      },
+      "evaluation": {
+        "purpose": "A second frontier-model Asteroids trial responding to direct feedback about the spatial scope of the first submission.",
+        "comparability": "This entry had access to the previous artifacts, a first submission, and explicit owner feedback about dimensionality. Those conditions belong to the record of this trial."
+      }
+    },
+    {
       "id": "axiom-breach",
       "name": "Axiom Breach",
       "path": "experiments/games/tactics/axiom-breach/index.html",

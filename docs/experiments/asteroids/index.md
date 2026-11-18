@@ -4,7 +4,7 @@
 
 [Documentation](../../README.md) · [Catalog](../../catalog.md)
 
-**Source root:** `experiments/games/space-combat/asteroids` · **Artifacts:** 15
+**Source root:** `experiments/games/space-combat/asteroids` · **Artifacts:** 16
 
 [Scoped agent instructions](../../../experiments/games/space-combat/asteroids/AGENTS.md)
 
@@ -25,6 +25,7 @@
 | [Asteroids — GPT-5](asteroids-gpt5.md) | Asteroids (GPT-5) | An earlier Asteroids Neo comparison with its own dependency version. |
 | [Asteroids — Grok 4](asteroids-grok4.md) | Asteroids (Grok 4) | An earlier open-world Asteroids model comparison. |
 | [Asteroids — Astra 6.2 · planar](afterimage.md) | Afterimage | Rewind three seconds of flight and catch drifting asteroids in crossfire with your recorded self. |
+| [Asteroids — Astra 6.2 · hollow geodes](hollow-reach.md) | Hollow Reach | Pilot a salvage skiff through three rotating asteroids, sound their curved passages, and carry each core out through a collapsing fault. |
 
 ## Family contracts
 

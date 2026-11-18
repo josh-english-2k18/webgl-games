@@ -51,6 +51,7 @@ Every executable entry point has one catalog record and one focused dossier. Nam
 | [Asteroids — GPT-5](experiments/asteroids/asteroids-gpt5.md) | Asteroids (GPT-5) | An earlier Asteroids Neo comparison with its own dependency version. |
 | [Asteroids — Grok 4](experiments/asteroids/asteroids-grok4.md) | Asteroids (Grok 4) | An earlier open-world Asteroids model comparison. |
 | [Asteroids — Astra 6.2 · planar](experiments/asteroids/afterimage.md) | Afterimage | Rewind three seconds of flight and catch drifting asteroids in crossfire with your recorded self. |
+| [Asteroids — Astra 6.2 · hollow geodes](experiments/asteroids/hollow-reach.md) | Hollow Reach | Pilot a salvage skiff through three rotating asteroids, sound their curved passages, and carry each core out through a collapsing fault. |
 
 ## Boards & tactics
 
