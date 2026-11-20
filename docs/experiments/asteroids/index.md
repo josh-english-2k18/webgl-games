@@ -4,7 +4,7 @@
 
 [Documentation](../../README.md) · [Catalog](../../catalog.md)
 
-**Source root:** `experiments/games/space-combat/asteroids` · **Artifacts:** 17
+**Source root:** `experiments/games/space-combat/asteroids` · **Artifacts:** 18
 
 [Scoped agent instructions](../../../experiments/games/space-combat/asteroids/AGENTS.md)
 
@@ -27,6 +27,7 @@
 | [Asteroids — Astra 6.2 · planar](afterimage.md) | Afterimage | Rewind three seconds of flight and catch drifting asteroids in crossfire with your recorded self. |
 | [Asteroids — Astra 6.2 · hollow geodes](hollow-reach.md) | Hollow Reach | Pilot a salvage skiff through three rotating asteroids, sound their curved passages, and carry each core out through a collapsing fault. |
 | [Asteroids — Gemini 4 Carbon](diamond-anvil.md) | Diamond Anvil | Shock-compress sp2 graphite into crystalline sp3 diamonds inside BPM-37093's accretion shell, then cleave multi-hop Brillouin cascades. |
+| [Asteroids — Gemini 4 Neon](neon-shear.md) | NEON // SHEAR | Roll-align your 6-DOF wing plane to physically bisect 3D convex asteroids into molten halves and detonate resonant 640 nm fault seams inside the PSR-Ne20 nova remnant. |
 
 ## Family contracts
 

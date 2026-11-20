@@ -33,7 +33,7 @@ The source tree is the organization; the catalog is its coordinated index. Every
 | Particle instruments & systems | [Vector Bloom](docs/experiments/vector-bloom/index.md) | 3 |
 | Physical simulations | [Kinetic Containment](docs/experiments/kinetic-containment/index.md) | 2 |
 | Physical simulations | [Barycentric Dawn](docs/experiments/barycentric-dawn/index.md) | 3 |
-| Space combat & model evaluations | [Asteroids laboratory](docs/experiments/asteroids/index.md) | 17 |
+| Space combat & model evaluations | [Asteroids laboratory](docs/experiments/asteroids/index.md) | 18 |
 | Space combat & model evaluations | [Vectorwing](docs/experiments/vectorwing/index.md) | 1 |
 | Boards & tactics | [Board games](docs/experiments/board-games/index.md) | 4 |
 | Boards & tactics | [Authored tactics](docs/experiments/tactics/index.md) | 2 |
