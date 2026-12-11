@@ -26,6 +26,7 @@ Read the inherited root and experiments instructions, then load one dossier. His
 - `hollow-reach` — Asteroids — Astra 6.2 · hollow geodes: [dossier](../../../../docs/experiments/asteroids/hollow-reach.md); source `astra-6-2/index.html`.
 - `diamond-anvil` — Asteroids — Gemini 4 Carbon: [dossier](../../../../docs/experiments/asteroids/diamond-anvil.md); source `gemini-4-carbon/index.html`.
 - `neon-shear` — Asteroids — Gemini 4 Neon: [dossier](../../../../docs/experiments/asteroids/neon-shear.md); source `gemini-4-neon/index.html`.
+- `sunskip` — Asteroids — GPT-6 · Codex · racing: [dossier](../../../../docs/experiments/asteroids/sunskip.md); source `codex/gpt-6-sunskip/index.html`.
 
 ## Contracts
 

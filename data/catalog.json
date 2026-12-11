@@ -1721,6 +1721,89 @@
       }
     },
     {
+      "id": "sunskip",
+      "name": "Asteroids — GPT-6 · Codex · racing",
+      "path": "experiments/games/space-combat/asteroids/codex/gpt-6-sunskip/index.html",
+      "category": "space",
+      "role": "experiment",
+      "summary": "Shoot gold sunstones into rings, race through the openings and launch the orbiting debris into the next asteroid. Three heats, 21 rings and a personal racing ghost.",
+      "intent": "Can breaking an asteroid create the next maneuver, so that shooting and flying well are part of the same decision?",
+      "controls": "Enter starts. Mouse or arrows steer. Hold left click or Space to fire, right click or Shift to boost. W/S thrust and reverse, A/D strafe, R/F rise and descend, Q/E roll, X brakes. C cycles cameras, P pauses and M toggles audio. Drag to steer without pointer lock. On touch, the left stick steers and boost also fires.",
+      "provenance": "Codex built the game from scratch at 16a822b after studying all 18 previous Asteroids entries. The single HTML contains the WebGL 2 renderer, procedural art, flight model, instruments and Web Audio score. No external runtime files.",
+      "lineage": [
+        {
+          "id": "astra-meridian",
+          "relationship": "The shared lead calculation and cockpit projection informed the flight instruments and swept contact tests.",
+          "kind": "design-comparison"
+        },
+        {
+          "id": "hollow-reach",
+          "relationship": "The passage through a geode informed the choice to reward a physical crossing in three dimensions.",
+          "kind": "design-comparison"
+        },
+        {
+          "id": "coilwake",
+          "relationship": "Slinging a rock suggested turning material from a destroyed asteroid into the next attack.",
+          "kind": "design-comparison"
+        },
+        {
+          "id": "afterimage",
+          "relationship": "Recorded flight samples informed the personal ghost. This replay serves as a time reference and cannot collide or shoot.",
+          "kind": "design-comparison"
+        }
+      ],
+      "verification": "Eleven Node regressions exercise the inline code, including an end-to-end flight through all three heats. Four shader pairs compiled and linked in standalone software OpenGL ES 3. Browser rendering, input, sound, performance and play feel await manual review.",
+      "notes": "Each ring awards four seconds. Passes within seven seconds build a multiplier up to five. A pass inside the small center circle repairs one hull segment. Fastest flights and the best finish score use local storage when available.",
+      "references": [
+        "docs/history/sunskip.md"
+      ],
+      "source": {
+        "runtime_urls": [],
+        "ready_flags": [
+          "__sunskipReady"
+        ]
+      },
+      "legacy_paths": [],
+      "family": "asteroids",
+      "docs": "docs/experiments/asteroids/sunskip.md",
+      "contracts": [
+        "Keep the HTML self-contained and playable without network access.",
+        "Use a 120 Hz flight step, local quaternion controls, relative swept 3D contact and a shared gun and HUD solution.",
+        "Require a plane crossing inside the aperture. Launch the twelve fragments from their rendered orbit positions.",
+        "Keep the personal ghost outside all contact, target and scoring calculations."
+      ],
+      "symbols": [
+        "newHeat",
+        "tick",
+        "aim",
+        "sweep",
+        "passage",
+        "shardPosition",
+        "launchShards",
+        "ghostAt",
+        "buildKestrel",
+        "cameraPose",
+        "Theater",
+        "gauges",
+        "Soundtrack"
+      ],
+      "tests": [
+        "tests/experiments/asteroids/asteroids-sunskip.test.mjs"
+      ],
+      "artifact_title": "Sunskip",
+      "model": {
+        "name": "GPT",
+        "version": "6",
+        "label": "GPT-6 · Codex",
+        "status": "recorded",
+        "basis": "The active session identifies the agent as Codex based on GPT-6. No finer model identifier or separate harness version was provided."
+      },
+      "evaluation": {
+        "purpose": "An original single-file Asteroids submission for the owner's frontier-model and harness evaluation.",
+        "comparability": "The builder could inspect earlier source, playtest records and the rejection of a planar submission. This trial has no owner playtest or controlled comparison."
+      }
+    },
+    {
       "id": "axiom-breach",
       "name": "Axiom Breach",
       "path": "experiments/games/tactics/axiom-breach/index.html",
